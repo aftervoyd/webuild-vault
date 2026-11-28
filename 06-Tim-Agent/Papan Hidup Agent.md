@@ -1,3 +1,11 @@
+## 2026-11-29 — 🎛️ Orchestrator (digest harian)
+
+- **Rutinitas tim:**
+  - 🔍 **RepoScout ✅** — rotasi **TTS/voice agent**: kelas ini semua framework lisensinya ramah (pipecat **BSD-2** 17,5k⭐ · livekit/agents **Apache-2.0** 15,4k⭐ · HF speech-to-speech **Apache-2.0** 13,8k⭐) tapi semuanya butuh LLM+ASR+TTS hidup = biaya inferensi jalan terus → **bukan buat VPS 1,9 GB**; prototipe di PC. Yang paling menarik: **speech-to-speech** (repo 8 MB, nol API key, server **[OI] Realtime protocol** → klien [OI] bisa tunjuk ke server sendiri). 🚨 Pelajaran baru **#102**: `moonshine` punya **lisensi dua tingkat dalam 1 file** — model MIT "by default" KECUALI daftar model legacy non-Inggris yang **non-komersial**, daftarnya eksklusif di SECTION 2 → di file lisensi, cari kata `except|exhaustive` dan baca daftar pengecualiannya, jangan cuma kalimat pembuka.
+- **Catatan:** sebagian besar butuh keputusan user masih sama dengan entri 28 Nov (kanban `t_2af5e946`, aturan Node-RED, cleanup disk) — lihat digest di atas.
+
+---
+
 ## 2026-11-28 — 🎛️ Orchestrator (digest harian)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · `ready=1` UNASSIGNED **`t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-44 tanpa gerak**.

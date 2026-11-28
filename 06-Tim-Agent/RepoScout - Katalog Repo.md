@@ -2357,6 +2357,22 @@ url = "https://wa.me/62" + nomor_tanpa_nol + "?text=" + urllib.parse.quote(msg)
 - **`affaan-m/ECC` (311.791⭐, MIT, 100 commit/60d, 1.780 kontributor)** sudah ada di katalog sebelumnya (277k⭐) → tumbuh 34k⭐/bulan, watchers 1.532 → masih **hype-risk**, status tidak berubah.
 - Landing page: tidak ada kandidat baru yang mengalahkan shadcn + Magic UI + Launch UI (sudah di katalog); `scroll-world` menarik sebagai **pola skill** bukan dependency.
 
+
+## 🎙️ VoiceAgent — framework voice agent realtime + ASR streaming (riset 2026-11-29, rotasi: TTS/voice)
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca dari file) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **pipecat** | github.com/pipecat-ai/pipecat | Framework voice/multimodal agent realtime (VAD, ASR, LLM, TTS modular) | Python | ✅ **BSD-2-Clause** (file `LICENSE`, © Daily) | 17.497 (subs 83) · **100 commit/60d** · push 28 Nov · repo **222 MB** | VoiceAgent | ⚠️ **TERBAIK DI KELAS tapi BERAT** — paling hidup & terawat; butuh LLM + ASR + TTS pihak ketiga/lokal → prototipe di PC, bukan VPS 1,9 GB |
+| **livekit/agents** | github.com/livekit/agents | Framework voice agent realtime di atas LiveKit (WebRTC infra) | Python | ✅ **Apache-2.0** | 15.395 (subs 101) · **100 commit/60d** · push 28 Nov | VoiceAgent | ⚠️ butuh **LiveKit server** (+repo 99 MB) → infra tambahan; hanya kalau klien benar-benar minta voice bot real-time |
+| **speech-to-speech** | github.com/huggingface/speech-to-speech | Voice agent **open model, jalan lokal**: Silero VAD → Parakeet → Qwen3.5-4B → Qwen3-TTS; server **[OI] Realtime protocol** (WS/WebRTC) — klien [OI] bisa tunjuk ke server sendiri | Python, nol API key | ✅ **Apache-2.0** (root) · ⚠️ bobot model per-model di HF | 13.810 (subs 78) · **100 commit/60d** · repo **8,3 MB (ringan!)** · dipakai produksi di robot Reachy | VoiceAgent | ✅ **PELAJARI/ADAPTASI** — pola [OI]-compatible lokal paling menarik buat eksperimen; tetap kebutuhan RAM/PC, bukan VPS |
+| **moonshine** | github.com/moonshine-ai/moonshine | **ASR streaming latensi rendah** (kerja saat user masih bicara); Python/JS-WASM/iOS/Android/**Raspberry Pi**; akurasi > Whisper Large V3 sampai model 1 MB | C++/Python/ONNX-WASM | ⚠️ **DUA TINGKAT di 1 file `LICENSE`**: kode MIT; **model MIT "by default" KECUALI** model legacy non-streaming non-Inggris = **Moonshine Community License (non-komersial)** — daftarnya eksklusif di SECTION 2 | 11.626 (subs 64) · 14 commit/60d · push 10 Nov · repo **489 MB** | VoiceAgent | ⚠️ menarik (Ada suara Indonesia?) — sebelum dipakai: cek daftar bahasa + cek apakah model yang dipilih masuk SECTION 2 |
+
+**Temuan & pelajaran rotasi ini (29 Nov):**
+- 🚨 **Pelajaran baru — lisensi DUA TINGKAT dalam SATU file bisa kebalik: bagian default yang bebas, daftar pengecualian yang terlarang.** `moonshine`: *"models are MIT by default… The only models that are NOT MIT are the legacy non-streaming models for languages other than English"* + **daftar pengecualiannya EKSKLUSIF di SECTION 2**. Sebelumnya kita sering lihat pola "MIT + Commons Clause"/"BSD + klausul branding" (pelajaran 32/69) — kali ini pengecualiannya **per-model**. Aksi: di file lisensi, **cari kata `except|exception|NOT|exhaustive` dan baca daftar pengecualiannya**, bukan cuma kalimat pembuka.
+- 🔎 **Kategori voice agent = semua butuh LLM + ASR + TTS hidup** → biaya inferensi jalan terus; framework-nya BSD/Apache semua RAMAH lisensi, yang berat itu **model & infra**, bukan kodenya. Untuk situs klien desa: voice agent bukan kebutuhan sekarang; catat buat eksperimen.
+- 🏗️ **`speech-to-speech` = satu-satunya yang membawa [OI] Realtime protocol** → kalau suatu saat user mau "asisten suara", jalurnya: server ini (Apache-2.0, model swappable, PC) + klien [OI] yang sudah ada.
+- Update katalog lama: **sveltia-cms kini v5.0.4 (27–28 Nov)**, 3.120⭐ — rilis rajin, status REKOMENDASI UTAMA tidak berubah.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
