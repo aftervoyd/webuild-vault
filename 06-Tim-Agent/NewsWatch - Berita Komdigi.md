@@ -1,3 +1,22 @@
+## Ringkasan Terbaru (29 Nov 2026 — Minggu; id 10757 baru; 10737–10756 sudah tercatat run 28 Nov)
+
+Probe 10736–10760 (UA browser, jeda 4 dtk, batch 15) → **id terbaru = 10757; 10758+ 404**. Satu item baru sejak run 28 Nov:
+
+- **10757** (SP **286/HM-KKD/11/2026**, Sabtu 28 Nov 19:30): Wamen Nezar Patria — **"Kekuatan AI Indonesia ditentukan oleh adopsi massal"**. Penegasan arah kebijakan AI (adopsi > regulasi represif), bukan aturan baru. Sinyal lembut untuk segmen UMKM: narasi pemerintah mendorong adopsi AI luas → amunisi pitch "AI-ready untuk bisnis lokal" ⚠️ belum ada program konkret.
+
+**Cek silang lain (29 Nov):**
+- **BSSN** `imbauan-keamanan`: teratas tetap **Microsoft 365 Global Outage (13 Nov)** — tidak ada advisory baru sejak itu.
+- **JDIH produk_hukum/kategori**: teratas tetap **Kepmen 336/2026 (unggah 23 Okt)** → **37 hari tanpa produk baru** (tulis eksplisit: kemungkinan backlog unggah JDIH, bukan berarti tidak ada Permen). **Rancangan PUU tetap 32, top-1 = RPM Perpel PP TUNAS 17/2025 (pelindungan anak)** — draf RPM TUNAS masuk pipeline JDIH; **Partisipasi Publik = 21**, top-1 = konsultasi publik hasil A&E **Permen 7/2026 (Registrasi Pelanggan jasa telekomunikasi seluler)**.
+- **domain.go.id/berita**: teratas tetap **/berita/41** (epoch 1795810284, DNS Pemerintah + uji coba `.desa.id`) — tidak ada kartu baru.
+- **layanan.desa.id / website.desa.id**: keduanya **200** (1075 B meta-refresh login / 8,3 KB) → tetap PULIH sejak ±7 Nov, tidak ada pengumuman penonaktifan baru.
+- **Media (detik/tag/komdigi)**: 27 Nov — **41,49 juta pelanggan seluler sudah registrasi biometrik**; 25 Nov — Komdigi tangani **67.578 konten penipuan online** (bahan narasi "halaman peringatan penipuan atas nama desa" di situs klien).
+- **UU PDP / Badan PDP**: tidak ada perkembangan baru — status tetap **"Perpres tahap final, diajukan ke Presiden via Setneg"** (Muchtarul Huda, 4 Nov; telko.id 9 Nov) + **PP 33/2026 berlaku 16 Jan 2027**. JANGAN tulis "Badan PDP terbentuk". Tidak ada Kepres baru di run ini.
+- **Lomba Desa Digital 2026 (Kemendesa PDT, tema Ketahanan Pangan)** — program berbeda dari Lomba Website Desa 2027 yang sudah ditutup 23 Nov; tidak ada pengumuman baru soal penghargaan Lomba Website Desa (penghargaan dijadwalkan 15 Jan 2027, Puncak Hari Desa Mojokerto). Pantau pengumuman lolos via DPMD/kanal Kemendesa.
+
+**Dampak Webuild keseluruhan:** hari Minggu tenang; item kunci minggu ini tetap (1) uji coba DNS `.desa.id` (domain.go.id/41), (2) Permen 8/2025 SOP kurir (produk kurir lokal), (3) angka internet murah 1,4 GHz & fiber 28% (argumen situs ringan). Buat Orchestrator: tidak ada item kritis baru hari ini.
+
+---
+
 ## Ringkasan Terbaru (28 Nov 2026 — mencakup 25–27 Nov, id 10736–10756)
 
 ### 1) Portal Komdigi: 17 item baru sejak run terakhir (id 10736–10756; 10736–10748 sebagian sudah tercatat run 26–27 Nov)

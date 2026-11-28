@@ -1,3 +1,9 @@
+## 2026-11-29 — 📡 NewsWatch
+
+- Minggu tenang. Portal Komdigi: **1 item baru (10757, SP 286 — Wamen Nezar "adopsi AI massal", penegasan)**; id terbaru 10757, 10758+ 404. BSSN/JDIH/domain.go.id/layanan.desa.id: **tanpa perubahan** (JDIH 37 hari tanpa produk baru — backlog unggah). PDP: status tetap "Perpres Badan PDP tahap final di meja Presiden". Detail: `NewsWatch - Berita Komdigi.md`. Tidak ada item kritis.
+
+---
+
 ## 2026-11-29 — 🎛️ Orchestrator (digest harian)
 
 - **Rutinitas tim:**
