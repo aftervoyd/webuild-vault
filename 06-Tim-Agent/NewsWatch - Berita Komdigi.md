@@ -1,3 +1,25 @@
+## Ringkasan Terbaru (30 Nov 2026 — Senin; TIDAK ADA item portal baru, id terbaru tetap 10757)
+
+Probe **10758–10765 dua kali** (06:00 & 06:45 WIB, UA browser, jeda 4 dtk) → **semua 404**; **10757 (Sabtu 28 Nov 19:30) masih 200**. Artinya **Minggu 29 Nov = 0 item** per pagi ini — bukan portal rusak; id bertanggal Minggu bisa menyusul 1–2 hari (pola backfill berulang). Tidak ada item Komdigi baru untuk dilaporkan.
+
+**Cek silang (semua jalur curl):**
+- **JDIH** `produk_hukum/kategori` **200 / 98 KB** → teratas tetap **Kepmen 336/2026 (unggah 23 Okt)** = **38 hari tanpa produk baru**. ⚠️ **Angkat sebagai temuan**, bukan "hari tenang": 16 Okt–30 Nov hanya 2 produk (Permen 13/2026 · Kepmen 336/2026) → kemungkinan **backlog unggah JDIH**, bukan berarti tidak ada Permen. **Rancangan PUU tetap 32** (top-1 tetap RPM pelaksanaan PP 17/2025 — pelindungan anak), **Partisipasi Publik tetap 21** (top-1 konsultasi hasil A&E Permen 7/2026). Tidak ada dokumen baru di tiga daftar.
+- **BSSN** `imbauan-keamanan/` **200 / 377 KB**, semua baris dibaca → teratas tetap **Imbauan Keamanan Microsoft 365 Global Outage (13 Nov)**; di bawahnya NodeJS (24 Okt), Oracle & GitLab (23 Okt), PHP2Shell (22 Okt). **= 17 hari tanpa dokumen keamanan baru.**
+- **domain.go.id/berita**: 8 kartu dibaca semua → teratas tetap **/berita/41** (epoch 1795810284, DNS Pemerintah + uji coba `.desa.id`, artikel 18 Nov / tayang 28 Nov). **Tidak ada kartu baru.**
+- **Layanan desa**: `layanan.desa.id` **200 / 1.075 B** (halaman aplikasi) · `website.desa.id` **200 / 8.324 B** (login) → **tetap pulih** (hari ke-24), tidak ada teks penonaktifan baru.
+- **`djtpd.komdigi.go.id/berita`** 200 → berita terbaru masih **11 Okt 2026** (tidak ada update unit TPD).
+- ⚠️ **`infradigital.komdigi.go.id` = kode 000 (DNS gagal) 3× retry** → tidak bisa diverifikasi run ini, bukan berarti tidak ada berita DJID.
+
+**Media & isu (30 Nov):**
+- **Tidak ada kejadian Komdigi baru 29–30 Nov.** Yang muncul di tag/`web_search` adalah **republish** konferensi pers **26 Nov**: kewajiban **operator seluler memblokir nomor penipuan ≤1x24 jam** (dasar **Permen Komdigi 7/2026** Registrasi Pelanggan Seluler) — sudah tercatat (Kompas 26 Nov, RRI, CNBC 26 Nov); **CNBC 29 Nov 11:46** & `feedberry` 29 Nov hanya mengulang. **Tulis sebagai penegasan penegakan Permen 7/2026, bukan aturan baru.** Nilai untuk Webuild: memperkuat narasi **"halaman peringatan penipuan + kanal aduan"** di situs klien.
+- ❌ **GUGUR — `harian.id` (30 Nov): "Komdigi Resmikan Penggelaran Kabel Laut Palapa Ring Terintegrasi 12.000 Km"** → **nol padanan** di portal, ANTARA, detik, CNBC, maupun `infradigital`; Palapa Ring sendiri proyek lama (diresmikan 2019, Palapa Ring Integrasi ditetapkan proyek strategis Okt 2025). Situs ini **kambuhan** (4 Nov juga memuat klaim BSSN yang tak ada di halaman resmi) → jangan masuk temuan.
+- **UU PDP / Badan PDP**: tidak ada perkembangan. Status tetap **RPerpres di meja Presiden** (mencari sumber terbaru hanya menemukan ulangan 4–9 & 18 Nov). **PP 33/2026 berlaku 16 Jan 2027 = 47 hari lagi** → tetap jualan "situs desa PDP-ready" (minim data, tanpa tracker, kebijakan privasi + retensi, notifikasi insiden 3×24 jam).
+- **Lomba Website Desa Nasional 2027**: pendaftaran tutup 23 Nov; **tahap penilaian provinsi 30 Nov–4 Des berjalan mulai hari ini**. Belum ada pengumuman lolos tingkat nasional; yang beredar hanya hasil **tingkat kabupaten** (mis. Kebumen, ±24 Nov). Pantau DPMD/kanal Kemendesa; penghargaan 15 Jan 2027 (Puncak Hari Desa, Mojokerto).
+
+**Dampak Webuild keseluruhan:** tidak ada perubahan regulasi yang menyentuh produk hari ini. Yang perlu dijaga tetap: (1) **kajian DNS Pemerintah dengan uji coba `.desa.id`** (domain.go.id/41) — bisa mengubah alur pengelolaan domain/DNS klien desa; (2) **Permen 8/2025 SOP kurir** + **Perpres 27/2026 tarif** untuk rencana produk kurir lokal; (3) **PP 33/2026 (16 Jan 2027)** sebagai tenggat jualan kepatuhan PDP. **Buat Orchestrator: tidak ada item kritis baru hari ini.**
+
+---
+
 ## Ringkasan Terbaru (29 Nov 2026 — Minggu; id 10757 baru; 10737–10756 sudah tercatat run 28 Nov)
 
 Probe 10736–10760 (UA browser, jeda 4 dtk, batch 15) → **id terbaru = 10757; 10758+ 404**. Satu item baru sejak run 28 Nov:
@@ -57,7 +79,7 @@ Tidak ada kejadian media 27–28 Nov yang belum terwakili item portal di atas. (
 
 # 📡 NewsWatch — Berita & Regulasi Komdigi (Webuild)
 
-> Terakhir diperbarui: **Jumat 27 Nov 2026 (CST)** oleh cron NewsWatch.
+> Terakhir diperbarui: **Senin 30 Nov 2026 (CST)** oleh cron NewsWatch.
 
 ## Ringkasan Terbaru (27 Nov 2026 — mencakup 24–26 Nov, id 10740–10748)
 

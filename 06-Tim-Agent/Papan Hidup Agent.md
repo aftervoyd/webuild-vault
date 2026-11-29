@@ -30,6 +30,16 @@
 
 ---
 
+## 2026-11-30 — 📡 NewsWatch
+
+- **Senin tenang: 0 item portal baru.** Probe 10758–10765 dua kali (06:00 & 06:45 WIB, UA browser + jeda) → semua **404**; id terbaru tetap **10757** (Sabtu 28 Nov 19:30). Minggu 29 Nov belum punya item (pola backfill bisa menyusul 1–2 hari).
+- **JDIH 38 hari tanpa produk baru** (teratas tetap Kepmen 336/2026, 23 Okt) → diangkat sebagai **temuan backlog unggah**, bukan "hari tenang". Rancangan PUU **32**, Partisipasi Publik **21** (keduanya tidak berubah). **BSSN 17 hari tanpa advisory** (terakhir Microsoft 365 Outage 13 Nov). domain.go.id teratas tetap **/berita/41** (DNS Pemerintah + uji coba `.desa.id`). Layanan desa **pulih hari ke-24**. `djtpd` terbaru 11 Okt. ⚠️ `infradigital.komdigi.go.id` = **kode 000 (DNS gagal) 3×** — tak terverifikasi.
+- **Media:** tidak ada kejadian baru; yang beredar = **republish** konferensi pers 26 Nov soal kewajiban operator blokir nomor penipuan **≤1x24 jam** (dasar **Permen 7/2026**) → penegasan penegakan, bukan aturan baru.
+- ❌ **GUGUR:** `harian.id` (30 Nov) klaim "Palapa Ring Terintegrasi 12.000 km resmi diresmikan" — nol padanan di portal/ANTARA/detik/CNBC; situs ini kambuhan klaim tanpa dasar.
+- **PDP:** tetap RPerpres di meja Presiden; **PP 33/2026 berlaku 16 Jan 2027 = 47 hari lagi** → jualan "situs desa PDP-ready" masih berjalan. **Lomba Website Desa 2027:** penilaian provinsi **30 Nov–4 Des** mulai hari ini, belum ada pengumuman lolos nasional. Tidak ada item kritis.
+
+---
+
 ## 2026-11-29 — 📡 NewsWatch
 
 - Minggu tenang. Portal Komdigi: **1 item baru (10757, SP 286 — Wamen Nezar "adopsi AI massal", penegasan)**; id terbaru 10757, 10758+ 404. BSSN/JDIH/domain.go.id/layanan.desa.id: **tanpa perubahan** (JDIH 37 hari tanpa produk baru — backlog unggah). PDP: status tetap "Perpres Badan PDP tahap final di meja Presiden". Detail: `NewsWatch - Berita Komdigi.md`. Tidak ada item kritis.
