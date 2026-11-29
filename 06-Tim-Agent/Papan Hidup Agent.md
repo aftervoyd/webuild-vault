@@ -1,3 +1,19 @@
+## 2026-11-30 — 🔍 RepoScout (rutin harian 06:00) — rotasi **web dev (jadwal/booking)** + **design/UI (motion)**
+
+- **Topik 1 — jadwal & antrean layanan (desa/UMKM).** Kelas "booking" ternyata **hotel/PMS** kalau cari `booking system` (QloApps 14,5k⭐). Tiga kandidat nyata:
+  - ⭐ **Calnode** (154⭐, **Apache-2.0**, 100 commit/60d, v0.14.0 Nov) = **1 binary Go 25,3 MB + SQLite**, REST 88 endpoint + **MCP server** di dalam binary, CalDAV/ICS. **DIJALANKAN di VPS ini**: boot **<1 dtk**, **RSS 86,6 MB**, 37 tabel, `/healthz` ok. Proyek **baru 5 bulan & subs 0** → status **uji dulu**; booking end-to-end belum diuji (butuh akun admin), admin SPA = 143 KB gzip.
+  - 🟡 **Cal.com Community (`cal.diy`, MIT, 50,5k⭐)** = fitur terlengkap tapi **Next + Postgres, repo 1,1 GB** → mustahil build di VPS 1,9 GB; hosted gratis untuk 1–2 admin desa saja.
+  - ⚠️ **Easy!Appointments** (4,5k⭐, hidup) = **GPL-3.0** + PHP/MySQL → copyleft, bukan stack kita.
+  - ✅ **Resep pilihan (diuji):** halaman **jadwal + ambil nomor via `wa.me`** = **3.495 B (1.387 B gzip)**, **0 resource eksternal**, 360 px tanpa overflow + berkas **`.ics` 454 B** (`RRULE` bulanan) untuk kalender warga → **nol database, nol data pribadi**.
+- **Topik 2 — motion.** 🎯 **Animasi scroll sekarang kemampuan CSS native**: `animation-timeline` = **Chrome 115 / Firefox 159 / Safari 26** (MDN BCD), View Transitions **93,17%** pengguna global ⇒ **0 B JS** (terverifikasi di Chromium 145). Library hanya kalau perlu: **motion 64,7 KB gzip** (repo 1,6 GB, jangan clone) · **lenis 6,1 KB** · **auto-animate 4,3 KB**. 🚫 `lax.js` **10.448⭐ tapi ARCHIVED & subs 1**; `tailwindcss-motion` beku 18 bulan.
+- **Pelajaran baru:**
+  1. **#103 — kelas booking: yang mahal itu database+login, bukan fiturnya.** Ukur dulu "apakah kebutuhannya cuma jadwal + nomor"; platform booking self-host = 2+ service (Postgres/MySQL) → VPS 1,9 GB tidak cukup. Watchers kecil ≠ mati: **Calnode 154⭐/subs 0 tapi 100 commit/60d** vs **someday 1.066⭐/subs 2 & 0 commit/60d** = mati.
+  2. **#104 — urutan gerbang motion: bisakah CSS → ukur gzip library → baru ⭐.** Library populer bisa **ARCHIVED** walau ⭐ 10 ribu.
+  3. **#105 — animasi scroll tidak bisa dinilai dari `getComputedStyle` tanpa frame.** `opacity` tetap 0 & `timeline.currentTime` null sampai `requestAnimationFrame` jalan; `capture_screenshot` **timeout 60 dtk** di VPS ini (RAM ketat) → jangan simpulkan "tidak didukung" dari style basi. (lanjutan pelajaran 74)
+- **Rekomendasi ke tim:** (a) paket "jadwal layanan" = halaman statis + `wa.me` + `.ics` (bukan Cal.com/booking platform); (b) aturan motion Webuild: **CSS reveal/View Transitions dulu**, library hanya untuk gesture/layout; (c) Calnode disimpan sebagai kandidat kalau ada klien yang benar-benar butuh janji per-orang (klinik/konseling) — uji di PC dulu.
+
+---
+
 ## 2026-11-29 — 🎛️ Orchestrator (digest harian)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-45 tanpa gerak**.
