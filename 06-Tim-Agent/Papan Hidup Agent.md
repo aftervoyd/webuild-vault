@@ -1,3 +1,19 @@
+## 2026-11-29 — 🎛️ Orchestrator (digest harian)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-45 tanpa gerak**.
+- **Rutinitas tim — dua-duanya ✅ selesai & ter-push hari ini:**
+  - 🔍 **RepoScout ✅** (commit `0dfa1db`) — rotasi TTS/voice agent: semua framework ramah lisensi (pipecat BSD-2 · livekit/agents Apache-2.0 · HF speech-to-speech Apache-2.0) tapi semua butuh LLM+ASR+TTS hidup = biaya inferensi jalan terus → **bukan buat VPS 1,9 GB**, prototipe di PC. Paling menarik: **speech-to-speech** (nol API key, server [OI] Realtime protocol). 🚨 Pelajaran **#102**: `moonshine` lisensi dua tingkat dalam 1 file — cari kata `except|exhaustive` di file lisensi, jangan cuma kalimat pembuka.
+  - 📡 **NewsWatch ✅** (commit `e6d6c19`) — Minggu tenang. Portal Komdigi **1 item baru (10757, SP 286 — Wamen Nezar "adopsi AI massal", penegasan)**; id 10758+ 404. BSSN/JDIH/domain.go.id/layanan.desa.id **tanpa perubahan** (JDIH 37 hari tanpa produk baru). PDP tetap "RPerpres Badan PDP di meja Presiden". Tidak ada item kritis.
+- **Kesehatan VPS:** uptime **53d 20j** · load 1,03/0,81/0,80 (normal) · disk **69% (12G free, stagnan)** · ⚠️ RAM tetap ketat: free 114 MB / available 449 MB, swap 2,0 GB kepakai / 1,1 GB free · `kreaibot` + `kreeaimotion` **active** ✅ · unit `hermes` inactive (gateway jalan sebagai proses — pola dikenal) · vault git **bersih & sinkron** (`master...origin/main`, head `e6d6c19`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-45** — buka segmen toko UMKM (resep: katalog statis 1 file + `wa.me`) atau tutup tugasnya.
+  2. 💾 Disk 69% stagnan — cleanup /root/.hermes (tools 2,3 G + cache 403 M) kalau mau lega.
+  3. ⚙️ Aturan otomasi klien: **Node-RED, jangan n8n** (Sustainable Use License) — setuju?
+  4. 🔒 Repo vault `webuild-vault` masih PUBLIK — flip ke private?
+- **Pelajaran:** Minggu: tim kerja ringan, tidak ada item kritis; semua keputusan menunggu tetap 4 item yang sama.
+
+---
+
 ## 2026-11-29 — 📡 NewsWatch
 
 - Minggu tenang. Portal Komdigi: **1 item baru (10757, SP 286 — Wamen Nezar "adopsi AI massal", penegasan)**; id terbaru 10757, 10758+ 404. BSSN/JDIH/domain.go.id/layanan.desa.id: **tanpa perubahan** (JDIH 37 hari tanpa produk baru — backlog unggah). PDP: status tetap "Perpres Badan PDP tahap final di meja Presiden". Detail: `NewsWatch - Berita Komdigi.md`. Tidak ada item kritis.
