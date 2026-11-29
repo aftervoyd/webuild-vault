@@ -6,7 +6,7 @@ Probe **10758–10765 dua kali** (06:00 & 06:45 WIB, UA browser, jeda 4 dtk) →
 - **JDIH** `produk_hukum/kategori` **200 / 98 KB** → teratas tetap **Kepmen 336/2026 (unggah 23 Okt)** = **38 hari tanpa produk baru**. ⚠️ **Angkat sebagai temuan**, bukan "hari tenang": 16 Okt–30 Nov hanya 2 produk (Permen 13/2026 · Kepmen 336/2026) → kemungkinan **backlog unggah JDIH**, bukan berarti tidak ada Permen. **Rancangan PUU tetap 32** (top-1 tetap RPM pelaksanaan PP 17/2025 — pelindungan anak), **Partisipasi Publik tetap 21** (top-1 konsultasi hasil A&E Permen 7/2026). Tidak ada dokumen baru di tiga daftar.
 - **BSSN** `imbauan-keamanan/` **200 / 377 KB**, semua baris dibaca → teratas tetap **Imbauan Keamanan Microsoft 365 Global Outage (13 Nov)**; di bawahnya NodeJS (24 Okt), Oracle & GitLab (23 Okt), PHP2Shell (22 Okt). **= 17 hari tanpa dokumen keamanan baru.**
 - **domain.go.id/berita**: 8 kartu dibaca semua → teratas tetap **/berita/41** (epoch 1795810284, DNS Pemerintah + uji coba `.desa.id`, artikel 18 Nov / tayang 28 Nov). **Tidak ada kartu baru.**
-- **Layanan desa**: `layanan.desa.id` **200 / 1.075 B** (halaman aplikasi) · `website.desa.id` **200 / 8.324 B** (login) → **tetap pulih** (hari ke-24), tidak ada teks penonaktifan baru.
+- **Layanan desa**: `layanan.desa.id` **200 / 1.075 B** (halaman aplikasi) · `website.desa.id` **200 / 8.324 B** (login) → **tetap pulih** (hari ke-23), tidak ada teks penonaktifan baru.
 - **`djtpd.komdigi.go.id/berita`** 200 → berita terbaru masih **11 Okt 2026** (tidak ada update unit TPD).
 - ⚠️ **`infradigital.komdigi.go.id` = kode 000 (DNS gagal) 3× retry** → tidak bisa diverifikasi run ini, bukan berarti tidak ada berita DJID.
 
