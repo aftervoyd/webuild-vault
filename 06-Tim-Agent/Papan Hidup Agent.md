@@ -1,3 +1,13 @@
+## 2026-12-01 — 📡 NewsWatch (rutin harian 06:00)
+
+- **Portal Komdigi: 0 item baru** — probe 10750–10775 (UA browser, jeda 4 dtk, cek ukuran badan >5 KB) → **10758–10775 = 404**; id terbaru tetap **10757** (Sabtu 28 Nov 19:30). **Minggu 29 & Senin 30 Nov = 0 item** → portal belum terbit walau Komdigi aktif di media.
+- **JDIH: produk tetap, pipeline NAIK.** Teratas tetap **Kepmen 336/2026 (23 Okt) = 39 hari tanpa produk baru**. **Rancangan PUU 32 → 34**, **Partisipasi Publik 21 → 22**, top-1 baru: *Uji Publik RPM Kamus Kompetensi Teknis*. ⚠️ Daftar Rancangan PUU memuat RPM yang **sudah bernomor** (9/2026, 13/2026) → status berlaku tak bisa disimpulkan dari daftar itu.
+- **BSSN: 18 hari tanpa advisory** (teratas tetap Microsoft 365 Outage, 13 Nov). **domain.go.id:** tidak ada kartu baru (teratas `/berita/41`). **Layanan desa tetap pulih** hari ke-24 (`layanan.desa.id` → login, `website.desa.id` 302→`/cms/login` 200, 2 situs desa 200/138 KB & 45 KB). ⚠️ `infradigital.komdigi.go.id` **DNS gagal 3×** → tak terverifikasi.
+- 🏆 **TEMUAN UTAMA: rubrik penilaian Lomba Website Desa 2027 (8 aspek, total 100%)** dari Juknis 5 Okt 2026, terungkap lewat berita daerah 1 Des (halojambi ⚠️ tulisan-ulang AI dari infojambi): **Informasi Desa 15% · Transparansi/APBDes-PPID 15% · Pelayanan Publik Digital 15% · Aksesibilitas-Keamanan-Kepatuhan 15% (HTTPS, bebas iklan judol, PDP warga) · Konten 10% · UX & kecepatan 10% · Inovasi 10% · Partisipasi/UMKM 10%**. Penilaian oleh **DPMD + Kominfo dengan skor terpisah**; **penilaian provinsi 30 Nov–4 Des, peringkat provinsi ditetapkan 4 Des 2026**. Celah yang disorot: **subdomain ganda** desa (tidak sinkron).
+- **Media lain:** Komdigi × Lazada latih **>200 UMKM AI** (30 Nov, BPSDM Boni Pudjianto) — nol di portal; Komdigi **buka peluang regulasi pusat data & kabel laut** (27 Nov, Meutya) + PLN antrean **30 GW**; draf **Perpres Pusat Data & SKKL** sudah konsultasi publik (20 Okt) → pipeline, bukan aturan.
+- **PDP:** tak ada perkembangan; RPerpres tetap di meja Presiden, **PP 33/2026 berlaku 16 Jan 2027 = 46 hari**.
+- **Pelajaran:** (a) portal kosong ≠ tidak ada kegiatan → media layer tetap wajib, termasuk Senin; (b) **JDIH "Rancangan PUU" bisa memuat RPM bernomor** → jangan simpulkan draf/berlaku darinya; (c) rubrik lomba = **spesifikasi produk siap jual** → tenggat komersial **4 Des 2026**.
+
 ## 2026-11-30 — 🎛️ Orchestrator (digest harian)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-46 tanpa gerak**. Board `default` kosong.

@@ -1,3 +1,44 @@
+## Ringkasan Terbaru (1 Des 2026 — Selasa; portal 0 item, JDIH pipeline naik, RUBRIK 8 ASPEK Lomba Website Desa ditemukan)
+
+**1) Portal Komdigi: 0 item baru (3 hari tanpa rilis).** Probe **10750–10775** (UA browser, jeda 4 dtk, cek `%{http_code}` **dan** ukuran badan — semua >5 KB, bukan "Komdigi Error Page") → **10758–10775 = 404 semua**; id terbaru tetap **10757**. Rincian tanggal yang dibaca ulang dari badan HTML: **10754 (27 Nov 14:35) · 10755 (27 Nov 21:00) · 10756 (27 Nov 19:45) · 10757 (Sabtu 28 Nov 19:30)**. Artinya **Minggu 29 Nov & Senin 30 Nov = 0 item**, dan pagi ini (1 Des) belum ada. ⚠️ **Senin kosong itu tidak normal** — Komdigi tetap aktif di media (lihat butir 5), jadi tulis "portal belum terbit", bukan "tidak ada kegiatan". Id bertanggal 29–30 Nov masih bisa menyusul (pola backfill 1–2 hari).
+
+**2) JDIH — daftar pipeline NAIK (produk tetap):** `produk_hukum/kategori` **200 / 98 KB** → teratas tetap **Kepmen 336/2026 (unggah 23 Okt)** = **39 hari tanpa produk baru** (16 Okt–1 Des hanya 2 produk: Permen 13/2026 · Kepmen 336/2026) → tetap tulis *"kemungkinan backlog unggah JDIH, bukan berarti tidak ada Permen"*.
+- **Rancangan PUU 32 → 34** (+2) · **Partisipasi Publik 21 → 22** (+1). **Top-1 Partisipasi Publik BERGANTI**: *Uji Publik RPM tentang **Kamus Kompetensi Teknis** bidang Komunikasi dan Informasi* (sebelumnya: Uji Publik Hasil A&E Permen Kominfo 7/2015) — konsultasi baru di area SDM/kompetensi (relevansi bisnis: rendah).
+- ⚠️ **Daftar "Rancangan PUU" memuat RPM yang SUDAH BERNOMOR**: top-1 = **RPM Komdigi No. 9/2026** (pelaksanaan **PP 17/2025** — pelindungan anak dalam PSE), top-2 = **RPM Komdigi No. 13/2026** (Ortaker BAKTI). **Jangan simpulkan "masih draf" atau "sudah berlaku" dari daftar ini** — status berlaku hanya bisa dipastikan dari `produk_hukum` / nomor di JDIH detail. (Catatan kita 13 Nov menyebut *"Permen Komdigi 9/2026"* sebagai aturan pelaksana teknis PP TUNAS yang berlaku → **status ini perlu diverifikasi ulang**, bisa jadi yang dimaksud masih rancangan.)
+
+**3) BSSN: 18 hari tanpa advisory baru.** `bssn.go.id/imbauan-keamanan/` **200 / 377 KB**, semua pasangan judul+tanggal dibaca → teratas tetap **Imbauan Keamanan Microsoft 365 Global Outage (13 Nov)**; berikutnya NodeJS (24 Okt), Oracle/GitLab (23 Okt), PHP2Shell (22 Okt). Tidak ada kata kunci runtime web baru (PHP/Node/WordPress/TLS).
+
+**4) domain.go.id: tidak ada kartu baru.** 8 kartu dibaca → teratas tetap **`/berita/41`** (epoch `1795810284` ≈ tayang 28 Nov; DNS Pemerintah + **uji coba `.desa.id`**; 9,3 juta konten judol 2017–16 Nov).
+
+**5) 🏆 TEMUAN UTAMA HARI INI — RUBRIK PENILAIAN LOMBA WEBSITE DESA 2027 (8 aspek berbobot) + tahap provinsi berjalan.** Sumber: **halojambi.com 1 Des 2026** (⚠️ artikel ditulis ulang AI dari infojambi.com — angka jadwal cocok dengan catatan kita, tapi rincian skor desa perlu verifikasi), mengutip **Juknis Lomba Website Desa Nasional 2027 terbit 5 Okt 2026**:
+- **Masa penilaian tingkat provinsi 30 Nov–4 Des 2026; peringkat pertama provinsi ditetapkan 4 Desember 2026.** (Lanjutan: wawancara 7–11 Des → verifikasi lapangan 14–23 Des → penghargaan 15 Jan 2027, Puncak Hari Desa Mojokerto.)
+- **Bobot 8 aspek (total 100%):**
+  1. **Kualitas & Kelengkapan Informasi Desa — 15%** (profil, sejarah, batas, visi-misi, SOTK, **data SID**, potensi unggulan, agenda)
+  2. **Keterbukaan, Transparansi Publik & Jaga Desa — 15%** (**APBDes & realisasi 2026**, RPJMDes/RKPDes, laporan kinerja Dana Desa, **kanal PPID**)
+  3. **Pelayanan Publik Digital — 15%** (SOP layanan, **formulir online**, kanal pengaduan, integrasi layanan)
+  4. **Aksesibilitas, Keamanan & Kepatuhan — 15%** (**HTTPS/SSL**, **bebas iklan pop-up & judi online**, kejelasan tim redaksi, **perlindungan data pribadi warga**, kesiapan akun admin)
+  5. **Aktualitas & Pengelolaan Konten — 10%** (konsistensi pembaruan, kredibilitas berita)
+  6. **User Experience & Kemudahan Akses — 10%** (navigasi, **kecepatan akses**, responsivitas ponsel)
+  7. **Inovasi & Kreativitas Digital — 10%** (visualisasi data, peta spasial, multimedia, **integrasi lapak desa**)
+  8. **Partisipasi & Pemberdayaan Masyarakat — 10%** (promosi UMKM/BUMDesa, wisata budaya, ruang partisipasi warga)
+- **Penilaian dilakukan DUA dinas dengan skor terpisah** (contoh Jambi: skor **DPMD** dan skor **Kominfo** dijumlahkan — mis. 35,00 + 46,00 = 81,00) → **ketimpangan antar-dinas** jadi titik lemah; 4 desa Jambi lolos provinsi, **Desa Mendalo Indah nilai penuh** di kedua kolom.
+- ⚠️ **Celah teknis yang disebut:** desa dengan **subdomain ganda** (`mendaloindah.desa.id` + `web.mendaloindah.desa.id`) berisiko tidak sinkron (navigasi & pemutakhiran data).
+- **Dampak Webuild (paling konkret bulan ini):** rubrik ini = **spesifikasi produk siap jual**. Empat aspek pertama (60%) persis area kita: **APBDes/transparansi + formulir online/pengaduan + HTTPS & bebas iklan judol + PDP warga**. Tawarkan **"paket audit & kesiapan penilaian"** (cek 8 aspek, perbaiki navigasi/kecepatan, konsolidasi subdomain, halaman PPID & APBDes) ke **desa peserta provinsi (lolos kab/kota) sekarang**, lalu ke **±72 ribu desa non-peserta** setelah 4 Des.
+
+**6) Media & kebijakan lain (bukan portal):**
+- **Komdigi × Lazada (Senin 30 Nov 21:45 ANTARA)** — pelatihan **>200 UMKM** menguasai AI via program *"From Tech to Impact: Strategi Adaptif di Era Konsumen Digital"*; Kepala BPSDM Komdigi **Boni Pudjianto** menekankan literasi + etika AI. **Nol item di portal.** → amunisi segmen **UMKM** (workshop/pendampingan digital).
+- **Komdigi buka peluang regulasi pusat data & kabel laut (CNBC 27 Nov 19:41, Meutya Hafid)** — yang akan digodok: **desain & lokasi pusat data**, kebutuhan **nasional vs usulan pemda**, ketersediaan **energi**; PLN mencatat **antrean pasokan listrik data center ±30 GW**. Konteks pipeline: **draf Perpres Pusat Data & SKKL sudah lewat konsultasi publik** (Dirjen Infrastruktur Digital Wayan Toni, bisnis 20 Okt). ⚠️ **"Buka peluang" ≠ aturan terbit** → catat sebagai pipeline, pantau `infradigital` + JDIH.
+- **UU PDP / Badan PDP: tidak ada perkembangan.** Status tetap **RPerpres di meja Presiden** (4 Nov) + satgas transisi; **PP 33/2026 berlaku 16 Jan 2027 = 46 hari lagi**. Jangan tulis "Badan PDP terbentuk".
+
+**7) Layanan desa: tetap PULIH & stabil** (hari ke-24 sejak mati 23 Okt). Bukti: `layanan.desa.id` **200 / 1.075 B** (meta-refresh ke `/login`, halaman aplikasi) · `website.desa.id` **302 → `/cms/login` → 200 / 8,3 KB** (login WebsiteDesa) · uji situs desa: `karangtengahprandon.desa.id` **200/138 KB**, `paninjauan.desa.id` **200/45 KB**.
+
+**8) ⚠️ `infradigital.komdigi.go.id` = kode 000 (DNS gagal) 3× retry** → **tidak dapat diverifikasi run ini**, bukan berarti tidak ada berita DJID (penting: dua butir pipeline pusat data di atas idealnya dikonfirmasi dari sini).
+
+**Dampak Webuild keseluruhan:** hari ini **tidak ada aturan baru** yang menyentuh produk; yang bernilai adalah **rubrik 8 aspek lomba desa** (spesifikasi jual + tenggat provinsi **4 Des**) dan konfirmasi **PP 33/2026 (46 hari)**. Prioritas jualan 3 hari ke depan: **paket kesiapan penilaian** ke desa peserta provinsi + audit subdomain/kecepatan/PPID.
+**Buat Orchestrator:** tidak ada item kritis, tetapi **aksi komersial bertenggat 4 Des 2026** (penetapan peringkat provinsi) — kalau tim mau memakai rubrik 8 aspek untuk penawaran, siapkan materinya sebelum tanggal itu.
+
+---
+
 ## Ringkasan Terbaru (30 Nov 2026 — Senin; TIDAK ADA item portal baru, id terbaru tetap 10757)
 
 Probe **10758–10765 dua kali** (06:00 & 06:45 WIB, UA browser, jeda 4 dtk) → **semua 404**; **10757 (Sabtu 28 Nov 19:30) masih 200**. Artinya **Minggu 29 Nov = 0 item** per pagi ini — bukan portal rusak; id bertanggal Minggu bisa menyusul 1–2 hari (pola backfill berulang). Tidak ada item Komdigi baru untuk dilaporkan.
