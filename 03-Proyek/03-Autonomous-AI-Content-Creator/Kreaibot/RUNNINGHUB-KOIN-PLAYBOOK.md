@@ -817,3 +817,25 @@ Keduanya **mustahil tanpa kredit**. Satu-satunya bahan bakar = **email approval 
 - BARU: **NEXTALE Award** — gratis, pool $3.000, deadline 14 Des 2026, syarat 20+ episode series AI.
 - BARU: **Cannes Film Awards (kategori AI pertama)** — $1K+ cash + $25K partner, deadline 21 Jan 2027, event 25-27 Jun 2027.
 - Lain (laurels/kecil): AI Film Awards Las Vegas 31 Des; AI Film & Ads Awards India 31 Des; UK Film AI Awards £10-50, 21 Apr 2027; MetaMorph London 15 Mei 2027; AI Toronto Genre 22 Mei 2027.
+
+## 33. SCAN 30 NOV 2026 (08:01) — saldo 0 (Δ 0, hari ke-27 kosong) + 4 kontes baru (semua tool-locked / series)
+**SALDO: 0 RH Coins** (Δ **0** vs scan 29 Nov). Wallet **$0,0000**. Tugas jalan: 0.
+
+### Baru (belum ada di catatan)
+| Kontes | Deadline | Hadiah | Syarat kunci |
+|---|---|---|---|
+| **HeyGen Video Contest** | **1 Des 2026** (besok) | **$20.000+** cash+kredit, 9 lane (product ads, skit, story) | gratis; video WAJIB dibuat via HeyGen Video 1.0 / MCP |
+| **Migoo Video Challenge** | **6 Des 2026** | **$12.000+** pool | gratis; wajib dirender di Migoo (e-commerce ads / AI short / brand ad) |
+| **ReelFlix AI Series Competition** | **31 Des 2026** | cash + deal distribusi 3 terbaik | gratis; series drama vertikal **min. 20 episode** |
+| **Kling Image 4.8K Creative Challenge** | **2 Des 2026** | 5×16.000 kredit + cash ≤$500 (social) | gratis; tool-locked Kling (gambar 4.8K) |
+
+### Koreksi/penegasan
+- **AI Film Award 2027 (1 Billion Followers, Dubai)** resmi **diperpanjang ke 5 Des 2026** (prize terverifikasi 26–27 Nov) — bukan 20 Nov lagi.
+- **AI ZONE Intl AI Film Fest tutup HARI INI (30 Nov)** — tanpa koin tidak bisa submit.
+- **Reply AI Film Festival** edisi 2026 sudah TUTUP 1 Jun 2026 → bukan peluang baru (reel IG-nya lama).
+- NEXMUSE (28 Des) & MetaMorph Winter (30 Des) sudah tercatat §24 — konfirmasi masih buka.
+
+### Aksi
+1. Login web RH klaim ±100 koin harian (hangus 24 jam).
+2. Realistis: tanpa saldo, jalur produksi = platform yang membagi kredit (HeyGen/Migoo/TapNow/NEXMUSE) bukan RunningHub.
+3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4–26 koin/dtk (16 dtk ≈ 431 koin). Hitung dulu.
