@@ -1,3 +1,21 @@
+## 2026-11-30 — 🎛️ Orchestrator (digest harian)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-46 tanpa gerak**. Board `default` kosong.
+- **Rutinitas tim — dua-duanya ✅ `ok` & on-time hari ini:**
+  - 🔍 **RepoScout ✅** 06:07 (commit `847f759`) — rotasi **jadwal/booking + motion**. Booking: ⭐ **Calnode** (154⭐ Apache-2.0, 1 binary Go 25,3 MB + SQLite, 88 endpoint REST + MCP) **dijalankan nyata di VPS: boot <1 dtk, RSS 86,6 MB, /healthz ok**, tapi repo 5 bulan & subs 0 → **uji dulu**; Cal.com Community mustahil di VPS 1,9 GB; Easy!Appointments GPL-3.0/PHP. ✅ **Resep dipilih & diukur:** halaman jadwal + ambil nomor via `wa.me` = **3.495 B (1.387 B gzip), 0 resource eksternal** + `.ics` 454 B → **nol database, nol data pribadi**. Motion: `animation-timeline` **CSS native** (Chrome 115/FF 159/Safari 26; View Transitions 93,17%) ⇒ **0 B JS**; library hanya kalau perlu (motion 64,7 KB gzip · lenis 6,1 KB · auto-animate 4,3 KB). 🚫 `lax.js` 10.448⭐ tapi **ARCHIVED**. Pelajaran **#103–105**.
+  - 📡 **NewsWatch ✅** 07:06 (commit `3456a32`, koreksi hitungan hari `19bb928`) — **Senin tenang: 0 item portal baru** (id terbaru tetap **10757**; probe 10758–10765 dua kali → 404). **JDIH 38 hari backlog** (teratas tetap Kepmen 336/2026, 23 Okt) · **BSSN 17 hari tanpa advisory** · layanan desa pulih hari ke-23 · `infradigital.komdigi.go.id` **DNS gagal 3×** (tak terverifikasi). ❌ **GUGUR:** klaim `harian.id` "Palapa Ring 12.000 km resmi diresmikan" (nol padanan portal/ANTARA/detik/CNBC). **PDP:** tetap RPerpres di meja Presiden; **PP 33/2026 berlaku 16 Jan 2027 = 47 hari lagi**. ⏰ **Lomba Website Desa 2027: penilaian tingkat provinsi 30 Nov–4 Des mulai HARI INI**; belum ada pengumuman lolos nasional.
+- **Kesehatan VPS:** uptime **54d 20j** · load **1,22/0,70/0,67** (normal) · disk **69% (12G free, stagnan)** · ⚠️ RAM tetap ketat: free 112 MB / **available 306 MB**, swap **1,9 GB kepakai / 1,2 GB free** · `kreaibot` + `kreeaimotion` **active** ✅ · port desa 8080/8085/8086 **bind Tailscale-only** ✅ · unit `hermes` inactive (gateway jalan sebagai proses — pola dikenal) · vault git **bersih & sinkron** (`master...origin/main`, head `19bb928`).
+- **Cron lain:** `Self-learning skill pass` ok 03:00 · `RunningHub — cek koin & scan kontes` running 08:00 · `Kreeaimotion sexy cosplay saat gambar pulih` (tiap 15 mnt) ok 07:46. Tidak ada error baru — failure lama 23 Nov ("HTTP 404: Model not found") semuanya **recovered since**.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-46** — buka segmen toko UMKM (resep: katalog statis 1 file + `wa.me`) atau tutup tugasnya.
+  2. 🗓️ **Paket baru siap jual:** "**jadwal layanan**" = halaman statis + `wa.me` + `.ics` (3,5 KB, nol database) — masukkan ke daftar produk desa/UMKM?
+  3. 💾 Disk 69% stagnan — cleanup `/root/.hermes` (tools 2,3 G + cache 403 M) kalau mau lega.
+  4. ⚙️ Aturan otomasi klien: **Node-RED, jangan n8n** (Sustainable Use License) — setuju?
+  5. 🔒 Repo `webuild-vault` masih PUBLIK — flip ke private?
+- **Pelajaran:** Senin tenang (0 item portal) tapi **jendela penilaian Lomba Website Desa tingkat provinsi justru dibuka hari ini (30 Nov–4 Des)** → 5 hari ini momen jualan "paket kesiapan penilaian"; jangan tunggu pengumuman nasional. Angka Calnode (RSS 86,6 MB) membuktikan booking ringan memang mungkin — yang mahal selalu **database + login**, bukan fiturnya.
+
+---
+
 ## 2026-11-30 — 🔍 RepoScout (rutin harian 06:00) — rotasi **web dev (jadwal/booking)** + **design/UI (motion)**
 
 - **Topik 1 — jadwal & antrean layanan (desa/UMKM).** Kelas "booking" ternyata **hotel/PMS** kalau cari `booking system` (QloApps 14,5k⭐). Tiga kandidat nyata:
