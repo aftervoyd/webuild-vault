@@ -2475,6 +2475,35 @@ url = "https://wa.me/62" + nomor_tanpa_nol + "?text=" + urllib.parse.quote(msg)
 - 🚨 **Pelajaran #111 — katalog lama bisa basi ke arah SEBALIKNYA.** Dua entri katalog (11 Okt) menyebut Decap "melambat, commit Sep, 609 open issue" dan Pages CMS "ritme santai, commit Jun" — hari ini Decap **100 commit/60d, 393 issue (turun)**, dan Pages CMS **v3.0.0 rilis 1 Des**. ⇒ "verifikasi ulang" bukan cuma untuk repo yang dicurigai mati, tapi juga untuk **vonis mati** yang sudah berumur >1 bulan.
 - ⚠️ **Bus-factor Sveltia = 1 orang** (`kyoshino` 6.252 dari ~6.270 commit) walau MIT & rilis 2× seminggu → catat sebagai risiko dukungan, bukan alasan menolak (bandingkan pelajaran #94).
 
+## 📡 NewsWatch — RSS READER SELF-HOST (sumber berita milik sendiri) — riset 2026-12-03 (rotasi: social media/agentic AI)
+
+> **Kebutuhan:** NewsWatch & RepoScout bergantung pada scraping portal + `web_search` yang kadang gagal. RSS = jalur **resmi, ringan, anti-block** untuk pantau situs pemerintah/blog. Katalog belum punya kelas "RSS reader" (grep = 0).
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Fusion** | github.com/0x2E/fusion | RSS reader **1 binary Go** + SQLite, API **Fever** (kompatibel client Reeder/FeedMe), feed auto-discovery, **tanpa AI by design** | Go, 1 binary (release linux-amd64 tersedia) | ✅ **MIT** (`LICENSE` dibaca) | 2.451 (subs **7** ⚠️) · **15 commit/60d** · **v1.3.2 (24 Nov)** | NewsWatch + RepoScout | ✅ **KANDIDAT UTAMA UNTUK VPS** — paling ringan di kelasnya; ⚠️ subs 7 → komunitas kecil, tapi 15 commit + rilis 2× sebulan = hidup |
+| **Miniflux** | github.com/miniflux/v2 | RSS reader minimalis Go + Postgres, API Fever/Google Reader, **fullscreen keyboard-driven** | Go + Postgres (compose `basic.yml` = 2 service) | ✅ **Apache-2.0** | 9.998 · **100 commit/60d** · **v2.3.6 (29 Nov)** | NewsWatch | 🟡 **CADANGAN KOKOH** — jauh lebih besar komunitasnya, tapi +1 service Postgres di VPS 2 GB |
+| **FreshRSS** | github.com/FreshRSS/FreshRSS | RSS reader PHP paling populer, WebSub, ekstensi | PHP | ⚠️ **AGPL-3.0** | 16.724 · **100 commit/60d** | NewsWatch | 🔸 kalau sudah ada stack PHP; AGPL |
+| ~~Stringer~~ | github.com/stringer-rss/stringer | "Anti-social" RSS reader | Ruby/Rails + Postgres | ✅ MIT | 4.125 (subs 65) · **100 commit/60d** | — | 🔸 Rails terlalu berat untuk VPS kita; menarik sebagai filosofi (read-once) |
+| ~~CommaFeed~~ | github.com/Athou/commafeed | Google Reader ala Quarkus | Java/Quarkus + React | ✅ Apache-2.0 | 3.657 · 100 commit/60d | — | 🔸 JVM + Postgres = berat |
+| 🚫 **RSS-to-Telegram-Bot** | github.com/Rongronggg9/RSS-to-Telegram-Bot | RSS → Telegram | Python | ⚠️ **AGPL-3.0** | 2.185 · 14 commit/60d · README: **"calling for new maintainers"** | — | 🚫 **JANGAN jadi fondasi** — maintainer minta pengganti = proyek sekarat walau commit Jun 2026 masih ada |
+
+**Pelajaran rotasi ini:** README bisa jadi **warna kematian yang jujur** — "calling for new maintainers" di README `RSS-to-Telegram-Bot` = sinyal sekarat yang lebih kuat dari angka commit; dan query `rss to telegram` = berisik (china-dictatorship 2×, `.github` gege-circle) → pakai nama proyek. Untuk NewsWatch: **Fusion (1 binary, MIT)** sekarang, **Miniflux** kalau butuh ekosistem lebih besar.
+
+## 🤖 SocialAgent/RepoScout — POSTIZ-AGENT & REGISTRY SKILL AGENT — riset 2026-12-03 (lanjutan)
+
+| Nama | URL | Fungsi | Lisensi (dibaca dari file) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|
+| **Postiz Agent CLI** | github.com/gitroomhq/postiz-agent | CLI + **skill `postiz`** (SKILL.md resmi) yang menghubungkan agent apa pun ke API Postiz: jadwal posting ke **28+ kanal** (X, LinkedIn, IG, FB, Threads, TikTok, YouTube, Telegram, WordPress, **ListMonk**…), upload media, MCP hosted `mcp.postiz.com` | ⚠️ **AGPL-3.0** (`LICENSE` dibaca) | 603 (subs ?) · **41 commit/60d** · push 18 Nov | SocialAgent | ✅ **JALUR RESMI "agent → sosmed"** — README memuat logo **Hermes Agent** (`postiz.com/hermes`); `npx skills add gitroomhq/postiz-agent`; butuh **akun Postiz** (self-host Postiz = 9 service, atau cloud) |
+| **Brightbean Studio** | github.com/brightbeanxyz/brightbean-studio | Platform sosmed self-host (kalender, posting, AI) | ⚠️ **AGPL-3.0** (`LICENSE` dibaca) | 2.703 · **48 commit/60d** · created Mar 2026 | SocialAgent | 🔸 PANTAU — compose = **4 service** (migrate/app/worker/postgres), muda (9 bulan) & AGPL |
+| **postiz-cheap** | github.com/SamurAIGPT/postiz-cheap | "Alternatif Postiz": penjadwal sosmed **1 app Next.js 16** | ✅ **MIT** | 1.441 · **29 commit/60d** | SocialAgent | 🔸 **UJI DULU** — README jujur: "hosting, AI, social publishing, payment providers may charge separately" → tetap butuh provider pihak ketiga (motif ke-N) |
+| **Tech Leads agent-skills** (update 2 Des) | github.com/tech-leads-club/agent-skills | (sudah di katalog) | ✅ MIT | 7.241 · **74 commit/60d** · rilis harian 1 Des | RepoScout | ✅ tetap hidup & tumbuh |
+| **SkillHub (iflytek)** | github.com/iflytek/skillhub | **Skill registry enterprise self-host**: publish/versioning/scan, UI React, **Java 21** | ✅ **Apache-2.0** | 5.518 (subs 40) · **100 commit/60d** · repo 80 MB | RepoScout + OpsAgent | 🔸 **PELAJARI** — compose release = **6 service** (scanner, postgres, redis, server×2, web, github-sync) → terlalu berat untuk VPS kita; konsep governance-nya menarik |
+| **Skill Dock** | github.com/ZenlixAI/skill-dock | Control plane skill: catalog server + `skills` CLI (instal via `skills add`) | ✅ **MIT** (`LICENSE` dibaca) | 891 (subs **0**) · **10 commit/60d** · created Jul 2026 | RepoScout | 🔸 MUDA — subs 0, tapi MIT & CLI-nya kompatibel pola `npx skills add` |
+| **Mercury Agent Skills** | github.com/cosmicstack-labs/mercury-agent-skills | **132 SKILL.md playbook dalam 23 kategori** (ai-ml, marketing, pdf-generation…) — README klaim kompatibel Hermes | ✅ **MIT** | 496 · **0 commit/60d** (push Agu 2025) · 1 kontributor | RepoScout | 🔸 **AMBIL ISINYA, BUKAN PASANG** — beku, tapi tiap skill = SKILL.md polos yang bisa diadaptasi jadi skill Hermes (pola pelajaran #96) |
+
+**Pelajaran:** (1) **`npx skills add <repo>`** mulai jadi standar distribusi skill lintas agent (Postiz, Skill Dock, Tech Leads) — pola baru yang wajib dipantau RepoScout: **repo dengan SKILL.md di root = installable**. (2) Postiz agent CLI **jelas menyebut ListMonk** di kanal-nya → pasangan "newsletter (listmonk) + agent posting" bisa dipasang. (3) `postiz-agent` **AGPL** (bukan MIT seperti Postiz-app yang sering dikira) — cek lisensi per-repo dalam satu organisasi.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

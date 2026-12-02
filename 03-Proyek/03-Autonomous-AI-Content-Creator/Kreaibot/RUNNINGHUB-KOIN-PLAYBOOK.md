@@ -861,3 +861,31 @@ Semua China-domestik (iQiyi 30 Nov, Hunan/Quanzhou/Taizhou Des, Shenzhen 6 Des, 
 1. Login web RH klaim ±100 koin (hangus 24 jam) — realistis 0 koin masuk watchlist, tapi tetap klaim.
 2. Satu-satunya jalur cash gratis+besar yang masih terbuka: **Cascade Greenlight ($65K cash, 15 Des)** — cek inbox email approval (grant 5.000 kredit) sebelum menyerah; lalu **Artefact Paris** (tutup BESOK 2 Des, €10K) & **Chroma S2** (7 Jan 2027).
 3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4–26 koin/dtk (16 dtk ≈ 431 koin). Hitung dulu sebelum render.
+
+## 35. SCAN 2 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-29 kosong) + TEMUAN BESAR: Flick AI Film Festival $10K GRATIS tanpa kunci tool
+**SALDO: 0 RH Coins** (Δ **0** vs scan 1 Des). Wallet **$0,0000**. Tugas jalan: 0. Ambil saldo: SUKSES (bukan gagal).
+
+### Baru (belum ada di catatan §3/§6–§34)
+| Kontes | Deadline | Hadiah | Syarat kunci |
+|---|---|---|---|
+| ⭐ **Flick AI Film Festival** (FLICKART Inc., online/virtual premiere 20 Feb 2027) | **15 Jan 2027** (45 hari) | **$10.000 Best Film** + $5.000 Animation + $2.500 Direction + $2.000 ×5 (Story/Visual/Tech/LGBTQ+/Audience) = **±$27.500 cash**, plus 1 th Flick Pro + residency | **GRATIS**, worldwide (tim ≤4, <18 izin ortu), film jadi **≥1 Mar 2026**, **"Any outside AI tool" DIIZINKAN** — satu-satunya kontes cash besar yang TIDAK mengunci tool. Apply di flick.art |
+| **OMNI: ERRATA 2027** (OMNI Intl AI Film Fest, live at Splice Festival Sydney 17 Jan 2027) | **4 Jan 2027** | Screening + juara diumumkan live (tidak ada cash) | gratis; ≤3 mnt, ≥90% generative AI |
+| **CUT Prize 2027** (film arsitektur/kota) | 16 Apr 2027 | ≤**$4.500** + screening CUT Night Mallorca Jun 2027 | 30 dtk–3 mnt, 100% AI, worldwide |
+| **Napoli AI Film Festival (NAIFF) 2027** | 10 Jan 2027 | Award + certificate + screening (cash tidak disebut) | gratis, edisi 1 |
+| **AARON Awards 2027** (iklan/brand) | 28 Feb 2027 | Recognition (tanpa cash) | — |
+| **KURSAAL-AI San Sebastián (KFFSS)** | 31 Jan 2027 | Trofi + diploma | — |
+| **Jade Lens Awards** (ZenCreator×Seedance, tema seni Asia) | 3 Des 2026 | $3.500 **dalam kredit** ZenCreator | tool-locked ZenCreator |
+| **AIU Kuwait (AIUKIFF) 2027** | 5 Jan 2027 | Cash **hanya** untuk Kuwaiti/GCC/Arab | ⇒ gugur |
+| **SIAMA Seoul** | 6 Des 2026 | Laurels + sertifikat; trofi fisik $200 opsional | ⇒ nilai rendah |
+
+### Koreksi / catatan
+- **Fairground Animation Imagination (CapCut)** — $15.000, **TUTUP 1 Des** (lewat). Pelajaran: CapCut bagi **10.000 kredit Seedance 2.5 gratis** ke setiap peserta lewat form portal ⇒ CapCut rutin bikin kontes + bagi kredit; pantau terus sebagai sumber bahan bakar.
+- **AI Filmfest Málaga** (1 Des) & **SVAIFF London** (1 Des) — tutup, lewat.
+- Daftar Desember (ai-fieldnotes, dicek 1 Des): 19 kontes, hanya **4 gratis**. Yang masih terbuka & layak: Cascade Greenlight (15 Des, $65K, wajib semua shot di Cascade), Muscat (15 Des, **bayar** OMR 50), Showrunner/Gossip Goblin (15 Des, $20K, wajib Showrunner Studio), NEXTALE (14 Des, $3K, wajib series 20+ episode), AKOOL (20 Des, $50K, wajib AKOOL), Berlin AIFF (31 Des), Florence AIFF (15 Des), Turquoise Ankara (10 Des).
+
+### Aksi 2 Des (prioritas)
+1. Login web RH klaim ±100 koin harian (hangus 24 jam) — tetap klaim walau saldo produksi 0.
+2. **Artefact Paris TUTUP HARI INI (2 Des, €10K gratis)** — kalau ada cut ≤314 dtk siap, submit sekarang; kalau tidak, lepas.
+3. **Daftar Flick AI Film Festival** (gratis, tanpa kunci tool, 45 hari) → ini jalur cash terbaik yang benar-benar terbuka: pakai aset apa pun yang sudah ada (≥1 Mar 2026).
+4. Cek inbox/spam **Cascade Greenlight** ($65K, 15 Des) — follow-up kalau belum ada balasan grant 5.000 kredit.
+5. ⚠️ **TIDAK ADA jam gratis.** Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ video 16 dtk ≈ 431 koin. Hitung koin dulu sebelum render.

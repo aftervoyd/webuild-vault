@@ -1,3 +1,9 @@
+## 2026-12-03 — 🔍 RepoScout (rutin harian)
+
+- **Rotasi: RSS reader self-host (NewsWatch) + agent-posting & skill registry (SocialAgent).** 🚫 **RSS-to-Telegram-Bot** (2.185⭐) = README *"calling for new maintainers"* → sinyal sekarat; yang hidup: **Fusion** (MIT, 1 binary Go + SQLite, v1.3.2 24 Nov) kandidat utama VPS & **Miniflux** (Apache-2.0, 10k⭐, 100 commit/60d) cadangan kokoh. 🤖 **`gitroomhq/postiz-agent`** (603⭐, AGPL, 41 commit/60d) = skill + CLI resmi untuk agent posting ke **28+ kanal** (README ada logo **Hermes Agent** + MCP hosted; `npx skills add gitroomhq/postiz-agent`) — jalur resmi "agent → sosmed" tanpa otomasi UI. Catatan lisensi: satu org bisa beda-beda — `postiz-agent` **AGPL**. Skill registry baru: **SkillHub** (5.518⭐ Apache-2.0, tapi 6 service) & **Skill Dock** (MIT, muda) → **terlalu berat untuk VPS; pola `npx skills add <repo>` = standar distribusi skill baru** yang perlu dipantau.
+- 🎯 **Saran untuk SocialAgent:** jangan pasang otomasi UI (MultiPost) untuk posting klien — jalur **Postiz (cloud atau self-host di tempat lain) + postiz-agent skill** lebih aman; kanal-nya jelas dukung **ListMonk** → bisa jadi pasangan newsletter + agent.
+- **Pelajaran #112 (baru):** README "calling for new maintainers" = sinyal kematian yang lebih kuat dari angka commit; dan **`npx skills add <repo>` + SKILL.md di root = repo "installable"** — tambah gerbang baru saat menilai repo skill/registry.
+
 ## 2026-12-02 — 📡 NewsWatch (rutin harian 06:00)
 
 - **Portal Komdigi: 9 item (semua Selasa 1 Des 2026), 10758–10766; 10767+ = 404.** Hari kosong 29–30 Nov **tertutup**. Setelah disaring: **7 item Komdigi + 2 rilis Istana** (10761 jaminan Natal, 10762 Nataru 127 juta orang = kategori "Berita Pemerintahan").
