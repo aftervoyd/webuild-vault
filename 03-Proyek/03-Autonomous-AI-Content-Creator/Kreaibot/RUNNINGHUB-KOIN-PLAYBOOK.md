@@ -839,3 +839,25 @@ Keduanya **mustahil tanpa kredit**. Satu-satunya bahan bakar = **email approval 
 1. Login web RH klaim ±100 koin harian (hangus 24 jam).
 2. Realistis: tanpa saldo, jalur produksi = platform yang membagi kredit (HeyGen/Migoo/TapNow/NEXMUSE) bukan RunningHub.
 3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4–26 koin/dtk (16 dtk ≈ 431 koin). Hitung dulu.
+
+## 34. SCAN 1 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-28 kosong) + 2 kontes baru (keduanya BERBAYAR) + 2 koreksi
+**SALDO: 0 RH Coins** (Δ **0** vs scan 30 Nov). Wallet **$0,0000**. Tugas jalan: 0.
+
+### Baru (belum ada di catatan)
+| Kontes | Deadline | Hadiah | Syarat kunci |
+|---|---|---|---|
+| **Muscat AI Film Festival (MAIFF 2026, ed.1, Oman)** | **15 Des 2026** | pool **OMR 20.000 (~$52K)**: Best AI Film OMR 10K (~$26K), Artistic Direction & Technical Innovation OMR 5K masing-masing | ❗**BERBAYAR OMR 50 (~$130)/film** (cover s/d 3 kategori). 3–7 mnt, worldwide 18+, film selesai 1 Jan 2024–deadline, AI meaningful. Finale Royal Opera House Muscat 19 Jan 2027 |
+| **OmniRogue Midnight Premiere** | 20 Des 2026 | **$5.000 cash** ($2.500/$1.500/$1.000) + Top 20 kredit | ❗**wajib plan berbayar** (mulai $14,99/bln, aktif s/d pengumuman) + semua shot di Cinema Studio; tema wajib ada momen jam 00:00 |
+
+### Koreksi
+- **HeyGen Video Contest** — cash nyata **$15.000** (bukan $20K+; $5K sisanya kredit MiniMax API). Deadline **1 Des 11:59 PT = HARI INI**. Gratis, tak perlu plan berbayar, ≥70% via HeyGen Video 1.0/MCP, posting di X.
+- **Migoo Video Challenge** — deadline resmi **31 Des** (bukan 6 Des) TAPI **hanya penduduk AS 18+** ⇒ **GUGUR untuk kita**. Coret dari daftar.
+- **AI ZONE** tutup 30 Nov (lewat). **Dubai AI Film Award $1 jt** sisa **4 hari** (5 Des), wajib ≥70% Dreamina Seedance — mustahil tanpa kredit.
+
+### aibetas.com/competition-calendar (17 lomba)
+Semua China-domestik (iQiyi 30 Nov, Hunan/Quanzhou/Taizhou Des, Shenzhen 6 Des, SHEIN 9 Des, Wudang 10 Des, Weibo 短剧 10 Jan, Zhenjiang/Weifang 31 Des) → butuh identitas/rekening China. Satu-satunya yang "terbuka" tetap tidak bisa dibayar ke Indonesia. **0 yang layak.**
+
+### Aksi
+1. Login web RH klaim ±100 koin (hangus 24 jam) — realistis 0 koin masuk watchlist, tapi tetap klaim.
+2. Satu-satunya jalur cash gratis+besar yang masih terbuka: **Cascade Greenlight ($65K cash, 15 Des)** — cek inbox email approval (grant 5.000 kredit) sebelum menyerah; lalu **Artefact Paris** (tutup BESOK 2 Des, €10K) & **Chroma S2** (7 Jan 2027).
+3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4–26 koin/dtk (16 dtk ≈ 431 koin). Hitung dulu sebelum render.
