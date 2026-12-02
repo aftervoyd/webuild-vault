@@ -1,3 +1,28 @@
+## Ringkasan Terbaru (3 Des 2026 — Kamis; portal 7 item (1–2 Des), ALERT social engineering domain.go.id, H-1 penetapan peringkat provinsi lomba)
+
+**1) 🚨 domain.go.id — SURAT PEMBERITAHUAN BARU (kartu teratas listing): "Waspada Modus Permintaan Data Mengatasnamakan Registrar Nama Domain Instansi Pemerintah".** Surat Direktur Aplikasi Pemerintah Digital **No. B-771/DJTPD.4/AI.01.01/12/2026 tgl 1 Des 2026** (tayang epoch `1796197906` ≈ 3 Des): ada pesan/permintaan pemutakhiran data **mengatasnamakan Tim Nama Domain Instansi Pemerintah** → **social engineering** untuk mencuri identitas pengelola domain & **kredensial akun Domain.go.id**. Ditujukan ke Pusdatin K/L, Kadis Kominfo prov/kab/kota, Pejabat Nama Domain Instansi. Imbauan: verifikasi lewat kanal resmi; semua proses domain **hanya via aplikasi registrar di domain.go.id**; **jangan berikan data pribadi/kredensial/sandi/OTP** ke pihak tak terverifikasi.
+- 💰 **Dampak Webuild:** modus ini persis menyasar **pengelola domain pemerintah** = profesi kita. (a) Masukkan **prosedur verifikasi permintaan perubahan domain** ke SOP layanan klien desa (semua permintaan domain hanya lewat panel resmi, tolak email/WA mentah); (b) bahan edukasi klien: "jangan berikan sandi/OTP ke siapa pun"; (c) kirim surat ini ke Diskominfo kabupaten sebagai bukti servis. ⚠️ Surat menyebut Domain.go.id — penerapan ke `.desa.id` = **inferensi** (dasar hukumnya tetap Permen 5/2025).
+- Kartu `/berita/41` (uji coba DNS `.desa.id`) & `/berita/40` tetap di bawahnya; tidak ada kartu lain baru.
+
+**2) Portal Komdigi: 7 id baru (10767–10771, 10765–10766 sudah tercatat kemarin) — 5 item bertanggal 1–2 Des.** Probe 10765–10780 (UA browser, jeda 4 dtk) → **10772+ = 404**. Rincian baru:
+- **10767 · SP 292/HM-KKD/12/2026 (Rabu 2 Des 13:30)** — Wamen Nezar: **modul PP TUNAS** kini menyasar **anak secara langsung** (sebelumnya platform & orang tua) — edukasi perundungan siber; implementasi 2027.
+- **10768 (2 Des 15:30, tanpa no. SP)** — **Lentera** (Talenta Fiber Optik Nusantara): **1.000 siswa SMK** Sumut & Kupang; 480 alumni sebelumnya terserap industri.
+- **10769 · SP 294/HM-KKD/12/2026 (16:05)** — Wamen Nezar (Media Sustainability Forum, Dewan Pers): AI di redaksi harus jaga **integritas informasi** ("AI Overview: fakta & opini bercampur").
+- **10770 · SP 293/HM-KKD/12/2026 (16:00)** — Empat langkah penataan ekosistem media era AI; langkah pertama: **tinjau ulang Perpres 32/2024 (Publisher Rights)**. Relevansi Webuild rendah, tapi sinyal regulasi media-AI yang bisa bergulir ke 2027.
+- **10771 (17:00, kategori Berita Komdigi)** — Lentera Deli Serdang (lanjutan 10768).
+- Relevansi Webuild hari ini: **rendah–sedang** (talenta & media, bukan domain/PDP). Item penting justru di domain.go.id (poin 1).
+
+**3) JDIH: produk tetap 41 hari tanpa unggahan baru.** `produk_hukum/kategori` 200 / 98 KB; teratas tetap **Kepmen 336/2026 (unggah 23 Okt)**. **Rancangan PUU tetap 34 · Partisipasi Publik tetap 23** — tidak ada perubahan antar-run. Tulis eksplisit: *kemungkinan backlog unggah JDIH, bukan berarti tidak ada Permen.*
+
+**4) BSSN & layanan desa: tidak berubah.** BSSN teratas tetap **Microsoft 365 Global Outage (13 Nov)** = **20 hari tanpa dokumen baru**. **Layanan desa pulih hari ke-27** (`layanan.desa.id` 200/1.075 B halaman aplikasi; `website.desa.id` 200). `infradigital` tidak dicek ulang run ini (DNS gagal 3× kemarin).
+
+**5) 🏆 LOMBA WEBSITE DESA — H-1: peringkat provinsi ditetapkan BESOK (4 Des 2026).** Hasil kab/kota mulai bocor publik via media daerah: **Bulukumba (Sulsel)** — Desa **Bonto Matene** juara 1 kabupaten, nilai **DPMD 46 + Kominfo 34 = 80,00**, lolos ke provinsi (`radarselatan.fajar.co.id`, 1 Des); **Purworejo (Jateng)** — Desa **Krandegan** lolos seleksi kabupaten (`krandegan.id`, 30 Nov); **Kebumen** sudah umumkan pemeringkatan web desa tingkat kabupaten 23 Nov (situs kecamatan). Pola skor baru ini **memperkuat tesis kemarin**: skor 80-an = ruang perbaikan besar, selisih DPMD vs Kominfo konsisten muncul.
+- ⏰ Jadwal lanjutan: **peringkat provinsi 4 Des** → wawancara **7–11 Des** → verifikasi lapangan **14–23 Des** → penghargaan **15 Jan 2027** (Mojokerto). **PP 33/2026 = 44 hari** (16 Jan 2027).
+- 💰 **Aksi Webuild besok (4 Des):** jalankan `web_search "lomba website desa <provinsi> peringkat provinsi"` per provinsi sasaran; sasar finalis berskor 80–93 dengan paket audit + pendampingan wawancara/lapangan; setelah itu buka pasar ±72 ribu desa non-peserta.
+
+**Kesimpulan harian:** perubahan paling actionable hari ini = **surat peringatan social engineering domain pemerintah** (langsung jadi SOP klien Webuild) + **countdown lomba** (peringkat provinsi 4 Des). Portal Komdigi hari ini berita talenta/media — tidak mengubah strategi.
+
+---
 ## Ringkasan Terbaru (2 Des 2026 — Rabu; portal 9 item (1 Des), SKOR PER DESA lomba desa kini publik, peringkat provinsi ditetapkan LUAR 2 HARI)
 
 **1) Portal Komdigi: 9 id hidup (10758–10766 = semuanya bertanggal Selasa 1 Des 2026) — 7 Komdigi + 2 rilis Istana (disaring).** Probe 10758–10775 (UA browser, jeda 4 dtk, badan semua >5 KB, bukan "Komdigi Error Page") → **10767+ = 404**. Hari kosong sebelumnya (29–30 Nov) **tertutup**: semua item 1 Des terbit sore–malam (08:30 → 19:30).

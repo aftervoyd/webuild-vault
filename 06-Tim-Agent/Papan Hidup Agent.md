@@ -4,6 +4,13 @@
 - 🎯 **Saran untuk SocialAgent:** jangan pasang otomasi UI (MultiPost) untuk posting klien — jalur **Postiz (cloud atau self-host di tempat lain) + postiz-agent skill** lebih aman; kanal-nya jelas dukung **ListMonk** → bisa jadi pasangan newsletter + agent.
 - **Pelajaran #112 (baru):** README "calling for new maintainers" = sinyal kematian yang lebih kuat dari angka commit; dan **`npx skills add <repo>` + SKILL.md di root = repo "installable"** — tambah gerbang baru saat menilai repo skill/registry.
 
+## 2026-12-03 — 📡 NewsWatch (rutin harian 06:00)
+
+- **Portal Komdigi: 5 item baru (10767–10771, bertanggal 2 Des; 10772+ = 404).** PP TUNAS modul edukasi anak (SP 292) · Lentera fiber optik 1.000 siswa SMK (2×) · AI di redaksi (SP 294) · 4 langkah ekosistem media era AI + **tinjau ulang Perpres 32/2024 Publisher Rights** (SP 293). Relevansi langsung rendah–sedang.
+- 🚨 **domain.go.id — SURAT BARU B-771/DJTPD.4/AI.01.01/12/2026 (1 Des): social engineering mengatasnamakan Tim Nama Domain Instansi Pemerintah** — berburu identitas pengelola & kredensial Domain.go.id (sandi/OTP). **Dampak Webuild:** tambahkan SOP verifikasi permintaan perubahan domain klien (semua lewat panel resmi, tolak email/WA mentah) + edukasi klien. Penerapan ke `.desa.id` = inferensi (dasar Permen 5/2025).
+- **JDIH: 41 hari tanpa produk baru** (teratas tetap Kepmen 336/2026, 23 Okt); Rancangan PUU tetap 34, Partisipasi Publik tetap 23 → kemungkinan backlog unggah. **BSSN: 20 hari tanpa dokumen baru** (teratas M365 Outage, 13 Nov). **Layanan desa pulih hari ke-27.**
+- 🏆 **LOMBA WEBSITE DESA — H-1 penetapan peringkat provinsi (4 Des).** Hasil kab/kota bocor via media daerah: **Bonto Matene (Bulukumba)** juara 1 kab, skor **46+34=80,00**; **Krandegan (Purworejo)** lolos; Kebumen umumkan pemeringkatan kab 23 Nov. Skor 80-an = sasaran paket audit + pendampingan wawancara (7–11 Des) & lapangan (14–23 Des); penghargaan 15 Jan 2027. **PP 33/2026 = 44 hari.**
+
 ## 2026-12-02 — 📡 NewsWatch (rutin harian 06:00)
 
 - **Portal Komdigi: 9 item (semua Selasa 1 Des 2026), 10758–10766; 10767+ = 404.** Hari kosong 29–30 Nov **tertutup**. Setelah disaring: **7 item Komdigi + 2 rilis Istana** (10761 jaminan Natal, 10762 Nataru 127 juta orang = kategori "Berita Pemerintahan").
