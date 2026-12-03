@@ -2504,6 +2504,27 @@ url = "https://wa.me/62" + nomor_tanpa_nol + "?text=" + urllib.parse.quote(msg)
 
 **Pelajaran:** (1) **`npx skills add <repo>`** mulai jadi standar distribusi skill lintas agent (Postiz, Skill Dock, Tech Leads) — pola baru yang wajib dipantau RepoScout: **repo dengan SKILL.md di root = installable**. (2) Postiz agent CLI **jelas menyebut ListMonk** di kanal-nya → pasangan "newsletter (listmonk) + agent posting" bisa dipasang. (3) `postiz-agent` **AGPL** (bukan MIT seperti Postiz-app yang sering dikira) — cek lisensi per-repo dalam satu organisasi.
 
+## 🎨 DesignerBot/WebBuilder — BEDAH DALAM `Leonxlnx/taste-skill` — riset 2026-12-04
+
+Repo sudah dicatat 6 Des di riset browser-agent (⭐ 96,4k saat itu, sekarang **125.164⭐**). Rotasi hari ini = bedah ISI-nya, karena ini **skill anti-template** yang persis prinsip produk Webuild.
+
+**Fakta repo:** MIT (`LICENSE` dibaca, copyright 2026 Leonxlnx) · commit terakhir `main` 26 Nov 2026, **100 commit/60d** · rilis v2.5.1 (7 Nov) · repo **105 MB** (jangan clone — ambil per-file). Skill-nya SATU folder: `skills/taste-skill/` = SKILL.md 31 KB + **1.631 file** (1594 di `assets/`).
+
+**Anatomi skill (yang menarik buat Webuild):**
+- **SKILL.md 31 KB + hooks Stop** — hook `gate.mjs` dijalankan otomatis saat agent selesai → build yang belum lolos checker **tidak bisa dianggap selesai** (pola "finish gate" yang bisa kita tiru untuk skill sendiri).
+- **"Deal, never choose by taste"** — palet warna, pairing font, dan layout hero **dibagikan acak dari library JSON** (`palettes.json` + `type.json` + `deal.mjs`) dengan riwayat per-proyek, supaya 2 situs klien tidak pernah kembar → jawaban langsung atas masalah "AI-generated = semua mirip".
+- **1.594 file aset**: 22 komponen efek siap pakai (`fx-avatar` s/d `fx-tabs`) + `sections-library.md` + `layout-v4.md` (22 file referensi di `references/`).
+- **Layer copy anti-slop** (`copy-voice.md`, `copy-tells.md`, `copy-lint.mjs`): daftar kata ban (delve, seamless, robust…), **device budget** (tiap trik copy boleh 1× per halaman), deteksi "slop generasi baru" (satu voice untuk semua klien, angka inventif, nama tokoh yang sama di situs tak terkait).
+- **Kebijakan foto ketat**: foto stok hanya boleh mengisi slot DETAIL, maks **1 dari 3 foto** halaman, hero wajib foto milik klien; tiap `<img>` wajib `data-source` (`client`/`stand-in`/`library-057`).
+- **"Never" list**: larang fade-in scroll per-section, parallax teks, scroll-jacking, **violet/lavender sebagai warna desain**, ulasan/angka inventif.
+- Butuh **Node 22+ & Chrome/Chromium** (gate membuka halaman lokal) → jalankan di **PC**, bukan VPS. Install: `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend`.
+
+**Pelajaran (baru, #113):** Skill kelas "taste/design" terbaik = bukan deskripsi gaya, tapi **MESIN KEPUTUSAN**: RNG berriwayat (deal) + gate terprogram (checker Stop-hook) + linter copy. Deskripsi prose di SKILL.md bisa diabaikan model; gate.mjs tidak bisa. Pola ini yang harus ditiru skill Webuild sendiri.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Taste Skill (bedah dalam)** | github.com/Leonxlnx/taste-skill | Skill agent anti-template: deal palet/font/layout acak, finish gate, copy-lint, 22 komponen fx, kebijakan foto ketat | Node 22+, Chrome; SKILL.md + hooks | ✅ MIT (dibaca) | 125.164 (subs 303 ⚠️) · 100 commit/60d · v2.5.1 | DesignerBot + WebBuilder | ✅ **PELAJARI & ADAPTASI POLANYA** — hype-driven tapi kerja nyata; jalankan di PC; jangan pasang mentah-mentah di deliverable klien sebelum diuji |
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
