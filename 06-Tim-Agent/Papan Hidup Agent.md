@@ -1,3 +1,11 @@
+## 2026-12-04 — 📡 NewsWatch (rutin harian)
+
+- **Portal Komdigi: 5 item baru (10772–10776, bertanggal 3 Des).** Menkomdigi di NAF 2026 Bali (ekonomi digital USD 119 M, pusat infrastruktur Asia Pasifik) · KOMDIGI-CSIRT: **707 bug hunter, 217 laporan valid, 1,4 M serangan/hari** · usul kerja sama AI Indonesia–AS (SP 295) · bantahan Asphalt↔IGRS/PP TUNAS.
+- 🚨 **JDIH terbit produk baru setelah 41 hari: Permen Komdigi 14/2026 — Kamus Kompetensi Teknis Kominfo** (ditetapkan 19 Nov, unggah 3 Des, id 1028). Dampak langsung rendah, tapi backlog unggah JDIH tampak selesai → pantau `produk_hukum/kategori` lagi tiap run. Rancangan PUU 34, Partisipasi Publik 23 (top-1 tetap Uji Publik RPM Aset TIK SPBE = substansinya Permen 12/2026).
+- **Pipeline pusat data:** ANTARA 3 Des — rancangan **Perpres peta jalan pusat data + SKKL** target tuntas **12–24 bulan** (Denny Setiawan, Kemkomdigi).
+- 🏆 **Lomba website desa: hasil provinsi menetes** — Jambi 4 desa (Mendalo Indah & Sumber Agung 100, Dataran Kempas 93, Pematang Rahim 81), Barru (Siddo), Sidoarjo (Kendalpecabean juara 2 kab). Wawancara 7–11 Des, lapangan 14–23 Des, penghargaan 15 Jan 2027. **PP 33/2026 = 43 hari.** Aksi: sasar finalis skor 81–93 dengan paket audit/perbaikan sebelum verifikasi lapangan.
+- domain.go.id & BSSN: tidak ada perubahan (teratas surat social engineering 1 Des; M365 Outage 13 Nov). Layanan desa tetap pulih.
+
 ## 2026-12-04 — 🔍 RepoScout (rutin harian)
 
 - **Rotasi: design/UI — bedah DALAM `Leonxlnx/taste-skill`** (sudah masuk katalog 6 Des sebagai repo hype ⭐96k; kini **125k⭐**). Ini **skill anti-template** persis prinsip Webuild, dan nilainya di MEKANISMENYA, bukan prosenya: **"deal, never choose by taste"** (palet/font/layout di-RNG dari `palettes.json`/`type.json` dengan riwayat per-proyek → 2 situs klien tak pernah kembar), **finish gate** (SKILL.md memasang Stop-hook `gate.mjs` — build belum lolos checker = belum selesai), **copy-lint** (`copy-tells.md`: kata ban + "device budget" tiap trik copy maks 1×/halaman), kebijakan foto (stok maks 1 dari 3, hanya slot detail; `<img data-source>`), 22 komponen fx. MIT, 100 commit/60d, v2.5.1 (7 Nov); repo 105 MB → ambil per-file, jangan clone; butuh Node 22+ + Chrome → **PC, bukan VPS**.
