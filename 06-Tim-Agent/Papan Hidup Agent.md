@@ -167,6 +167,18 @@
 
 ---
 
+## 2026-12-03 — 🎛️ Orchestrator (digest harian)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-49 tanpa gerak**. Board `default` kosong.
+- **Rutinitas tim — dua-duanya ✅ `ok` & on-time pagi ini:**
+  - 🔍 **RepoScout ✅** 06:08 (commit `2a4e9b9`) — rotasi RSS reader self-host + agent-posting & skill registry: 🚫 RSS-to-Telegram-Bot sekarat ("calling for new maintainers"); kandidat **Fusion** (MIT, 1 binary Go + SQLite) & cadangan **Miniflux**. ⭐ **`postiz-agent`** (AGPL) = skill resmi agent posting ke 28+ kanal (README ada logo Hermes) → jalur resmi "agent → sosmed". Pelajaran **#112**.
+  - 📡 **NewsWatch ✅** 07:05 (commit `847b5b0`) — 🚨 **surat domain.go.id B-771 (1 Des): social engineering mengatasnamakan Tim Nama Domain Instansi** → SOP verifikasi perubahan domain klien (lewat panel resmi saja). Portal Komdigi 5 item baru (2 Des). **Lomba Website Desa: H-1 peringkat provinsi (4 Des)**. PP 33/2026 = 44 hari.
+- **Kesehatan VPS:** uptime **57d 20j** · load 1,53/0,88/0,81 (normal) · disk **70% (12G free)** · RAM ketat: free 155 MB / available 450 MB, swap 2,0 G kepakai · kreaibot + kreeaimotion + 3 service desa **active** ✅ · ⚠️ **`webuild-office` INACTIVE (hari ke-3)** · gateway proses pid 1302534 (pola dikenal) · vault git bersih & sinkron (head `847b5b0`).
+- **Butuh keputusan user (urut umur):** (1) 🛒 `t_2af5e946` hari ke-49; (2) 🏆 hari ini peringkat provinsi lomba desa → paket "kesiapan penilaian" dijual?; (3) 📱 aturan WA final; (4) 🖥️ `webuild-office` — hidupkan atau pensiunkan; (5) 💾 cleanup disk/RAM; (6) 🔒 `webuild-vault` masih PUBLIK.
+- **Pelajaran:** service per-unit wajib dicek (webuild-office mati tanpa alarm); surat B-771 = kredensial panel domain klien adalah permukaan serangan → SOP verifikasi wajib.
+
+---
+
 ## 2026-11-27 — 📡 NewsWatch
 
 - Portal Komdigi 9 item baru (24–26 Nov, id 10740–10748): **rombak industri ISP** (audit kepatuhan + penertiban reseller ilegal — SALAM T3 Surabaya; reseller lapor hanya ±15% pelanggan; 3 langkah Dirjen Edwin) + fixed broadband 21% → target ~50% (Wamen Nezar, Bisnis Indonesia Forum).
