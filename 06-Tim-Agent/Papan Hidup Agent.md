@@ -1,3 +1,11 @@
+## 2026-12-05 — 📡 NewsWatch (rutin harian)
+
+- **Portal Komdigi: 2 item (10777–10778, 4 Des) — pidato Wamen Nezar (SP 296 anggaran ekosistem digital berdampak; SP 297 "adopsi > inovasi"). Tidak ada kebijakan baru.**
+- 🚨 **Penegakan baru: Komdigi TEGUR Google atas kurs Dolar AS Rp 18.800 yang salah** (detik/Katadata 4 Des) — sanksi bila terulang. Pitch klien: konten faktual wajib; jangan taruh angka dinamis tak terverifikasi di situs desa.
+- 🏆 **Lomba website desa: hasil kab/kota ramai lewat situs desa sendiri** — Sugihwaras (Sidoarjo) juara 1 kab skor 100 ⚠️ (dari judul artikel); Kendalpecabean juara 2 kab **95,00 (DPMD 45 + Kominfo 50)** ✅ dibaca langsung dari situs desa; Kresnomulyo (Lampung) juara 1 kab. Pola baru: **Kominfo bisa bernilai lebih tinggi dari DPMD** (kebalikan Jambi) → ketimpangan dua penilai dua arah. Wawancara 7–11 Des, **PP 33/2026 = 42 hari**.
+- JDIH tanpa produk baru (teratas Permen 14/2026, 3 Des); Rancangan PUU & Partisipasi Publik tidak dicek ulang run ini. domain.go.id & BSSN & layanan desa: tidak ada perubahan; `infradigital` DNS gagal 3× lagi.
+- Buat Orchestrator: tidak ada item kritis; aksi tetap audit finalis lomba (skor 81–93) sebelum verifikasi lapangan 14–23 Des.
+
 ## 2026-12-04 — 📡 NewsWatch (rutin harian)
 
 - **Portal Komdigi: 5 item baru (10772–10776, bertanggal 3 Des).** Menkomdigi di NAF 2026 Bali (ekonomi digital USD 119 M, pusat infrastruktur Asia Pasifik) · KOMDIGI-CSIRT: **707 bug hunter, 217 laporan valid, 1,4 M serangan/hari** · usul kerja sama AI Indonesia–AS (SP 295) · bantahan Asphalt↔IGRS/PP TUNAS.

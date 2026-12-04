@@ -1,3 +1,32 @@
+## Ringkasan Terbaru (5 Des 2026 — Sabtu; portal 3 item (4 Des), 1 bug baru Google-kurs, hasil kab/kota lomba desa ramai dari situs desa sendiri)
+
+**1) Portal Komdigi: 2 id baru (10777–10778; probe 10779+ = 404).** Item 4 Des:
+- **10778 · SP 296/HM-KKD/12/2026 (Jumat 4 Des 09:30)** — Wamen Nezar (evaluasi program kerja): minta **anggaran pembangunan ekosistem digital lebih berdampak**. Relevansi rendah (internal).
+- **10777 · SP 297/HM-KKD/12/2026 (10:00)** — Wamen Nezar: **"adopsi teknologi lebih penting daripada sekadar mengejar inovasi"**. Penegasan/framing — tidak ada kebijakan baru.
+- Item 3 Des (10772–10776) sudah tercatat di note kemarin.
+
+**2) 🚨 BUG/PENEGAKAN BARU — Komdigi TEGUR GOOGLE atas kesalahan kurs Dolar AS Rp 18.800 di hasil pencarian** (detikInet 4 Des 23:00 & 22:20, detik finance d-8783547, Katadata Makro ✅ — ≥2 media). **Sanksi jika terulang**; dasar penegakan konten = takedown 4 jam **Kepmen 127/2026**. 💰 **Dampak Webuild:** bukti nyata penegakan atas konten salah di platform → pitch klien: "konten faktual bukan bonus, bisa memicu teguran/sanksi regulator" dan **jangan menaruh angka dinamis (kurs/harga) tanpa verifikasi** di situs desa klien.
+
+**3) Lainnya (detikInet 19:40, 4 Des): ATSI protes WhatsApp jual paket internet (Travel eSIM) via WhatsApp, minta Komdigi + KPPU turun tangan** — sinyal regulasi eSIM/OTA berpotensi; relevansi Webuild rendah, pantau.
+
+**4) JDIH: tidak ada produk baru** (teratas tetap **Permen 14/2026, unggah 3 Des**; halaman `produk_hukum/kategori` 200/98 KB). ⚠️ **Rancangan PUU & Partisipasi Publik TIDAK dicek ulang run ini** (angka 34/23 dari kemarin dianggap tetap — konfirmasi run berikutnya). `infradigital.komdigi.go.id` **gagal DNS (000) 3×** — ketiga kalinya beruntun → "tidak dapat diverifikasi run ini".
+
+**5) domain.go.id: TIDAK ada kartu baru** (teratas tetap `/berita/42` surat social engineering 1 Des; `/berita/41` uji coba DNS `.desa.id` di bawahnya). **BSSN: tidak ada dokumen baru** (teratas tetap Microsoft 365 Outage, 13 Nov = 22 hari). **Layanan desa tetap pulih** (`layanan.desa.id` 200/1.075 B halaman aplikasi meta-refresh; `website.desa.id` 200 login).
+
+**6) 🏆 LOMBA WEBSITE DESA — hasil kab/kota mengalir dari SITUS DESA SENDIRI (wawancara 7–11 Des mulai):**
+- **Sidoarjo: Desa Sugihwaras (Candi) peringkat 1 kab, skor 100** (judul artikel situs `sugihwaras-candi.desa.id`, 30 Nov ⚠️ artikel gagal di-load run ini — skor dari judul, perlu verifikasi); **Kendalpecabean peringkat 2 kab, nilai akhir 95,00 (DPMD 45 + Kominfo 50)** ✅ dibaca langsung dari `kendalpecabean-candi.desa.id` (OpenSID, tema Pusako).
+- **Jambi:** 4 desa lolos provinsi — Mendalo Indah 100, Sumber Agung 100, Dataran Kempas 93, Pematang Rahim 81 (`infojambi.com` ✅ 1 Des 01:02 WIB; detail skor + rubrik 8 aspek).
+- **Lampung: Pekon Kresnomulyo (Pringsewu)** juara 1 kabupaten → provinsi (situs desa sendiri, 1 Des).
+- **Bulukumba:** Bonto Matene juara 1 kab skor 80,00 (`radarselatan.fajar.co.id` ✅).
+- Pola baru yang menguatkan tesis: **Kominfo bisa memberi nilai LEBIH TINGGI dari DPMD** (45 vs 50 di Kendalpecabean — kebalikan Jambi) → **ketimpangan dua penilai terjadi dua arah**; jualan "pendampingan dua sisi (substansi + teknis)" makin kuat.
+- ⏰ Jadwal: **wawancara 7–11 Des** → lapangan 14–23 Des → penghargaan **15 Jan 2027** (Mojokerto). **PP 33/2026 berlaku 16 Jan 2027 = 42 hari lagi.**
+- 💰 **Aksi:** audit 8 aspek + subdomain ganda untuk finalis (sasar skor 81–93); setelah peringkat provinsi resmi, geser pasar ke ±72 ribu desa non-peserta.
+
+**7) UU PDP / Badan PDP: tidak ada perkembangan baru** (status tetap RPerpres di meja Presiden; artikel media terbaru di hasil search masih bertanggal 4–9 Nov).
+
+**Kesimpulan harian:** Sabtu tenang di sumber resmi; actionable tetap **hasil lomba desa per-kabupaten** (situs desa sendiri = kanal tercepat) + **kasus teguran Google** sebagai bahan pitch konten akurat. Buat Orchestrator: tidak ada item kritis.
+
+---
 ## Ringkasan Terbaru (4 Des 2026 — Jumat; portal 5 item (3 Des), Permen 14/2026 muncul di JDIH, hasil provinsi lomba desa mulai menetes)
 
 **1) 🚨 JDIH — PRODUK BARU setelah 41 hari: PERMEN KOMDIGI 14/2026 "Kamus Kompetensi Teknis Bidang Komunikasi dan Informasi" (unggah 3 Des).** Katalog JDIH: ditetapkan **19 November 2026**, BN 2026 (853), 5 hlm (`jdih.komdigi.go.id/produk_hukum/view/id/1028`). ⚠️ Halaman detail memuat "Tanggal Penetapan 19-12-2026" — **bentrok dengan katalog (19-11-2026)** → kutip 19 Nov (katalog) + tandai perlu verifikasi. Substansi: **kamus kompetensi teknis kepegawaian** — dampak langsung ke Webuild **rendah**; nilai utamanya = **bukti JDIH bergerak lagi** (backlog unggah berakhir), jadi terus pantau `produk_hukum/kategori` tiap run.
