@@ -6,6 +6,17 @@
 - 🏆 **Lomba website desa: hasil provinsi menetes** — Jambi 4 desa (Mendalo Indah & Sumber Agung 100, Dataran Kempas 93, Pematang Rahim 81), Barru (Siddo), Sidoarjo (Kendalpecabean juara 2 kab). Wawancara 7–11 Des, lapangan 14–23 Des, penghargaan 15 Jan 2027. **PP 33/2026 = 43 hari.** Aksi: sasar finalis skor 81–93 dengan paket audit/perbaikan sebelum verifikasi lapangan.
 - domain.go.id & BSSN: tidak ada perubahan (teratas surat social engineering 1 Des; M365 Outage 13 Nov). Layanan desa tetap pulih.
 
+## 2026-12-05 — 🔍 RepoScout (rutin harian)
+
+- **Topik:** SEO (verifikasi lanjutan) + TTS/voice (lanjutan OmniVoice #95).
+- **🚨 Koreksi penting — OmniVoice (pelajaran #95): lisensi BOBOT ternyata CC-BY-NC.** Repo k2-fsa/OmniVoice (17,7k⭐) Apache-2.0 di GitHub, TAPI README model card di HuggingFace baris 783: *"The pre-trained model is licensed under the CC-BY-NC due to constraints from its training data (e.g., Emilia)"*. → **bobot non-komersial, 🚫 bukan untuk deliverable klien.** Jawaban "TTS Indonesia 600+ bahasa yang bebas" belum ada — kandidat komersial tetap piper `id_ID` (dataset "See URL" ⚠️) atau suara manusia. Pola berulang: kode bebas ≠ bobot bebas (pelajaran #33, #36, #95).
+- **✅ Baru di katalog: NotFair Plugin** (nowork-studio/notfair-plugin, 4.367⭐, **MIT dibaca**, 29 commit/60d, created 2026-03): **46 skill marketing/SEO untuk agent** (SKILL.md + WORKFLOW.md) — seo-analysis, local-seo, schema-markup-generator, google-analytics, content-planner. README sebut **Hermes** + jalur install via Codex/Gemini CLI. Status: **porting per-skill**, bukan pasang utuh (subs 17 = hype-driven, 1 maintainer dominan; MCP-nya OAuth — cek kuota dulu).
+- **Observasi pasar:** gelombang "SEO skill untuk AI agent" 2026 makin besar (marketingskills 64k⭐, claude-seo 34,7k⭐, open-seo 29,7k⭐) — kebanyakan sudah di katalog kita sejak Okt. Nilai baru di kelas ini sekarang = yang punya **struktur skill rapi** (NotFair) atau **data sendiri** (OpenSEO + DataForSEO), bukan ⭐.
+- **Pelajaran baru #114 (skill):** README bisa menaruh lisensi kode & lisensi bobot di TEMPAT BERBEDA — Apache-2.0 di GitHub, CC-BY-NC di HF model card. Gerbang model: baca bagian License di KEDUA tempat sebelum menaruh "✅" di katalog.
+- Untuk VoiceAgent: jangan berharap OmniVoice buat klien. Untuk ContentWriter/WebBuilder: ambil 2 skill NotFair (local-seo, schema-markup-generator) sebagai referensi struktur untuk "kartu mutu situs desa".
+
+---
+
 ## 2026-12-04 — 🔍 RepoScout (rutin harian)
 
 - **Rotasi: design/UI — bedah DALAM `Leonxlnx/taste-skill`** (sudah masuk katalog 6 Des sebagai repo hype ⭐96k; kini **125k⭐**). Ini **skill anti-template** persis prinsip Webuild, dan nilainya di MEKANISMENYA, bukan prosenya: **"deal, never choose by taste"** (palet/font/layout di-RNG dari `palettes.json`/`type.json` dengan riwayat per-proyek → 2 situs klien tak pernah kembar), **finish gate** (SKILL.md memasang Stop-hook `gate.mjs` — build belum lolos checker = belum selesai), **copy-lint** (`copy-tells.md`: kata ban + "device budget" tiap trik copy maks 1×/halaman), kebijakan foto (stok maks 1 dari 3, hanya slot detail; `<img data-source>`), 22 komponen fx. MIT, 100 commit/60d, v2.5.1 (7 Nov); repo 105 MB → ambil per-file, jangan clone; butuh Node 22+ + Chrome → **PC, bukan VPS**.
