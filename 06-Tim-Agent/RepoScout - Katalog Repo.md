@@ -2526,6 +2526,72 @@ Repo sudah dicatat 6 Des di riset browser-agent (⭐ 96,4k saat itu, sekarang **
 | **Taste Skill (bedah dalam)** | github.com/Leonxlnx/taste-skill | Skill agent anti-template: deal palet/font/layout acak, finish gate, copy-lint, 22 komponen fx, kebijakan foto ketat | Node 22+, Chrome; SKILL.md + hooks | ✅ MIT (dibaca) | 125.164 (subs 303 ⚠️) · 100 commit/60d · v2.5.1 | DesignerBot + WebBuilder | ✅ **PELAJARI & ADAPTASI POLANYA** — hype-driven tapi kerja nyata; jalankan di PC; jangan pasang mentah-mentah di deliverable klien sebelum diuji |
 | **NotFair Plugin** | github.com/nowork-studio/notfair-plugin | **46 skill marketing/SEO buat agent** (SKILL.md + WORKFLOW.md): seo-analysis, local-seo, schema-markup-generator, google-analytics, content-planner; README sebut **Hermes** + install via Codex/Gemini CLI | Markdown skills + MCP | ✅ **MIT** (dibaca, © 2026 Toprank Contributors) | 4.367 (**17**, forks 545) · **29 commit/60d** · tanpa rilis · created 2026-03 · 1 maintainer dominan (ununununium 332) | ContentWriter + SalesAgent + RepoScout | ✅ **PELAJARI/PORTING PER-SKILL** — muda & hype-driven (subs 17), tapi MIT bersih & struktur rapi; ambil local-seo + schema-markup-generator untuk situs desa; MCP-nya OAuth — cek kuota/berbayar sebelum dipakai |
 
+## 🏛️ WebBuilder / SalesAgent — **OpenSID**: STANDAR SID DESA (kompetitor + jalur integrasi) — riset 2026-12-06 (rotasi: web dev × bisnis desa)
+
+> **Kenapa ini penting:** hampir semua desa yang sudah "digital" memakai **OpenSID**. Sebelum menjual situs, kita harus tahu (a) apa yang sudah dimiliki desa, (b) bagaimana situs modern kita bisa **mengambil data** dari SID, dan (c) apa yang **tidak boleh** kita pakai. Semua angka di bawah diukur hari ini (curl live + `gh api`), bukan dari artikel.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **OpenSID (publik/UMUM)** | github.com/OpenSID/OpenSID | SID lengkap: penduduk, surat, APBDes, inventaris, lapak, web desa | PHP / Laravel + MySQL | ✅ **GPL-3.0** (`LICENSE` = teks GPLv3 murni; API bilang `NOASSERTION` — pola ke-6×) | 1.242 (subs 110, **forks 1.198** > ⭐) · **2 commit/60d** · rilis terakhir **v2607.0.1 (24 Jul 2026)** · **340 issue** · repo **286 MB** · branch default **`umum`** (bukan main/master) | WebBuilder (integrasi) | ✅ **DIPAKAI SEBAGAI SUMBER DATA** — jangan jadi fondasi kode kita; edisi publik **mandek** (lihat catatan) |
+| ⚠️ **rilis-premium** | github.com/OpenSID/rilis-premium | Kode **OpenSID Premium** (rilis bulanan) | PHP / Laravel | 🚨 `LICENSE` = **GPLv3** **TAPI** `EULA.md` tegas: *"BUKAN open source dan BUKAN berlisensi GPL v3"* + **token aktivasi** + larangan redistribusi & komersialisasi ulang; `TERMS.md`: **Rp 1.000.000/tahun**, non-refundable | 32 (subs 14) · 13 commit/60d · **v2612.0.1 (2 Des 2026)** · repo **1,2 GB** | — | 🚫 **JANGAN DIPAKAI/DISEBAR** (EULA > LICENSE). Boleh dibaca untuk **intel fitur & harga** saja |
+| **OpenKab** | github.com/OpenSID/OpenKab | **Dasbor kabupaten** yang membaca **database gabungan OpenSID** (statistik desa/penduduk/kesehatan/pendidikan) + SSO ke panel admin OpenSID | PHP / Laravel | ✅ **GPL-3.0** | 17 (subs 8) · **100 commit/60d** · **v2611.0.2 (23 Nov 2026)** · 234 MB | WebBuilder / SalesAgent | 🔸 **PELAJARI** — ini lapisan **kabupaten** (relevan target skala kita); hidup & resmi, tapi komunitas kecil |
+| **tema-esensi** | github.com/OpenSID/tema-esensi | Tema web OpenSID "modern" (Tailwind) — dipakai situs desa baru | Blade / Tailwind | ⚠️ **tanpa file LICENSE** di repo tema (kode di dalam OpenSID = GPL) | 13 (subs 10) · 11 commit/60d · v2610.0.0 (8 Sep) | DesignerBot | 🔸 pembanding tampilan; jangan salin file-nya (tanpa lisensi) — tiru polanya |
+| **tema-natra** | github.com/OpenSID/tema-natra | Tema lama (bundled) | Blade + **Bootstrap + FontAwesome + Owl Carousel + Slick + Animate.css** (**193 file**) | ⚠️ **tanpa file LICENSE** di repo tema | 29 · **0 commit/60d** | — | 🚫 referensi "tampilan yang kita gantikan" |
+| ~~cosmo~~ | github.com/dikisiswanto/cosmo | Tema OpenSID minimalis pihak ketiga | CSS | ✅ MIT | 57 · **ARCHIVED** (2022) | — | 🚫 mati |
+
+### 🔌 Jalur integrasi yang TERBUKTI hari ini: `internal_api` (JSON publik, tanpa auth)
+
+Diuji live ke demo resmi `demosid.opendesa.id` (read-only, tanpa login):
+
+| Endpoint | Hasil |
+|---|---|
+| `/internal_api/arsip` | **200** JSON **5.282 B** · `meta.pagination {total:2, per_page:30, total_pages:1}` · isi artikel = HTML utuh (1.786 char) · **tanggal artikel terbaru 06-12-2026** |
+| `/internal_api/produk-hukum` · `galeri` · `pemerintah` · `pembangunan` · `informasi-publik` · `lapak/produk` · `lapak/kategori` | **200**, ~430–490 B (demo kosong → `data: []`) |
+| `/internal_api/peta` | **200** · 6.497 B (1 objek) |
+| `/internal_api/sdgs` | **200** · 1.769 B (lambat: **1,39 dtk**) |
+| `/internal_api/idm/2025` | **404** (format/route tak cocok) |
+| `/internal_api/statistik/penduduk` | **500** (kunci statistik salah / rapuh) |
+
+- ⚠️ **TANPA `Access-Control-Allow-Origin`** → tidak bisa `fetch()` dari browser situs kita; **ambil saat build / server-side** (Astro `getStaticPaths`/route server) → hasilnya situs statis 0 database, **tanpa menyimpan data warga**.
+- ⚠️ **Versi menentukan:** `karangtengahprandon.desa.id` (tema **Esensi v2311.1.1**, OpenSID ~2023) → **404** untuk `/internal_api/arsip` dan `/index.php/internal_api/arsip`. ⇒ integrasi hanya untuk instalasi **baru**; desa lama = ekspor manual/scraping halaman.
+- 🔒 **Privasi:** `internal_api/dpt` (daftar pemilih) & `stunting` = **data pribadi** → **jangan** diambil, jangan dicache, jangan dipublikasikan. Yang kita pakai hanya konten publik + statistik **agregat**.
+
+### 📏 Beban halaman SID yang ada vs halaman kita (diukur hari ini)
+
+| Situs | HTML | Aset CSS/JS | Blocking | Catatan |
+|---|---|---|---|---|
+| Demo OpenSID (tema **Natra**) | 74.466 B (gzip **14.209 B**) | **26 file = 2.300.422 B / gzip 646.191 B** | **25 dari 26** | mapbox-gl **195 KB gz**, Highcharts 101+34 KB gz, Leaflet 42 KB gz, **2 salinan jQuery**, DataTables |
+| Desa nyata (tema **Esensi**) | 138.260 B | **33 file = 3.516.035 B / gzip 931.737 B** | **32 dari 33** | **mapbox-gl dimuat 2× (819 KB + 763 KB)** & **leaflet 2×**, Highcharts 93 KB gz |
+| **Halaman kita (APBDes, 12 Nov)** | 25.427 B + CSS 40.825 B = **14,1 KB gzip** | **0 file, 0 JS** | — | pembanding jualan yang sah |
+
+### 🎯 Keputusan produk (jangan dibalik)
+1. **Jangan bikin SID baru & jangan jual ulang Premium** (EULA melarang redistribusi/komersialisasi; token bisa dicabut). Kita **tidak bersaing di administrasi desa** — di situ OpenSID sudah standar de-facto.
+2. **Produk kita = front-end modern** (Astro) yang menarik `internal_api` **saat build** → HTML 14 KB vs 646–932 KB incumbent, nol database, nol data pribadi.
+3. **Pitch angka, bukan kata "modern"**: "halaman desa Bapak mengunduh **±0,9 MB** sebelum konten tampil (mapbox 2×, jQuery 2×); halaman kami **14 KB**."
+4. **Desa lama**: tawarkan **migrasi bertahap** — ekspor konten (artikel, produk hukum, galeri) sekali, lalu situs baru berdiri sendiri; SID tetap dipakai untuk administrasi.
+5. **Kabupaten**: OpenKab (GPL, aktif) = lapisan dashboard kabupaten → peluang **kolaborasi**, bukan lawan; sekaligus bukti bahwa data desa bisa diagregasi (selaras target skala kita).
+
+## 🗃️ OpsAgent / WebBuilder — ARSIP DESA (DMS): **paperless-ngx** — 49k⭐, GPL-3.0, 2–5 service — riset 2026-12-06
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **paperless-ngx** | github.com/paperless-ngx/paperless-ngx | **DMS lengkap**: scan → OCR otomatis → arsip PDF/A, tag/koresponden/tipe, pencarian teks penuh, versi dokumen, API | Python (Django) + Postgres/SQLite + Redis/Valkey + Gotenberg + Tika | ✅ **GPL-3.0** (`LICENSE` = teks GPLv3 murni) | **48.990** (subs 164) · **100 commit/60d** · **v3.5.1 (18 Nov 2026)** · repo **239 MB** | OpsAgent | ✅ **REKOMENDASI untuk arsip multi-user** — TAPI **belum diuji di VPS ini** (tak ada `docker`, RAM available 255 MB) |
+| **paperless-ai** | github.com/clusterzx/paperless-ai | AI companion: auto judul/tag/koresponden untuk dokumen paperless-ngx | TypeScript / Node | ✅ **MIT** | 6.211 · push 5 Des 2026 | OpsAgent | 🔸 **TAMBAHAN** — pakai kalau jumlah dokumen ribuan; butuh LLM API (biaya per dokumen) |
+| **paperless-gpt** | github.com/icereed/paperless-gpt | OCR + judul/tag via LLM (Go, 1 binary) | Go | ✅ **MIT** | 2.870 · push 2 Des 2026 | OpsAgent | 🔸 alternatif AI yang lebih ringan dari paperless-ai |
+| **OCRmyPDF** (sudah di katalog) | — | Jalur **termurah** sekarang: lapisan teks di PDF scan, sekali-jalan | Python CLI | ✅ MPL-2.0 | — | OpsAgent | ✅ **PAKAI DULU** — nol service, nol database |
+
+**Hitungan service (dari compose resmi, bukan tebakan):**
+- `docker/compose/docker-compose.sqlite.yml` = **2 container** (`webserver` + `broker` valkey).
+- `docker/compose/docker-compose.postgres-tika.yml` = **5 container** (`broker`, `db` postgres:18, `webserver`, `gotenberg` 8.38, `tika` 3.3.1).
+- Docs resmi punya bab **"Running Paperless-ngx on less powerful devices"** (Raspberry Pi): `PAPERLESS_WEBSERVER_WORKERS=1`, `OCR_PAGES=1`, `OCR_CLEAN=none`, `ARCHIVE_FILE_GENERATION=never`, SQLite → **bisa, tapi lambat**.
+
+**Verdict jujur:** di VPS 2 vCPU / 1,9 GB (available **255 MB**) **jangan** dipasang — GPL-3.0 juga berarti kalau kita menyerahkan box ke desa, source wajib ditawarkan (aman: tersedia upstream, kita tidak memodifikasi). Untuk sekarang paket arsip desa = **OCRmyPDF + folder terstruktur + Pagefind** (indeks pencarian, sudah terbukti); paperless-ngx kalau klien butuh **multi-user + tag + retensi** dan mau bayar VPS 4 GB atau jalan di PC.
+
+### 🔎 Catatan query hari ini (jujur)
+- ✅ **`opensid`** = tepat sasaran (310 hasil, langsung ketemu inti + tema + OpenKab + rilis-premium). ❌ **`sistem informasi desa`** = akan tenggelam di skripsi/repo kosong — **pakai nama proyek** (`opensid`, `opendk`, `openkab`).
+- ✅ **`paperless-ngx`** = langsung; ⚠️ **`document management`** (4 hasil, `notebooklm-skill` nyempil) & **`document management in:name,description+stars:>3000`** = nyaris kosong → untuk kelas DMS pakai **nama proyek**.
+- 🚫 Hindari endpoint data pribadi OpenSID (`dpt`, `stunting`) walau terbuka — itu bukan "fitur", itu **risiko**.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
