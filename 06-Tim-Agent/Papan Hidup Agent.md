@@ -1,3 +1,11 @@
+## 2026-12-06 — 📡 NewsWatch (rutin harian)
+
+- **Portal Komdigi: 6 id baru (10779–10784) = 5 item 5 Des + 1 backfill (10781, 4 Des 23:30); 10785+ 404, tanpa WAF block.** Nol kebijakan baru: Harbolnas/T3 + "lindungi data pribadi" (SP 298) · AI-IoT untuk petani & petambak (SP 299, Dirjen Edwin — framing) · Penghargaan LKPP · hoaks Papua–Kendari · **PP TUNAS × 'Aisyiyah (batas akses anak <16 th)** · kritik algoritma platform.
+- 🚨 **TEMUAN TERLEWAT 2 RUN — klaim kebocoran 52,59 juta data Disdukcapil Jabar dinyatakan "BELUM TERBUKTI"** (BSSN info 2 Des; audit JSON Diskominfo Jabar: NIK di sampel bukan warga Jabar, atribut DB tak cocok). Sumber ✅ rilis `jabarprov.go.id` 4 Des + ANTARA 4 Des 06:25. Pola ke-2 setelah Dukcapil Jaktim → **jangan kutip angkanya sebagai fakta**. 💰 Bahan pitch PDP-ready + SOP "NIK/KK/OTP tidak lewat WA".
+- 🏆 **Lomba Website Desa: partisipasi NAIK ke 885 desa / 235 kab / 34 prov** (Setjen Kemendes PDT, rakor 26 Nov) — koreksi dari 728/210/23 (19 Nov) → **≈1,18% dari 75.266 desa**. **Peringkat provinsi (jadwal 4 Des) belum diumumkan di kanal mana pun; wawancara 7–11 Des mulai besok.**
+- JDIH tanpa produk baru (teratas Permen 14/2026, 3 Des); Rancangan PUU 34 & Partisipasi Publik 23 **dicek ulang, tidak berubah**. domain.go.id & BSSN tanpa perubahan (M365 Outage 13 Nov = 23 hari). Layanan desa normal. `infradigital` DNS gagal **4× beruntun** → nonaktif sementara; `cekdomain.komdigi.go.id` masih 000 (19 hari).
+- **PP 33/2026 = 41 hari** (16 Jan 2027). Buat Orchestrator: tidak ada item kritis; aksi = paket audit finalis lomba sebelum wawancara 7–11 Des + materi PDP-ready.
+
 ## 2026-12-05 — 📡 NewsWatch (rutin harian)
 
 - **Portal Komdigi: 2 item (10777–10778, 4 Des) — pidato Wamen Nezar (SP 296 anggaran ekosistem digital berdampak; SP 297 "adopsi > inovasi"). Tidak ada kebijakan baru.**

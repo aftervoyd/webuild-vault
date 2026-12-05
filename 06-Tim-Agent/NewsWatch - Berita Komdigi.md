@@ -1,3 +1,36 @@
+## Ringkasan Terbaru (6 Des 2026 — Minggu; portal 6 id baru (4–5 Des), TEMUAN TERLEWAT: klaim kebocoran 52,59 juta data Disdukcapil Jabar, partisipasi lomba desa naik ke 885 desa)
+
+**1) Portal Komdigi: 6 id baru (10779–10784) — 5 item bertanggal 5 Des + 1 backfill 4 Des.** Probe 10770–10795 (UA Chrome/124, jeda 4 dtk, badan 8–22 KB, **tanpa WAF block**); **10785+ = 404**. Tidak ada kebijakan/regulasi baru:
+- **10779 · SP 298/HM-KKD/12/2026 (Sabtu 5 Des 13:00)** — Wamen **Angga Raka Prabowo**, konferensi pers **Harbolnas 2026** (Jaksel, 4 Des): tiga prinsip **T3 (Terhubung, Tumbuh, Terjaga)**; pada prinsip "Terjaga" ia menekankan **pelindungan data pribadi**, literasi anti-*scamming*, dan imbauan tidak pakai pinjol untuk konsumsi.
+- **10780 · SP 299/HM-KKD/12/2026 (5 Des 14:55)** — Dirjen Ekosistem Digital **Edwin Hidayat Abdullah** (Rapat Kerja Ditjen, Semarang, 3 Des): **AI & IoT harus menjangkau petani dan petambak**; lanjutkan Garuda Spark Innovation Hub. **Framing/penegasan**, bukan program baru (bandingkan 10760, 1 Des — "AI harus menjangkau petani & desa").
+- **10781 (Jumat 4 Des 23:30 — BACKFILL, tanpa nomor SP)** — Kemkomdigi raih **Penghargaan Proaktif Bintang 3 LKPP** (UKPBJ, 9 variabel kematangan). Relevansi Webuild: rendah.
+- **10782 (5 Des 20:00, tanpa no. SP)** — Menkomdigi **Meutya Hafid** soal kerusuhan **Papua & Kendari**: minta masyarakat **tidak menyebar informasi belum terverifikasi** (hoaks/disinformasi). Padanan media ✅: detik 5 Des 23:49 (`news.detik.com/berita/d-8785060`) + Liputan6 5 Des 23:43.
+- **10783 (5 Des 23:00, tanpa no. SP)** — **PP TUNAS × 'Aisyiyah** (Tanwir II, Yogyakarta 5 Des): edukasi keluarga; **PP 17/2025 menentukan skala risiko platform** (konten tidak sesuai anak · fitur komunikasi dengan orang asing · pemicu kecanduan) dan **menunda akses anak di bawah 16 tahun** ke platform berisiko tinggi. 💰 Kutipan ini = amunisi "situs desa minim fitur = profil risiko rendah" (ingat PP TUNAS menilai **konfigurasi teknis & fitur**, bukan jenis situs).
+- **10784 (5 Des 22:00, tanpa no. SP)** — "Hoaks bisa merenggut nyawa"; kritik atas **algoritma platform** yang mengatur konten sepihak.
+
+**2) 🚨 TEMUAN TERLEWAT 2 RUN (3–4 Des) — KLAIM KEBOCORAN 52,59 JUTA DATA KEPENDUDUKAN DISDUKCAPIL JAWA BARAT, DINYATAKAN "BELUM TERBUKTI".** Sumber ✅ **>2**: rilis resmi **`jabarprov.go.id/berita/gandeng-bssn-ri-diskominfo-jabar-telusuri-indikasi-kebocoran-data-disdukcapil-27113`** (Jumat 4 Des) + **ANTARA Megapolitan 4 Des 06:25** (`megapolitan.antaranews.com/berita/566939`).
+- Fakta: **BSSN memberi informasi 2 Des 2026**; Tim Keamanan Informasi **Diskominfo Jabar** mengaudit sampel file **JSON** → Kadiskominfo **Adi Komar** (Bandung, Kamis 3 Des): **"belum terbukti"** — (a) **NIK di sampel tidak berdomisili di Jawa Barat**; (b) **struktur basis data memakai atribut lokal yang tidak dimiliki sistem kependudukan Jabar**. Koordinasi lanjut dengan BSSN & Disdukcapil Jabar; pemantauan ruang siber diperketat.
+- ⚠️ **Ini pola KE-2 "klaim kebocoran besar yang tidak terbukti"** (sebelumnya Dukcapil Jakarta Timur, Agu 2025 — dinyatakan hoaks). **Jangan kutip "52,59 juta data bocor" sebagai fakta**; tulis "klaim, dinyatakan belum terbukti".
+- 💰 **Dampak Webuild:** (a) bahan **pitch PDP-ready** untuk data warga desa (minim data, retensi, kontrol akses, RoPA) — insiden di pemda memperkuat urgensi; (b) masukkan **SOP klien: NIK/KK/OTP tidak pernah lewat WA/email mentah** (sama polanya dengan surat social engineering domain 1 Des); (c) narasi ke Diskominfo: kasus seperti ini alasan desa butuh **pendampingan tata kelola data**, bukan cuma website.
+- ❌ **Gugur:** artikel `ekoin.co` "Email Kementerian Bocor, 167 Pejabat" — situs yang sudah terbukti menerbitkan artikel hasil generator AI tanpa padanan (pelajaran 15 Nov) → tidak dipakai.
+
+**3) 🏆 LOMBA WEBSITE DESA — ANGKA PARTISIPASI NAIK (koreksi dari 728):** **Kemendes PDT (Setjen, rakor 26 Nov 2026 — `setjen.kemendesa.go.id` ✅)** menyebut **Lomba Website Desa diikuti 885 desa dari 235 kabupaten di 34 provinsi** (angka 19–21 Nov: **728 desa / 210 kab / 23 kota**) → **≈1,18% dari 75.266 desa** masih sangat kecil. Lomba lain: Desa Digital 26 desa/13 prov · Desa Ekspor 27/14 · Duta Desa Gen Z 7.974 pendaftar → 294 lolos tahap 2.
+- Rakor **30 Nov** (Sekjen **Taufik Madjid**, `kemendesa.go.id/berita/sekjen-taufik-paparkan-rangkaian-hdn-2027-id` ✅): dari **16 lomba**, 6 masih penjurian; **rangkaian HDN 2027 mulai 12 Jan 2027** (Mojokerto); semifinal Duta Desa Gen Z **5 Des (Maros)** & **12 Des (Klaten)**; Japan Job & Investment Fair **15–17 Des**.
+- ⚠️ **Per hari ini TIDAK ada pengumuman resmi peringkat provinsi** (dijadwalkan ditetapkan 4 Des) di kanal mana pun yang terbaca. **Wawancara 7–11 Des mulai BESOK** → pantau hasil per-provinsi via media daerah & situs desa peserta (jangan tunggu kanal pusat).
+- 💰 **Aksi:** (a) sasar finalis provinsi dengan **paket audit 8 aspek + subdomain ganda** sebelum wawancara; (b) setelah 11 Des, geser ke ±74 ribu desa non-peserta dengan pitch "partisipasi <1,2% karena hambatan administratif — kami yang urus".
+
+**4) JDIH: tidak ada produk baru** — `produk_hukum/kategori` 200/98 KB (15× "Diunggah pada"); teratas tetap **Permen Komdigi 14/2026** (unggah 3 Des). **Rancangan PUU tetap 34 · Partisipasi Publik tetap 23** (tidak berubah sejak 4 Des — keduanya dicek ulang run ini).
+
+**5) Sumber lain tanpa perubahan:** `domain.go.id/berita` **tidak ada kartu baru** (teratas tetap surat **B-771/DJTPD.4/AI.01.01/12/2026** social engineering, 1 Des; `/berita/41` uji coba DNS `.desa.id` di bawahnya). **BSSN**: tidak ada dokumen baru (teratas tetap **Microsoft 365 Global Outage, 13 Nov = 23 hari**). **Layanan desa normal**: `layanan.desa.id` 200 (1.075 B halaman aplikasi) + `/login` 200/16,6 KB; `website.desa.id` 200/8,3 KB.
+
+**6) ⚠️ Sumber yang tidak dapat diverifikasi run ini:** `infradigital.komdigi.go.id` **DNS gagal (000) ke-4 berturut-turut** (30 Nov · 2 Des · 5 Des · 6 Des) → anggap nonaktif sementara. `cekdomain.komdigi.go.id` (portal cek nomor HP) **masih tidak resolve (000)** = **19 hari** setelah diklaim media (17 Nov) → tetap "sedang disiapkan", bukan diluncurkan.
+
+**7) UU PDP / Badan PDP: tidak ada perkembangan** — status tetap **RPerpres di meja Presiden** (harmonisasi selesai 28 Okt); tidak ada Perpres baru di `peraturan.go.id`/JDIH. **PP 33/2026 berlaku 16 Jan 2027 = 41 hari lagi.**
+
+**Kesimpulan harian:** Minggu tenang di portal (5 item, semuanya pidato/penghargaan — nol kebijakan baru). Nilai hari ini justru dari **dua temuan yang tidak ada di portal**: (a) **angka partisipasi lomba desa naik ke 885 desa / 235 kab / 34 prov** (pasarnya terbukti <1,2% — ruang jual besar), dan (b) **kasus klaim kebocoran 52,59 juta data Disdukcapil Jabar yang dinyatakan belum terbukti** — bahan PDP + SOP kerahasiaan NIK/OTP untuk klien desa. **Buat Orchestrator: tidak ada item kritis**; prioritas aksi = kirim paket audit ke finalis lomba **sebelum wawancara 7–11 Des (mulai besok)** dan siapkan materi "PDP-ready menjelang 16 Jan 2027".
+
+---
+
 ## Ringkasan Terbaru (5 Des 2026 — Sabtu; portal 3 item (4 Des), 1 bug baru Google-kurs, hasil kab/kota lomba desa ramai dari situs desa sendiri)
 
 **1) Portal Komdigi: 2 id baru (10777–10778; probe 10779+ = 404).** Item 4 Des:
