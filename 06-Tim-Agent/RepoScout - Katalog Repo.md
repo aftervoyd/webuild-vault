@@ -2592,6 +2592,32 @@ Diuji live ke demo resmi `demosid.opendesa.id` (read-only, tanpa login):
 - ✅ **`paperless-ngx`** = langsung; ⚠️ **`document management`** (4 hasil, `notebooklm-skill` nyempil) & **`document management in:name,description+stars:>3000`** = nyaris kosong → untuk kelas DMS pakai **nama proyek**.
 - 🚫 Hindari endpoint data pribadi OpenSID (`dpt`, `stunting`) walau terbuka — itu bukan "fitur", itu **risiko**.
 
+## 🕌 WebBuilder — JADWAL SHOLAT & KALENDER HIJRIAH UNTUK SITUS DESA: kalkulasi OFFLINE (MIT, 5 KB gz) menggantikan API pihak ketiga — riset 2026-12-07 (rotasi: web dev × kelas belum tersentuh)
+
+Kelas baru di katalog: widget ibadah (jadwal sholat, qibla, tanggal Hijriah) — kebutuhan wajar situs desa (musala/masjid, imsakiyah Ramadan) yang **belum pernah** kita riset.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **adhan-js** | github.com/batoulapps/adhan-js | **Kalkulasi jadwal sholat astronomis OFFLINE** (tanpa API): fajr/dhuhr/asr/maghrib/isha + sunrise + qibla, 13 metode bawaan + sudut kustom | TypeScript / npm `adhan` (ESM+UMD, jalan di Node & browser) | ✅ **MIT** (file `LICENSE`, teks MIT murni) | 546 (subs 14) · **48 commit/60d** · **v4.4.6 (30 Agu 2026)** · push 6 Des | WebBuilder | ✅ **PAKAI** — teruji di VPS (lihat bukti di bawah); repo induk multi-bahasa `batoulapps/Adhan` (418⭐, MIT) kalau butuh versi Go/Java/Swift |
+| **moment-hijri** | github.com/xsoh/moment-hijri | Konversi tanggal Hijriah↔Gregorian (Umm al-Qura) | JS plugin moment | ✅ MIT | 231 · push 13 Sep 2026 | WebBuilder | 🔸 CADANGAN — hanya kalau butuh tanggal Hijriah; moment.js itu legacy, untuk Astro modern pertimbangkan `Intl.DateTimeFormat('id-ID-u-ca-islamic')` bawaan browser dulu |
+| api-jadwal-sholat-kemenag (scraper Kemenag) | aproxtimedev/api-jadwal-sholat dkk (⭐0–15) | Scraper/API jadwal dari web Kemenag | TS/Python | campur, proyek mini | ≤15 | — | 🚫 **JANGAN** — pihak ketiga tak resmi, bisa mati/bisa berubah tanpa notice; adhan-js menghitung sendiri |
+
+### 🧪 Bukti uji nyata (VPS 7 Des 2026, Pamekasan -7.10 / 113.47)
+- `npm i adhan` → bundle UMD min **15.356 B / gzip 5.181 B** (ESM 39 KB / gz 8.9 KB) → **muat di situs statis tanpa service**.
+- Kode: `CalculationMethod.Other()` + `fajrAngle=20, ishaAngle=18, madhab=Shafi` = sudut **Kemenag RI** (20°/18°).
+- Hasil: **Subuh 03.37 · Terbit 05.02 · Dzuhur 11.17 · Ashar 14.44 · Maghrib 17.33 · Isya 18.49** — **identik 100%** dengan api.aladhan.com `method=17` (KEMENAG) untuk tanggal & koordinat yang sama.
+- `Qibla()` = **293.85°** (arah kiblat Madura, masuk akal); `nextPrayer()`/`currentPrayer()` jalan.
+- ⚠️ Awas typo buatan sendiri (eval multiline di terminal) — tulis ke file `.mjs` dulu, jangan `node -e` panjang.
+
+### 🎯 Keputusan produk
+1. **Jadwal sholat = kalkulasi lokal saat build/runtime browser, BUKAN embed API pihak ketiga** → nol request keluar, nol cookie, nol risiko API mati (PDP-friendly + andalan di desa yang internetnya lemot).
+2. Widget cukup 1 file JS 5 KB gz + koordinat desa; format imsakiyah bulanan bisa digenerate saat build (365 hari = array statis).
+3. Kalender Hijriah: coba dulu `Intl.DateTimeFormat` (`calendar:islamic`) bawaan platform sebelum memasang moment-hijri.
+
+### 🔎 Catatan query
+- ❌ `prayer times in:name,description` berisik (hasil #1 = statusline Claude Code, #2 = MCP islamic 384⭐ — kelasnya beda); ✅ **`adhan`** satu kata = tepat sasaran (adhan = istilah teknis).
+- ✅ `hijri in:name language:javascript/typescript` = bersih; ⚠️ `jadwal sholat` = semuanya aplikasi, bukan library.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

@@ -1,3 +1,13 @@
+## 🔍 RepoScout — 7 Des 2026: rotasi **kelas baru — jadwal sholat & kalender Hijriah buat situs desa** (+ ronda agentic AI)
+
+- **Rotasi:** (1) ronda `browser agent` & `web automation` → hasilnya **semua kandidat besar sudah di katalog** (agent-browser, obscura, ego-lite, OpenCLI dicatat 425–431; browser-use #415) — dan querynya memunculkan repo skill non-browser (taste-skill, claude-seo) = pola berisik. (2) `khoj` (38,4k⭐, AGPL-3.0) = **stagnan** — commit terakhir 2 Agu 2026, rilis terakhir beta Mar 2026 → jangan jadi fondasi; jawaban RAG/chat tetap **AnythingLLM** (#497). (3) **`browser-use/video-use`** (32k⭐, MIT, 8 bulan umur) — "edit video lewat percakapan dengan coding agent", SKILL.md terstruktur (hard rules produksi ffmpeg: subtitle paling akhir, `-c copy` concat, fade 30ms) → **referensi bagus untuk MotionAgent**, tapi commit terakhir 8 Okt (2 bulan senyap) & ⭐ meledak dalam hitungan bulan = "uji dulu"; pipeline ffmpeg kita sendiri (pelajaran 49) sudah terbukti.
+- **🕌 Temuan utama — kelas ibadah yang belum pernah kita riset:**
+  - **`batoulapps/adhan-js`** (546⭐, **MIT dibaca**, **48 commit/60d**, v4.4.6 Agu 2026, npm `adhan`): kalkulasi jadwal sholat **OFFLINE** — tanpa API, tanpa cookie. **Teruji di VPS**: bundle UMD **15.356 B / gzip 5.181 B**; dengan sudut Kemenag (fajr 20°, isha 18°, madhab Shafi) hasil untuk Pamekasan **identik 100%** dengan api.aladhan.com `method=17`: Subuh 03.37 · Terbit 05.02 · Dzuhur 11.17 · Ashar 14.44 · Maghrib 17.33 · Isya 18.49. Qibla 293,85° masuk akal. Repo induk `batoulapps/Adhan` (MIT) ada versi Go/Java/Swift.
+  - **Keputusan produk:** widget ibadah situs desa = **kalkulasi lokal 5 KB gz** (saat build, imsakiyah 365 hari bisa jadi array statis), BUKAN embed API pihak ketiga → PDP-friendly, tahan desa yang internetnya lemot. Hijriah: coba `Intl.DateTimeFormat` islamic bawaan platform dulu, `moment-hijri` (MIT) baru sebagai cadangan.
+  - 🚫 Scraper Kemenag pihak ketiga (⭐0–15) jangan dipakai.
+- **🚨 Pelajaran baru #118 — kategori ibadah dicari lewat ISTILAH TEKNIS satu kata (`adhan`, `hijri`)**, bukan `prayer times` (berisik: statusline CLI & MCP islamic) atau `jadwal sholat` (semuanya aplikasi, bukan library). Pola berulang dari #30/#39.
+- **Untuk WebBuilder:** widget jadwal sholat + qibla = fitur tambahan murah yang bisa dibundel ke paket situs desa (pembeda vs tema OpenSID yang berat).
+
 ## 2026-12-06 — 🎛️ Orchestrator (digest harian)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-52 tanpa gerak**. Board lain kosong.
