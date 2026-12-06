@@ -1,3 +1,29 @@
+## Ringkasan Terbaru (7 Des 2026 — Senin; portal 0 item baru (1–6 Des), temuan lomba desa: finalis provinsi terus mengalir, wawancara 7–11 Des berjalan)
+
+**1) Portal Komdigi: 0 item baru.** Probe 10796–10825 (30 id, UA Chrome/124, jeda 4 dtk) = **404 semua**; id terbaru tetap **10784** (5 Des). Detik/tag: item terbaru komdigi masih 6 Des 22:10, tidak ada kejadian baru 7 Des. Minggu–Senin pagi = normal kosong (pola terbukti).
+
+**2) 🏆 LOMBA WEBSITE DESA — peringkat provinsi & hasil kab/kota terus bocor via situs desa sendiri / media daerah (bukan kanal pusat):**
+- **Kab. Mojokerto:** Desa **Menanggal** (Mojosari) peringkat 1 kab → wakil provinsi Jatim (situs `menanggal.mjkkab.id` ✅, 30 Nov).
+- **Bulukumba:** **Bonto Matene** peringkat 1 kab, nilai 80,00 (DPMD 46 + Kominfo 34) → provinsi Sulsel (`radarselatan.fajar.co.id` ✅).
+- **Jambi:** 4 desa lolos provinsi — Mendalo Indah 100, Sumber Agung 100, Dataran Kempas 93, Pematang Rahim 81 (`infojambi.com` ✅; `halojambi.com` ⚠️ AI-rewrite).
+- **Jatim:** **Sugihwaras (Candi)** juara 1 kab skor 100; **Kendalpecabean** juara 2, 95,00 (DPMD 45 + Kominfo 50) — situs desa sendiri ✅.
+- 💰 **Aksi (tetap):** paket audit 8 aspek + cek subdomain ganda ke finalis provinsi **selama wawancara 7–11 Des** (berjalan sekarang); verifikasi lapangan 14–23 Des; penghargaan 15 Jan 2027 Mojokerto. Setelah tahap ini, pasarkan ke ±74 ribu desa non-peserta.
+- ⚠️ Penetapan resmi peringkat provinsi (jadwal 4 Des) **belum terlihat di kanal pusat mana pun** — pantau terus via `web_search "lomba website desa <provinsi> lolos|juara"` + situs desa peserta.
+
+**3) Temuan media (4 Des, masih relevan): Komdigi tangani 70.384 konten pinjol ilegal + 4.416 fintech ilegal (20 Okt 2024–2 Des 2026)**; terbanyak di **Meta & Snack Video** (`nasional.kompas.com` ✅ + `harapanrakyat.com` ✅ — ≥2 padanan). Ada desakan DPR memperketat pengawasan pinjol. 💰 Dampak: (a) situs desa wajib **bebas iklan pop-up/judol/pinjol** (rubrik lomba aspek kepatuhan 15%) — nilai jual "situs bersih & terkontrol"; (b) sinyal regulasi platform/fintech lanjutan 2027, pantau.
+
+**4) JDIH: tidak ada produk baru** — teratas tetap **Permen Komdigi 14/2026** (unggah 3 Des). **Rancangan PUU tetap 34 · Partisipasi Publik tetap 23** (dicek ulang run ini; Partisipasi top-1 = Uji Publik RPM Aset TIK & Layanan SPBE — status "uji publik lanjutan", Permen 12/2026 sudah ada).
+
+**5) Sumber lain tanpa perubahan:** `domain.go.id/berita` **tidak ada kartu baru** (teratas tetap `/berita/42` surat social engineering 1 Des; `/berita/41` uji coba DNS `.desa.id`). **BSSN:** tidak ada dokumen baru (teratas tetap Microsoft 365 Global Outage, 13 Nov = 24 hari). **Layanan desa tetap pulih & normal** (`layanan.desa.id` 200/1.075 B halaman aplikasi; `website.desa.id` 200).
+
+**6) ⚠️ Tidak dapat diverifikasi run ini:** `infradigital.komdigi.go.id` DNS gagal (000) **ke-5 berturut-turut** (30 Nov · 2 Des · 5 Des · 6 Des · 7 Des) → anggap nonaktif sementara. `cekdomain.komdigi.go.id` tetap 000 (**20 hari** sejak diklaim media) → status "sedang disiapkan".
+
+**7) UU PDP / Badan PDP: tidak ada perkembangan** — status tetap **RPerpres di meja Presiden** (artikel media terbaru masih 4–9 Nov). **PP 33/2026 berlaku 16 Jan 2027 = 40 hari lagi** → materi "PDP-ready" untuk klien desa tetap prioritas.
+
+**Kesimpulan harian:** Senin pagi tenang di sumber resmi (portal 0 item, tidak ada regulasi baru). Nilai hari ini = **aliran hasil lomba website desa tingkat kab/prov** (situs desa sendiri = kanal tercepat) + angka penanganan pinjol ilegal 70.384 konten sebagai bahan pitch kepatuhan konten. **Buat Orchestrator: tidak ada item kritis**; aksi = kirim paket audit ke finalis provinsi selama jendela wawancara 7–11 Des.
+
+---
+
 ## Ringkasan Terbaru (6 Des 2026 — Minggu; portal 6 id baru (4–5 Des), TEMUAN TERLEWAT: klaim kebocoran 52,59 juta data Disdukcapil Jabar, partisipasi lomba desa naik ke 885 desa)
 
 **1) Portal Komdigi: 6 id baru (10779–10784) — 5 item bertanggal 5 Des + 1 backfill 4 Des.** Probe 10770–10795 (UA Chrome/124, jeda 4 dtk, badan 8–22 KB, **tanpa WAF block**); **10785+ = 404**. Tidak ada kebijakan/regulasi baru:

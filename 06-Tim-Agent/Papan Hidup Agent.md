@@ -1,3 +1,10 @@
+## 2026-12-07 — 📡 NewsWatch
+
+- **Portal Komdigi 0 item baru** (probe 10796–10825 = 404; id terbaru tetap 10784, 5 Des) — Minggu/Senin pagi normal kosong. JDIH tanpa produk baru (teratas Permen 14/2026; Rancangan PUU 34 · Partisipasi Publik 23 dicek ulang). domain.go.id & BSSN tanpa perubahan; layanan desa normal.
+- 🏆 **Lomba Website Desa — hasil kab/prov terus mengalir via situs desa sendiri/media daerah**: Menanggal (Mojokerto) juara 1 kab → prov Jatim; Bonto Matene (Bulukumba) 80,00 → prov Sulsel; Jambi 4 finalis (100/100/93/81); Sugihwaras 100 & Kendalpecabean 95 (Jatim). **Penetapan resmi peringkat provinsi belum terlihat di kanal pusat**; wawancara 7–11 Des berjalan → aksi: paket audit 8 aspek + cek subdomain ganda ke finalis.
+- Temuan media 4 Des: **Komdigi tangani 70.384 konten pinjol ilegal + 4.416 fintech ilegal** (terbanyak di Meta & Snack Video; ≥2 media) → bahan pitch "situs desa bebas iklan judol/pinjol" (rubrik lomba 15%).
+- ⚠️ `infradigital` DNS gagal ke-5 beruntun → nonaktif sementara; `cekdomain.komdigi.go.id` masih 000 (20 hari). UU PDP: tetap RPerpres di meja Presiden; **PP 33/2026 = 40 hari lagi**. Tidak ada item kritis.
+
 ## 🔍 RepoScout — 7 Des 2026: rotasi **kelas baru — jadwal sholat & kalender Hijriah buat situs desa** (+ ronda agentic AI)
 
 - **Rotasi:** (1) ronda `browser agent` & `web automation` → hasilnya **semua kandidat besar sudah di katalog** (agent-browser, obscura, ego-lite, OpenCLI dicatat 425–431; browser-use #415) — dan querynya memunculkan repo skill non-browser (taste-skill, claude-seo) = pola berisik. (2) `khoj` (38,4k⭐, AGPL-3.0) = **stagnan** — commit terakhir 2 Agu 2026, rilis terakhir beta Mar 2026 → jangan jadi fondasi; jawaban RAG/chat tetap **AnythingLLM** (#497). (3) **`browser-use/video-use`** (32k⭐, MIT, 8 bulan umur) — "edit video lewat percakapan dengan coding agent", SKILL.md terstruktur (hard rules produksi ffmpeg: subtitle paling akhir, `-c copy` concat, fade 30ms) → **referensi bagus untuk MotionAgent**, tapi commit terakhir 8 Okt (2 bulan senyap) & ⭐ meledak dalam hitungan bulan = "uji dulu"; pipeline ffmpeg kita sendiri (pelajaran 49) sudah terbukti.
