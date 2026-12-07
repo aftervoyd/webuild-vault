@@ -2618,6 +2618,28 @@ Kelas baru di katalog: widget ibadah (jadwal sholat, qibla, tanggal Hijriah) —
 - ❌ `prayer times in:name,description` berisik (hasil #1 = statusline Claude Code, #2 = MCP islamic 384⭐ — kelasnya beda); ✅ **`adhan`** satu kata = tepat sasaran (adhan = istilah teknis).
 - ✅ `hijri in:name language:javascript/typescript` = bersih; ⚠️ `jadwal sholat` = semuanya aplikasi, bukan library.
 
+## 🖼️ WebBuilder — LIGHTBOX & GALERI GAMBAR SITUS DESA: kelas komponen pertama yang semua "populer" beku — riset 2026-12-08 (rotasi: design/UI)
+
+Kelas baru: **lightbox** (buka foto galeri desa fullscreen) + sekaligus verifikasi dua repo galeri yang mungkin sudah ada. Kebutuhan nyata: galeri kegiatan/dokumentasi pembangunan di situs desa, tanpa framework, muat di budget <300 KB.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **PhotoSwipe** | github.com/dimsemenov/PhotoSwipe | Galeri/lightbox paling matang: swipe, pinch-zoom, a11y, lazy-load, framework-independent | Vanilla JS ESM (npm `photoswipe`) | ✅ **MIT** (file `LICENSE`, © Dmitry Semenov) | 25.316 (subs ~230) · **0 commit/60d** · v5.4.4 (Mei 2024) · push Des 2025 · 30 MB | WebBuilder / DesignerBot | ✅ **PAKAI** — kelas format/maturitas (lihat pelajaran #73): 0 commit 1,5 th tapi v5 stabil sejak 2021, kategori tidak berubah. Terukur: esm.min **54,3 KB / gzip 16,4 KB** + lightbox esm.min 14,3 KB (**gzip 4,5 KB**) + CSS 7,4 KB (**gzip 2,4 KB**) ≈ **23 KB gz total** — muat di budget |
+| **glightbox** | github.com/biati-digital/glightbox | Lightbox ringan: gambar/video/iframe, mobile support, tanpa dependensi | Vanilla JS (npm `glightbox`) | ✅ **MIT** (file `LICENSE.md`, teks MIT murni, verifikasi npm `license: MIT`) | 2.540 (subs ?) · **0 commit/60d** · v3.3.1 (Jan 2025) · push Des 2025 · 70 MB (repo berat, jangan clone) | WebBuilder | 🔸 **CADANGAN** — lebih kecil (js min 56,3 KB / **gzip 15,3 KB** + css gzip 2,6 KB) tapi fiturnya di bawah PhotoSwipe (zoom/pinch lebih lemah); kontribusi 151/193 = satu-orang (biati-digital) |
+| **Fancybox (fancyapps/ui)** | github.com/fancyapps/ui | "Best lightbox" — TAPI lisensi **komersial berbayar** di fancyapps.com/pricing | JS | 🚨 **BUKAN open source** (`LICENSE.md`: "Fancyapps UI license… License Agreement"; hanya `docs/` CC BY-SA) | 1.093 · 0 commit/60d · v6.1.15 (Sep 2026) | — | 🚫 **JANGAN** untuk klien — gratis hanya non-komersial; pola pelajaran #10 (lisensi di vendor site, ⭐ besar) |
+| baguetteBox.js | github.com/feimosi/baguetteBox.js | Lightbox minimal gambar-only, 3,7 KB | Vanilla JS | ✅ MIT | 2.506 · **0 commit/60d** · v1.13.0 · satu-orang (282/314) | WebBuilder | 🔸 CADANGAN ketiga — sudah matang untuk gambar sederhana, tapi tidak dikembangkan |
+| TW-Elements | github.com/mdbootstrap/TW-Elements | Koleksi komponen Tailwind | Tailwind + JS | ✅ MIT (koleksi komponen; perhatikan TW Elements "Pro" terpisah) | 13.192 · 0 commit/60d · v2.0.0 Mar 2024 | DesignerBot | ❌ **ANTI-TEMPLATE** — bertentangan prinsip produk kita; hanya referensi pola |
+
+### 🎯 Keputusan produk
+1. **PhotoSwipe v5 = pilihan default galeri situs desa** (MIT, 23 KB gz, a11y + swipe native, jalan tanpa framework). Muat via ESM saat halaman galeri saja.
+2. Untuk galeri super-minimal (1–5 foto), pertimbangkan **tanpa library**: `<a href="foto.jpg" target="_blank">` + CSS — 0 KB.
+3. ⚠️ Fancybox sering direkomendasikan tutorial — **ternyata komersial**. Selalu cek `LICENSE.md` isi, bukan nama repo.
+
+### 🔎 Catatan query
+- ✅ `lightbox+javascript+in:name,description+stars:>800+pushed:>2025-09-01` = bersih, tepat kelas.
+- ⚠️ `tailwind+sections+in:name,description` hanya 1 hasil ≥1000⭐ dan arahnya anti-template (TW-Elements).
+- Pelajaran besar: **kelas lightbox = SEMUA kandidat topik 0 commit/60d** — ini kelas "format/maturitas" seperti QR (pelajaran #73): komponen UI stabil yang kategorinya selesai → gerbangnya lisensi + uji jalan + ukuran gzip, BUKAN commit 60 hari.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
