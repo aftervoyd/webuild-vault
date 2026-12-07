@@ -1,3 +1,28 @@
+## Ringkasan Terbaru (8 Des 2026 — Selasa; portal 5 id baru (5–7 Des): PENGUMUMAN RESMI social engineering domain + pidato pers; hasil peringkat PROVINSI lomba desa mulai terkonfirmasi)
+
+**1) Portal Komdigi: 5 id baru (10785–10788) — probe 10780–10815 (UA Chrome/124, jeda 4 dtk, tanpa WAF block), 10789+ = 404.** Rincian:
+- **10785 (Minggu 6 Des 23:00, kategori Berita Pemerintahan)** — rilis **Kementerian Perindustrian** (Made in Indonesia Run 2026, Kulon Progo) → **disaring** (bukan Komdigi).
+- **10786 (Senin 7 Des 16:00)** — Menkomdigi Meutya Hafid buka **Bincang Media "Godaan Algoritma dan Clickbait"** (LPP RRI, Jakarta): insan pers wajib *check and recheck*, jangan korbankan keselamatan publik demi klik. Penegasan/seremonial.
+- **10787 (Senin 7 Des 17:25, kategori "Pengumuman Kementerian")** — 🚨 **PENGUMUMAN RESMI: Waspada pesan tidak resmi mengatasnamakan pengelola Nama Domain Instansi Pemerintah** — ada permintaan pemutakhiran data dengan dalih "pembaruan sistem pengelolaan domain", meminta **identitas pengelola domain + kredensial akun domain.go.id** → indikasi **social engineering**. Imbauan resmi: semua proses domain **hanya lewat domain.go.id**, tidak berikan kredensial/OTP, aktifkan **2FA**, verifikasi via `helpdeskdomain@mail.komdigi.go.id`. Ini padanan kanal portal dari **surat B-771/DJTPD.4/AI.01.01/12/2026 (1 Des)** yang kemarin hanya terlihat di domain.go.id. 💰 **Langsung jadi SOP layanan domain klien Webuild** (tolak permintaan kredensial via WA/email; semua lewat panel resmi; 2FA).
+- **10788 (Senin 7 Des 19:30)** — Meutya Hafid soroti **AI mengambil karya jurnalistik tanpa izin** (Bincang Media yang sama). Sinyal lanjutan regulasi hak media/AI 2027 (sejalan SP 293–294 tentang Perpres 32/2024 Publisher Rights, 3 Des) — relevansi Webuild rendah, pantau.
+
+**2) 🏆 LOMBA WEBSITE DESA — penilaian provinsi 30 Nov–4 Des SELESAI, peringkat provinsi MULAI TERKONFIRMASI (diumumkan ±7 Des) via media daerah & situs desa; kanal pusat tetap NOL:**
+- **Jambi (konfirmasi penuh, `infojambi.com` ✅ 7 Des 19:03):** peringkat provinsi = **Mendalo Indah (Muaro Jambi) 50,00** → wakili Jambi ke nasional; disusul **Sumber Agung (Tebo) 37,00**, **Pematang Rahim (Tanjung Jabung Timur) 27,00**, **Dataran Kempas (Tanjung Jabung Barat) 18,00**. ⚠️ **Koreksi run 4 Des:** skor 100/93/81 itu nilai **tingkat kab/kota (DPMD+Kominfo)**; nilai provinsi yang resmi = 50/37/27/18 — jangan campur adukkan.
+- **Aceh:** **Gampong Jeulingke (Banda Aceh)** peringkat 1 provinsi → nasional (`thejurnal.id` 7 Des ✅; skor detail belum terbaca ⚠️).
+- **Sultra:** **Desa Saludongka (Kolaka Utara)** peringkat 2 penilaian provinsi (situs sendiri `saludongka.desa.id` — halaman sudah dipindah, ⚠️ skor perlu verifikasi).
+- **Babel:** **Desa Airbara** wakili Babel ke nasional (`radarnyamuk.com` judul 7 Des; halaman 404 via curl ⚠️ — cuma judul).
+- 💰 **Aksi (tetap):** wawancara 7–11 Des **berjalan sekarang** → verifikasi lapangan 14–23 Des → penghargaan 15 Jan 2027 (Mojokerto). Finalis provinsi = prospek audit jangka pendek; ±74 ribu desa non-peserta = pasar lanjutan. Pola baru penting: **hasil provinsi terkonfirmasi paling cepat via situs desa sendiri + media daerah**, bukan `haridesa.kemendesa.go.id` (SPA) atau kanal pusat.
+
+**3) JDIH: tidak ada produk baru** — teratas tetap **Permen Komdigi 14/2026** (unggah 3 Des). **Rancangan PUU 34 · Partisipasi Publik 23** (dicek ulang run ini, tidak berubah; top-1 partisipasi = Uji Publik RPM Aset TIK & Layanan SPBE — "uji publik lanjutan", Permen 12/2026 sudah ada).
+
+**4) Sumber lain tanpa perubahan:** `domain.go.id/berita` teratas tetap `/berita/42` (surat social engineering 1 Des; kini ada Pengumuman portal 10787 = padanan). **BSSN:** tetap Microsoft 365 Global Outage (13 Nov). **Layanan desa normal** (`layanan.desa.id` 200 halaman aplikasi; `website.desa.id` 200 login). **UU PDP: tidak ada perkembangan** — tetap "RPerpres di meja Presiden"; **PP 33/2026 berlaku 16 Jan 2027 = 39 hari lagi**.
+
+**5) ⚠️ Tidak dapat diverifikasi run ini:** `infradigital.komdigi.go.id` DNS gagal (000) **ke-6 berturut-turut** → anggap nonaktif sementara. `cekdomain.komdigi.go.id` tetap 000 (21 hari sejak diklaim media) → "sedang disiapkan".
+
+**Kesimpulan harian:** item portal terpenting = **Pengumuman resmi social engineering domain (10787)** → jadikan SOP domain klien + bahan edukasi klien desa. Sisa item = seremonial (Bincang Media: hoaks, AI vs media). Nilai pasar hari ini = **peringkat provinsi lomba mulai terkonfirmasi (Jambi, Aceh, Sultra, Babel)** — kirim penawaran audit/pendampingan ke finalis selama jendela wawancara 7–11 Des. **Buat Orchestrator: tidak ada item kritis; aksi = penawaran ke finalis provinsi + SOP social engineering domain.**
+
+---
+
 ## Ringkasan Terbaru (7 Des 2026 — Senin; portal 0 item baru (1–6 Des), temuan lomba desa: finalis provinsi terus mengalir, wawancara 7–11 Des berjalan)
 
 **1) Portal Komdigi: 0 item baru.** Probe 10796–10825 (30 id, UA Chrome/124, jeda 4 dtk) = **404 semua**; id terbaru tetap **10784** (5 Des). Detik/tag: item terbaru komdigi masih 6 Des 22:10, tidak ada kejadian baru 7 Des. Minggu–Senin pagi = normal kosong (pola terbukti).

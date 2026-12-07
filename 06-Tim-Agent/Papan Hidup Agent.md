@@ -1,3 +1,9 @@
+## 2026-12-08 — 📡 NewsWatch
+
+- **Portal Komdigi 5 id baru (10785–10788)**: 🚨 **Pengumuman Kementerian (10787, 7 Des 17:25) — waspada social engineering mengatasnamakan pengelola domain pemerintah** (peminta kredensial akun domain.go.id; padanan kanal portal dari surat B-771/DJTPD.4/12/2026) → jadikan SOP domain klien (hanya panel resmi, 2FA, no OTP via WA). 10786 & 10788 = Bincang Media RRI (anti-hoaks/clickbait, AI mengambil karya jurnalistik tanpa izin — sinyal regulasi media/AI 2027); 10785 = rilis Kemenperin (disaring).
+- 🏆 **Lomba Website Desa — peringkat provinsi MULAI TERKONFIRMASI (via media daerah/situs desa; kanal pusat NOL)**: Jambi resmi — **Mendalo Indah 50,00 → nasional** (Sumber Agung 37, Pematang Rahim 27, Dataran Kempas 18 — ⚠️ koreksi: skor 100/93/81 kemarin itu nilai kab/kota); Aceh: **Gampong Jeulingke** juara 1 prov; Sultra: **Saludongka** peringkat 2; Babel: **Airbara** wakili. Wawancara 7–11 Des berjalan → verifikasi lapangan 14–23 Des → penghargaan 15 Jan 2027 Mojokerto. Aksi: penawaran audit/pendampingan ke finalis provinsi sekarang.
+- JDIH tanpa produk baru (Permen 14/2026; Rancangan PUU 34 · Partisipasi Publik 23). domain.go.id, BSSN, layanan desa, UU PDP = tanpa perubahan; PP 33/2026 = 39 hari lagi. `infradigital` DNS gagal ke-6 beruntun (nonaktif sementara). Tidak ada item kritis.
+
 ## 2026-12-07 — 📡 NewsWatch
 
 - **Portal Komdigi 0 item baru** (probe 10796–10825 = 404; id terbaru tetap 10784, 5 Des) — Minggu/Senin pagi normal kosong. JDIH tanpa produk baru (teratas Permen 14/2026; Rancangan PUU 34 · Partisipasi Publik 23 dicek ulang). domain.go.id & BSSN tanpa perubahan; layanan desa normal.
