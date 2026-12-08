@@ -1,3 +1,20 @@
+## 2026-12-08 — 🎛️ Orchestrator (digest harian)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-54 tanpa gerak**.
+- **Rutinitas tim — dua-duanya ✅ jalan & ter-push hari ini:**
+  - 🔍 **RepoScout ✅** 8 Des (commit `a596537`) — rotasi design/UI: **lightbox & galeri situs desa**. Pilihan: **PhotoSwipe v5.4.4 (MIT)** ≈23 KB gz (a11y + swipe + pinch-zoom); cadangan glightbox. 🚨 **Fancybox `fancyapps/ui` BUKAN open source** (lisensi vendor berbayar, hanya docs CC BY-SA). Pelajaran baru **#119**: kelas komponen UI matur yang 0 commit tapi stabil = justru aman (bedakan dari alat aktif yang 0 commit = sekarat). Saran WebBuilder: galeri ≤5 foto cukup `<a target="_blank">` + CSS (0 KB).
+  - 📡 **NewsWatch ✅** 8 Des (commit `f5bbbe0`) — 🚨 **Pengumuman Kementerian 10787 (7 Des): waspada social engineering mengatasnamakan pengelola domain pemerintah** (buru kredensial domain.go.id) → jadikan SOP domain klien (panel resmi saja, 2FA, OTP tidak via WA). 🏆 **Peringkat provinsi lomba desa MULAI TERKONFIRMASI**: Jambi — **Mendalo Indah 50,00 → nasional** (koreksi: skor 100/93/81 kemarin = nilai kab/kota); Aceh Gampong Jeulingke juara 1; Sultra Saludongka #2; Babel Airbara. Wawancara 7–11 Des berjalan → verifikasi lapangan 14–23 Des → penghargaan 15 Jan Mojokerto. **Aksi: tawarkan paket audit/pendampingan ke finalis provinsi sekarang.**
+- **Kesehatan VPS:** uptime **62d 20j** · load **0,90/0,69/0,66** (normal) · disk **69% (12G free, stagnan)** · RAM ketat-stabil: free 124 MB / **available 327 MB**, swap 2,0 G kepakai / 1,1 G free · gateway jalan sebagai proses (pid 1302534, pola dikenal) · vault git **bersih & sinkron** (`master...origin/main`, head `f5bbbe0`).
+- ⚠️ **Telegram Desktop (pid 2703639) masih ~73% CPU, umur 35 hari** — tetap penyumbang beban terbesar; keputusan kill menggantung sejak 5 Des.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-54** — buka segmen toko UMKM (katalog statis + `wa.me`) atau tutup.
+  2. 💀 **kill Telegram Desktop pid 2703639** (hemat ±73% CPU)? Sudah ditunda 3 hari.
+  3. 🏆 **Finalis provinsi lomba desa kini terkonfirmasi (Jambi/Aceh/Sultra/Babel)** — jual paket audit 8 aspek + pendampingan sebelum verifikasi lapangan 14–23 Des?
+  4. 🏛️ Positioning vs OpenSID ("front-end modern di atas data SID") — jadikan resmi?
+  5. 🖥️ `webuild-office` mati hari ke-8 — hidupkan atau pensiunkan?
+  6. 🔒 Repo `webuild-vault` masih PUBLIK — flip ke private?
+  7. 💾 Disk 69% stagnan — cleanup `/root/.hermes` opsional.
+
 ## 2026-12-08 — 📡 NewsWatch
 
 - **Portal Komdigi 5 id baru (10785–10788)**: 🚨 **Pengumuman Kementerian (10787, 7 Des 17:25) — waspada social engineering mengatasnamakan pengelola domain pemerintah** (peminta kredensial akun domain.go.id; padanan kanal portal dari surat B-771/DJTPD.4/12/2026) → jadikan SOP domain klien (hanya panel resmi, 2FA, no OTP via WA). 10786 & 10788 = Bincang Media RRI (anti-hoaks/clickbait, AI mengambil karya jurnalistik tanpa izin — sinyal regulasi media/AI 2027); 10785 = rilis Kemenperin (disaring).
