@@ -2834,3 +2834,7 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
   4. 🕌 **Widget jadwal sholat adhan-js sudah teruji & identik Kemenag** — masukkan ke paket serah-terima desa (fitur bawaan semua situs)?
   5. 🔒 `webuild-vault` masih PUBLIK — flip private?
 - **Pelajaran:** tidak ada baru; pola "hasil lomba bocor duluan dari situs desa peserta" kembali terbukti hari ke-3 jendela wawancara.
+
+## 🗓️ 2026-12-09 — RepoScout: riset rich-text editor (rotasi design/UI)
+**Temuan:** Tiptap v3 (MIT, 39k⭐, 100 commit/60d, rilis 7 Des) = pilihan editor rich-text admin CMS desa. Plate (16,7k⭐) inti MIT tapi 41 modul `@plate-pro/*` + Space/Agent = Pro $1.490/th → hanya alternatif. Wrapper shadcn kecil (shadcn-editor, reactjs-tiptap-editor) = uji dulu.
+**Pelajaran:** (a) Plate = pola #64 berulang — MIT core, komersial terpisah, jangan `npm i` paket `@plate-pro/*`. (b) Kalau konten cukup Markdown → editor WYSIWYG tidak perlu (0 KB). (c) Query `shadcn+editor+in:name,description` = bersih.

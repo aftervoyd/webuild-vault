@@ -2640,6 +2640,26 @@ Kelas baru: **lightbox** (buka foto galeri desa fullscreen) + sekaligus verifika
 - ⚠️ `tailwind+sections+in:name,description` hanya 1 hasil ≥1000⭐ dan arahnya anti-template (TW-Elements).
 - Pelajaran besar: **kelas lightbox = SEMUA kandidat topik 0 commit/60d** — ini kelas "format/maturitas" seperti QR (pelajaran #73): komponen UI stabil yang kategorinya selesai → gerbangnya lisensi + uji jalan + ukuran gzip, BUKAN commit 60 hari.
 
+
+## 📝 WebBuilder — RICH-TEXT EDITOR CMS DESA: riset 2026-12-09 (rotasi: design/UI)
+
+Kebutuhan: editor konten buat admin desa nulis pengumuman/artikel (CMS git-based / form admin). Query: `shadcn editor in:name,description stars:>500 pushed:>2026-06-01`.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Tiptap** | github.com/ueberdosis/tiptap | Headless rich-text editor paling matang (ProseMirror) | TypeScript, framework-agnostic | ✅ **MIT** (spdx MIT + verified) | 39.252 · **100 commit/60d** · v3.35.2 (7 Des 2026) · repo 93 MB (jangan clone) | WebBuilder | ✅ **PAKAI** — inti MIT, ekosistem pro berbayar terpisah; ukur gzip core saat integrasi (pola #82: bundlephobia menipu utk ESM) |
+| **Plate** | github.com/udecode/plate | Rich-text editor + AI, komponen shadcn/ui | TypeScript (Slate) | ✅ **MIT core** (LICENSE root MIT; pola #64: tier komersial terpisah) — `content/docs/license.mdx`: semua `platejs` + `@plate/*` = MIT; `@plate-pro/*` (41 modul), Space, Agent = **Pro $1.490/th**; `@plate-business/*` = $4.990/th | 16.743 · 100 commit/60d · beta rilis harian (v54 beta) · repo 401 MB 🚫 jangan clone | WebBuilder | 🔸 **ALTERNATIF** — inti MIT boleh komersial, tapi mayoritas fitur menarik ada di tier Pro; rilis beta cepat → pin versi |
+| shadcn-editor | github.com/htmujahid/shadcn-editor | Editor Lexical + shadcn/ui | React | ✅ MIT (API) | 1.398 · 4 commit/60d · tanpa rilis | WebBuilder | 🔸 UJI DULU — kecil, 1 orang, tanpa release |
+| reactjs-tiptap-editor | github.com/hunghg255/reactjs-tiptap-editor | WYSIWYG tiptap + shadcn | React | ✅ MIT (API) | 750 · 17 commit/60d · v1.0.49 | WebBuilder | 🔸 UJI DULU — wrapper 1 orang |
+
+### 🎯 Keputusan
+1. **Tiptap v3 = default** kalau admin desa butuh editor rich-text (MIT, paling aktif & matang).
+2. Kalau konten cukup **Markdown** → jangan pasang editor WYSIWYG sama sekali (textarea + preview = 0 KB); editor hanya kalau user minta format visual.
+3. Plate: inti MIT layak dicatat, tapi seret paket `@plate-pro/*` = berbayar — cek nama paket sebelum `npm i`.
+
+### 🔎 Catatan query
+- ✅ `shadcn+editor+in:name,description+stars:>500+pushed:>2026-06-01` = bersih, langsung tepat kelas.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
