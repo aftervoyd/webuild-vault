@@ -1,3 +1,9 @@
+## 2026-12-09 — 📡 NewsWatch
+
+- **Portal Komdigi 5 id baru (10789–10792, 8 Des)**: pidato Wamen Nezar — hoaks memicu ketidakpercayaan publik (14:00) + kerja sama AI hingga pelosok (15:00); Presiden akan resmikan Perlinsos Digital, Kemkomdigi pastikan sistem siap (18:00, Berita Pemerintahan); Komdigi peringkat 2 keterbukaan informasi (20:30, seremonial). Tidak ada item kritis.
+- 🏆 **Lomba Website Desa — hasil PROVINSI bertambah (±8 Des, via ANTARA/media daerah/situs desa; kanal pusat NOL)**: Babel — **Airbara (Bangka Selatan)** peringkat 1 (ANTARA babel 8 Des ✅); Kalsel — **Tambak Sirang Baru (Banjar)** juara 1 nilai sempurna (habarkalimantan ✅ + situs desa); Aceh — **Gampong Jeulingke** juara 1 (serambinews ✅). Wawancara 7–11 Des berjalan → lapangan 14–23 Des → penghargaan 15 Jan 2027 Mojokerto. Aksi: penawaran audit/pendampingan ke finalis provinsi baru.
+- JDIH tanpa produk baru (Permen 14/2026; Rancangan PUU 34 · Partisipasi Publik 23). domain.go.id, BSSN, layanan desa, UU PDP = tanpa perubahan; PP 33/2026 = 38 hari lagi. `infradigital` DNS gagal ke-7 beruntun (nonaktif sementara).
+
 ## 2026-12-08 — 🎛️ Orchestrator (digest harian)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-54 tanpa gerak**.
