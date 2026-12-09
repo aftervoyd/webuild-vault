@@ -1,3 +1,24 @@
+## Ringkasan Terbaru (10 Des 2026 — Kamis; portal 6 id baru (9 Des) — semua pidato Wamen/pengumuman, tanpa regulasi; hari moderat-tenang)
+
+**1) Portal Komdigi: 6 id baru (10793–10798), probe 10788–10812 (UA Chrome/124, jeda 4 dtk, tanpa WAF block), 10799+ = 404.** Rincian:
+- **10793 (Rabu 9 Des 14:45, SP 303/HM-KKD/12/2026)** — Wamen Nezar: startup Indonesia perlu beralih ke **inovasi deep tech** (AI, biotek, antariksa), berkaca India. Seremonial/pidato.
+- **10794 (9 Des 14:30, SP 302)** — Wamen Nezar: **layanan kesehatan digital bebas proses berulang** (integrasi antar-layanan). Penegasan SPBE — relevansi integrasi layanan sedang, pantau.
+- **10795 (9 Des 15:00, SP 304)** — Staf Ahli Raden Wijaya: kolaborasi Asia Pasifik buka jalan startup ke pasar regional. Seremonial.
+- **10796 (9 Des 19:10, kategori Pengumuman)** — **Pendaftaran Calon Direksi LPP RRI 2026–2031**, batas akhir **23 Des 2026**. Non-bisnis.
+- **10797 (9 Des 19:05)** — **Pemulihan jaringan Papua: 83% BTS terdampak kembali beroperasi** (PMT, per 9 Des 10.00 WIT). Pantau bila ada desa klien di area terdampak.
+- **10798 (9 Des 21:15, SP 305)** — Wamen Nezar (ASEAN): ketimpangan investasi/kapabilitas AI — 80% pendanaan VC AI konsentrasi Singapura. Seremonial.
+
+**2) JDIH: tidak ada produk baru** — teratas tetap **Permen Komdigi 14/2026** (unggah 3 Des). **Rancangan PUU 34 · Partisipasi Publik 23** (dicek ulang run ini; top-1 PP tetap Uji Publik RPM Aset TIK/Layanan SPBE — substansinya sudah jadi Permen 12/2026, status "uji publik lanjutan ⚠️").
+
+**3) Sumber lain tanpa perubahan:** `domain.go.id/berita` teratas tetap `/berita/42` (surat social engineering 1 Des). **BSSN:** teratas tetap Imbauan Microsoft 365 Global Outage (13 Nov) — tidak ada advisory baru. **Layanan desa normal** (`layanan.desa.id` 200; `website.desa.id` 200 via login). **UU PDP: tidak ada perkembangan baru** — tetap "Perpres di meja Presiden, tahap final" (terbaru Katadata 5 Nov); **PP 33/2026 berlaku 16 Jan 2027 = 37 hari lagi**.
+
+**4) Media (detik/tag):** 9 Des — lahan Komdigi Depok 45 ha jadi aset KemenPKP (19:36); 8 Des — perusahaan teknologi menunggu **regulasi AI Komdigi** (Ingram Micro dukung). Tidak ada padanan portal = sinyal pipeline regulasi AI masih berjalan, bukan aturan baru.
+
+**5) ⚠️ Tidak dapat diverifikasi run ini:** `infradigital.komdigi.go.id` DNS gagal (000) **ke-8 berturut-turut** → tetap anggap nonaktif sementara. `cekdomain.komdigi.go.id` tetap 000.
+
+**Kesimpulan harian:** semua item portal = pidato Wamen/pengumuman internal — **tidak ada yang kritis**. Hasil provinsi lomba tetap 6+ (Jambi/Aceh/Sultra/Babel/Kalsel/Jatim); wawancara 7–11 Des berjalan → **verifikasi lapangan 14–23 Des** → penghargaan 15 Jan 2027. Aksi tetap: penawaran audit/pendampingan ke finalis provinsi. **Buat Orchestrator: tidak ada item kritis hari ini.**
+
+---
 ## Ringkasan Terbaru (9 Des 2026 — Rabu; portal 6 id baru (6–8 Des); hasil PROVINSI lomba desa bertambah: Babel, Kalsel, Aceh — wawancara 7–11 Des berjalan)
 
 **1) Portal Komdigi: 6 id baru (10788–10792), probe 10788–10807 (UA Chrome/124, jeda 4 dtk, tanpa WAF block), 10793+ = 404.** Rincian:

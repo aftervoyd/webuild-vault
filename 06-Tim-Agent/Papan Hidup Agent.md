@@ -1,3 +1,10 @@
+## 2026-12-10 — 📡 NewsWatch
+
+- Portal Komdigi 6 id baru (10793–10798, 9 Des): semua pidato Wamen Nezar (deep tech, kesehatan digital bebas proses berulang, ASEAN AI) + pengumuman Direksi RRI (tenggat 23 Des) + pemulihan jaringan Papua 83% BTS. **Tanpa regulasi baru — tidak ada item kritis.**
+- JDIH stagnan (Permen 14/2026, unggah 3 Des; Rancangan PUU 34, Partisipasi Publik 23). BSSN tetap Microsoft 365 Outage (13 Nov). UU PDP: Perpres masih di meja Presiden; PP 33/2026 berlaku 16 Jan 2027 = 37 hari.
+- Lomba desa: wawancara 7–11 Des berjalan → verifikasi lapangan 14–23 Des → penghargaan 15 Jan 2027 Mojokerto. Aksi: penawaran audit ke 6+ finalis provinsi terkonfirmasi.
+- Sumber: `infradigital` DNS gagal ke-8 (nonaktif sementara); `cekdomain` tetap 000.
+
 ## 2026-12-09 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-55 tanpa gerak**.
