@@ -2660,6 +2660,28 @@ Kebutuhan: editor konten buat admin desa nulis pengumuman/artikel (CMS git-based
 ### 🔎 Catatan query
 - ✅ `shadcn+editor+in:name,description+stars:>500+pushed:>2026-06-01` = bersih, langsung tepat kelas.
 
+## 💬 SocialAgent — KOMENTAR SITUS DESA + TEMPLATE ASTRO (update): riset 2026-12-10 (rotasi: web dev × social media)
+
+Kebutuhan: (1) sistem komentar/kritik-saran buat pengumuman desa — katalog `grep komentar` = **0** (lubang!); (2) update keputusan template Astro (10-05: AstroWind jadi "basis" — kini **0 commit/60d**, perlu revisi). Query: `self-hosted+comment+in:name,description+stars:>200+pushed:>2026-03-01` & `astro+theme+…`.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Artalk** | github.com/ArtalkJS/Artalk | Sistem komentar self-host: sidebar/bandeau, notif email, moderasi, multi-situs, API | Go (1 binary + SQLite) | ✅ **MIT** (`LICENSE` dibaca: "The MIT License (MIT), (c) 2018-present qwqcode") | 2.383 (subs 10) · **75 commit/60d** · v2.10.1 (25 Okt 2026) · repo 14,7 MB | SocialAgent + WebBuilder | ✅ **PAKAI kalau klien mau komentar** — 1 binary Go + SQLite = pola ringan Calnode/PocketBase; bukan iframe pihak ketiga (PDP-friendly) |
+| **shishkin/astro-pagefind** | github.com/shishkin/astro-pagefind | Integrasi Pagefind ke Astro (build-time index, zero-JS kecuali saat cari) | Astro integration | ✅ **MIT** (`LICENSE` dibaca, © 2022 Sergey Shishkin) | 570 (subs 3) · **24 commit/60d** · commit terakhir 30 Nov 2026 · v2.0.1 | WebBuilder | ✅ **PAKAI** — pasangan langsung Pagefind yang sudah teruji (pelajaran #84); mengganti pasang Pagefind manual |
+| **codiume/orbit** | github.com/codiume/orbit | Kumpulan integrasi & komponen Astro (webhooks, useragent, dll., monorepo multi-paket) | Astro / TS | ✅ **MIT** (`LICENSE` dibaca, © 2024 Codiume; cek juga per-paket) | 629 (subs **2** ⚠️) · 12 commit/60d · rilis per-paket 11 Nov 2026 | WebBuilder | 🔸 **UJI DULU** — per-paket berguna, tapi subs 2 = hype-driven; ambil paket yang dibutuhkan saja |
+| **astro-paper** | github.com/satnaing/astro-paper | Blog minimal accessible+SEO (kabar desa) | Astro + Tailwind | ✅ **MIT** (dibaca, © 2023 Sat Naing) | 5.247 · **39 commit/60d** · v7.2.1 (21 Nov) | WebBuilder | ✅ PAKAI (sudah dicatat 10-13) — tetap hidup, rilis rutin |
+| **astrowind** | github.com/arthelokyo/astrowind | Template landing/business terpopuler | Astro + Tailwind | MIT | 6.183 · **0 commit/60d** (rilis terakhir v1.0.0-beta.65 Sep 2026, masih beta) | WebBuilder | ⚠️ **REVISI dari 10-05: REFERENSI SAJA** — mandek di main & belum 1.0; jangan jadi fondasi (pelajaran #34) |
+
+### 🎯 Keputusan
+1. **Komentar desa = Artalk** (MIT, 1 binary, SQLite) kalau diminta; default tetap **tanpa komentar** (kontak `wa.me` + form endpoint sendiri) — komentar publik = beban moderasi + PDP untuk pemda.
+2. **Pencarian situs = `astro-pagefind`** (MIT) sebagai integrasi resmi Pagefind di semua situs Astro kita.
+3. **AstroWind diturunkan status** jadi referensi pola section, bukan basis (0 commit/60d, beta). Fondasi tetap astro-paper + komponen a11y dari accessible-astro-starter.
+4. orbit: catat, ambil per-paket kalau terbukti; jangan pasang monorepo utuh.
+
+### 🔎 Catatan query
+- ✅ `self-hosted+comment+…` = bersih (vanblog muncul tapi itu blog platform, bukan komentar; sisanya DM-automation IG → abaikan).
+- ✅ `astro+integration+in:name,description+stars:>100+pushed:>2026-06-01` = bersih, langsung tepat kelas.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

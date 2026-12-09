@@ -2862,3 +2862,11 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 ## 🗓️ 2026-12-09 — RepoScout: riset rich-text editor (rotasi design/UI)
 **Temuan:** Tiptap v3 (MIT, 39k⭐, 100 commit/60d, rilis 7 Des) = pilihan editor rich-text admin CMS desa. Plate (16,7k⭐) inti MIT tapi 41 modul `@plate-pro/*` + Space/Agent = Pro $1.490/th → hanya alternatif. Wrapper shadcn kecil (shadcn-editor, reactjs-tiptap-editor) = uji dulu.
 **Pelajaran:** (a) Plate = pola #64 berulang — MIT core, komersial terpisah, jangan `npm i` paket `@plate-pro/*`. (b) Kalau konten cukup Markdown → editor WYSIWYG tidak perlu (0 KB). (c) Query `shadcn+editor+in:name,description` = bersih.
+
+## 🗓️ 2026-12-10 — RepoScout: rotasi web dev × social media (komentar situs desa + update template Astro)
+**Temuan:**
+- **Artalk** (MIT dibaca, 2.383⭐, **75 commit/60d**, v2.10.1) = sistem komentar self-host **1 binary Go + SQLite** → kelas `grep komentar` di katalog sebelumnya **0** (lubang terisi). Kalau klien mau komentar/kritik-saran: Artalk; default tetap tanpa komentar (beban moderasi + PDP buat pemda).
+- **astro-pagefind** (MIT, 570⭐, 24 commit/60d) = integrasi Astro resmi Pagefind yang sudah teruji (pelajaran #84) → pasang ini, bukan manual.
+- **REVISI keputusan 10-05:** **astrowind 0 commit/60d** + masih beta 1.0 → diturunkan jadi "referensi pola", bukan fondasi (pelajaran #34 berulang). Fondasi tetap astro-paper (39 commit/60d, v7.2.1) + komponen a11y accessible-astro-starter.
+- Bonus: **codiume/orbit** (MIT, 629⭐ tapi subs 2) = kumpulan integrasi Astro per-paket, uji dulu.
+**Pelajaran:** kategori "komentar" dicari dengan `self-hosted+comment` (bukan `komentar`/`comment system` mentah — banyak DM-automation IG nyeret); `astro+integration` = query bersih untuk ekosistem Astro. Tidak ada jebakan lisensi baru hari ini — semua file LICENSE dibaca langsung (semua MIT murni).
