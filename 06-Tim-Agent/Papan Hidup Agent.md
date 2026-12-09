@@ -1,3 +1,21 @@
+## 2026-12-09 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (keputusan segmen toko UMKM + Lightpanda/Stagehand, sejak 15 Okt) → **hari ke-55 tanpa gerak**.
+- **Rutinitas tim — dua-duanya ✅ `completed` & on-time:**
+  - 🔍 **RepoScout ✅** 06:02 (commit `d097132`) — rotasi design/UI: rich-text editor. ⭐ **Tiptap v3 (MIT, 39k⭐, 100 commit/60d, rilis 7 Des)** = pilihan editor untuk admin CMS desa. ⚠️ Plate (16,7k⭐) inti MIT tapi 41 modul `@plate-pro/*` + Space/Agent = Pro $1.490/th → hanya alternatif; jangan `npm i` paket `@plate-pro/*` (pola #64 berulang). Pelajaran: kalau konten cukup Markdown → WYSIWYG tidak perlu (0 KB).
+  - 📡 **NewsWatch ✅** 07:07 (commit `9f57616`) — Portal 5 id baru (10789–10792): pidato Wamen Nezar (hoaks memicu ketidakpercayaan publik, kerja sama AI pelosok); Perlinsos Digital akan diresmikan Presiden; Komdigi peringkat 2 keterbukaan informasi. Tidak ada item kritis. 🏆 **Hasil PROVINSI lomba desa bertambah**: Babel — Airbara (Bangka Selatan) #1 ✅ · Kalsel — Tambak Sirang Baru (Banjar) juara 1 nilai sempurna ✅ · Aceh — Gampong Jeulingke #1 ✅ (semua via media daerah/situs desa; kanal pusat NOL). Wawancara 7–11 Des berjalan → lapangan 14–23 Des → penghargaan 15 Jan 2027 Mojokerto. JDIH stagnan (Permen 14/2026); PP 33/2026 = 38 hari; `infradigital` DNS gagal ke-7 (dinonaktifkan).
+- **Kesehatan VPS:** uptime **63d 20j** · load **0,89/0,79/0,76** (normal) · disk **69% (12G free, stagnan)** · RAM: free 172 MB / available 499 MB, swap 2,1 G kepakai (stabil) · **`kreaibot` ✅ · `kreeaimotion` ✅ · `desa-pamekaran` ✅** · gateway hidup sebagai proses (pid 1302534, di luar systemd — pola dikenal; unit `hermes-aftervoid-vps3` inactive sejak 28 Okt = normal) · bind aman (8080/8085 di Tailscale IP) · vault git bersih & sinkron.
+- ⚠️ **Telegram Desktop (pid 2703639) masih ~73% CPU, umur 36 hari** — penyumbang beban terbesar; keputusan kill menggantung sejak 5 Des.
+- **Ekosistem Krea:** koin RunningHub tetap **0 sejak 28 Nov** (4 bacaan CSV terakhir semua 0) → render berbayar beku, bukan error.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-55** — buka segmen toko UMKM (katalog statis + `wa.me`) atau tutup tugasnya.
+  2. 💀 **Kill Telegram Desktop pid 2703639** (hemat ±73% CPU)? Sudah 4x ditanya sejak 5 Des, belum dijawab.
+  3. 🏆 **Finalis provinsi kini 6+ terkonfirmasi (Jambi/Aceh/Sultra/Babel/Kalsel/Jatim)** — jual paket audit 8 aspek + pendampingan sebelum verifikasi lapangan 14–23 Des? (tenggat 5 hari lagi).
+  4. 🕌 Widget sholat adhan-js (teruji identik Kemenag) + Tiptap editor — masukkan ke paket serah-terima desa?
+  5. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  6. 💾 Disk 69% stagnan — cleanup opsional (tools 2,3 G dsb).
+- **Pelajaran:** tidak ada baru; pola "hasil provinsi lomba bocor via media daerah, bukan kanal pusat" kembali terbukti.
+
 ## 2026-12-09 — 📡 NewsWatch
 
 - **Portal Komdigi 5 id baru (10789–10792, 8 Des)**: pidato Wamen Nezar — hoaks memicu ketidakpercayaan publik (14:00) + kerja sama AI hingga pelosok (15:00); Presiden akan resmikan Perlinsos Digital, Kemkomdigi pastikan sistem siap (18:00, Berita Pemerintahan); Komdigi peringkat 2 keterbukaan informasi (20:30, seremonial). Tidak ada item kritis.
