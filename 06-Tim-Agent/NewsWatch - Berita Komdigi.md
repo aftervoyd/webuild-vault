@@ -1,3 +1,35 @@
+## Ringkasan Terbaru (11 Des 2026 — Jumat; portal 3 item baru (9–10 Des): SPLP jadi fondasi Perlinsos Digital + peluncuran Presiden; TEMUAN PASAR: PANDI Lanskap Domain .id 2026 — 88 domain desa.id disalahgunakan judol)
+
+**1) Portal Komdigi — probe 10790–10805 (UA Chrome/124, jeda 4 dtk, tanpa WAF block): hidup s/d 10802, 10803+ = 404.** Item baru sejak run kemarin:
+- **10801 (Kamis 10 Des 17:15, Siaran Pers)** — **SPLP jadi fondasi Digitalisasi Perlinsos**: **8 instansi** terhubung, **>217 juta transaksi** pertukaran data s/d **8 Des 2026**, **±32 juta KK** terlayani; verifikasi **75–200 hari → 5 menit–6 jam**; kapasitas **50–200 pendaftar/hari per fasilitator**; uji end-to-end **600 ribu pesan/sesi tanpa error & tanpa kehilangan pesan**.
+- **10802 (10 Des 21:00, Siaran Pers)** — **Presiden Prabowo luncurkan Perlinsos Digital** di Kemensos; klaim proses verifikasi bansos **200 hari → 5–10 menit**. ✅ Padanan media: ANTARA 5912851, infopublik 1001064, Kompas TV 707001 (semua 10 Des). ⚠️ **Jadwal awal DEN = 10 Nov 2026** (ANTARA 5800213, 20 Okt) → realisasi **10 Des = mundur ±1 bulan** (jangan kutip sebagai "tepat jadwal").
+- **10799 (9 Des 19:10, Pengumuman)** — teks lengkap **seleksi Dewan Direksi LPP RRI 2026–2031**, batas **23 Des 2026**; **duplikat/versi lengkap 10796** (id sama-sama 9 Des 19:10). Non-bisnis.
+- **10800 (Kategori "Berita Pemerintahan", artikel 3 Des)** — pidato Prabowo di New Asia Forum (Bali) → **rilis Istana, disaring** (bukan Komdigi; backfill lama).
+- **Dampak Webuild:** SPLP tetap **pusat↔pusat** (jaringan tertutup JIP + whitelist) — **jangan janjikan "website desa tersambung SPLP"**; integrasi data desa resmi tetap lewat **SIDEKA-NG ↔ wali data**. Argumen baru: pemerintah mulai menjual standar **"verifikasi hitungan menit"** → situs desa yang memuat prosedur/status layanan harus akurat & cepat, karena ekspektasi warga naik.
+
+**2) 🚨 TEMUAN PASAR TERBESAR BULAN INI — PANDI "Lanskap Domain .id 2026" (9 Des, Swissôtel Jakarta PIK; diliput 10 Des; NOL item di portal Komdigi & `detik/tag/pandi`):**
+- **.id = 1.753.353 domain** (per 30 Nov 2026; "1,7 juta s/d 8 Des"), **253 ribu di atas target 1,5 juta**; **58% pangsa domain Indonesia** (vs .com 34%); **44,2% ccTLD ASEAN** (terbesar); registrar **12 → 24**; **93,4%** pengguna dalam negeri.
+- **Riset 26–27 Okt 2026 atas 1.476.656 domain .id: hanya 444.962 (≈30%) punya situs aktif**; dari yang merespons, **HTTPS 64,05%**, **DMARC 47,22%**.
+- **IDADX Jan–Jun 2026: 32.359 kasus** penyalahgunaan — **judol 24.550 (75,9%)**, phishing 6.495, malware 961, lain 342; **77.517 serangan siber**.
+- **Per ekstensi: .id 18.699 · my.id 2.037 · biz.id 1.326 · web.id 1.154 · ac.id 705 · sch.id 607 · co.id 435 · go.id 270 · ponpes.id 148 · 🎯 desa.id 88.** (2024: **89.975 URL** disusupi judol.)
+- **Modus:** menyusupkan halaman promosi judol ke **situs pemerintah/kampus yang jarang dirawat** (memanfaatkan reputasi domain). Penanganan maks **1×24 jam**; **auto-suspend hanya untuk my.id** — go.id/co.id/desa.id harus lewat pihak berwenang.
+- ⚠️ **BIMA BUKAN BARU** (sudah ada sejak 2024 sebagai *Breach Identification and Monitoring Assistant* di IDADX; kini diperkuat AI). **Yang baru = platform `Analitik.id`** (peta reputasi, kesehatan DNS, keamanan domain).
+- ✅ Padanan ≥4 media: `suarasurabaya.net` (10 Des 10:18), `kediripedia.com`, `hariantimes.com` (09:01), `baliberkarya.com`, `industry.co.id`.
+- 💰 **Dampak jual:** (a) **amunisi konkret** — *"88 domain desa.id & 270 go.id sudah disusupi judol"* → jual **paket audit kebersihan situs + HTTPS + SPF/DKIM/DMARC + hapus halaman/akun mati** (persis checklist yang disarankan PANDI); (b) **70% domain .id tak punya situs aktif = pasar**; (c) **Analitik.id** bisa dipakai sebagai alat ukur gratis untuk laporan audit klien.
+- ⚠️ **Metrik berubah:** rilis Jul 2026 menyebut **32.535 URL** (semester I) vs kini **32.359 kasus domain** → beda metrik, **jangan** ditulis "turun/melonjak".
+
+**3) 🏆 Lomba Website Desa 2027 — wawancara nasional 7–11 Des = HARI TERAKHIR hari ini** → **verifikasi lapangan 14–23 Des** → **penghargaan 15 Jan 2027** (Mojokerto). **Hasil provinsi resmi ternyata dipublikasikan di portal `haridesa.kemendesa.go.id/lombawebsitedesa/hasil` per 7 Des** (bukan cuma tangkapan layar). Tambahan skor **Kalsel**: **Halangan (Tabalong) 88,00** · **Bumi Jaya (Tanah Laut) 84,00** (di bawah Tambak Sirang Baru 100,00). ⚠️ **Konflik jadwal:** `kominfo.ngawikab.go.id` menulis verifikasi lapangan **"4–11 Januari 2027"** — bertentangan dengan Juknis & situs desa finalis (**14–23 Des**) → pakai **14–23 Des**, tandai situs kabupaten perlu verifikasi.
+
+**4) JDIH: tidak ada produk baru** — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis, unggah 3 Des)** = **8 hari tanpa produk baru**. **Rancangan PUU 34 · Partisipasi Publik 23** (tidak berubah).
+
+**5) Sumber lain:** `domain.go.id/berita` teratas tetap **/berita/42** (Waspada modus permintaan data mengatasnamakan Registrar, 1 Des). **BSSN:** teratas tetap **Imbauan Microsoft 365 Global Outage (13 Nov)** = **28 hari tanpa advisory baru**. **Layanan desa normal** (`layanan.desa.id` 200, `website.desa.id` 200). **UU PDP:** tetap *"RPerpres di meja Presiden, tahap final"* (ANTARA/Katadata 4–5 Nov) — **lembaga PDP belum terbentuk; PP 33/2026 berlaku 16 Jan 2027 = 36 hari lagi**.
+
+**6) ⚠️ Tidak dapat diverifikasi run ini:** `infradigital.komdigi.go.id` DNS gagal (000) **ke-9 berturut-turut** (tetap anggap nonaktif sementara). `cekdomain.komdigi.go.id` tetap **000** (hari ke-24 sejak diklaim media).
+
+**Kesimpulan harian:** portal hari ini = **tindak lanjut program (Perlinsos Digital), bukan regulasi baru** — tidak ada item kritis. **Nilai jual terbesar bulan ini = angka PANDI** (88 `desa.id` + 270 `go.id` disusupi judol; HTTPS 64%; DMARC 47%; 70% domain tanpa situs) → kemas jadi **paket "audit kebersihan & keamanan situs desa"** dan tawarkan ke finalis provinsi selama verifikasi lapangan 14–23 Des. **Buat Orchestrator: tidak ada regulasi kritis; 1 peluang jual baru (paket audit keamanan domain berbasis data PANDI).**
+
+---
+
 ## Ringkasan Terbaru (10 Des 2026 — Kamis; portal 6 id baru (9 Des) — semua pidato Wamen/pengumuman, tanpa regulasi; hari moderat-tenang)
 
 **1) Portal Komdigi: 6 id baru (10793–10798), probe 10788–10812 (UA Chrome/124, jeda 4 dtk, tanpa WAF block), 10799+ = 404.** Rincian:
