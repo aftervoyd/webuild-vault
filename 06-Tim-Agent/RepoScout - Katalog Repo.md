@@ -414,8 +414,8 @@
 |---|---|---|---|---|---|---|---|
 | **browser-use** | github.com/browser-use/browser-use | Framework Python: **agen LLM mengemudikan browser** seperti manusia (isi form, booking, ambil data) — sekarang **juga jadi MCP server** | Python | ✅ MIT | 117.993 (**481** — rasio ⭐:watchers **245:1**, sehat) | OpsAgent + RepoScout | ✅ **REKOMENDASI** — paling matang di kategori; bisa dicolok ke Hermes via MCP |
 | **Stagehand** | github.com/browserbase/stagehand | **SDK browser agent (TypeScript)** di atas Playwright: primitif `act` / `extract` / `observe` / `agent` — gabung kode + bahasa manusia | TypeScript / Playwright | ✅ MIT | 25.669 (104) | WebBuilder + OpsAgent | ✅ PAKAI — dasar bagus buat **"agen QA"** yang menguji situs klien (sekamar dengan skill `dogfood`) |
-| **Lightpanda** | github.com/lightpanda-io/browser | Headless browser **dibuat dari nol (Zig)** khusus agen/crawler — benchmark: **123 MB vs 2 GB RAM** & 9x lebih cepat dari Chrome (100 halaman); sudah jalan **JS via V8** | Zig (binary) / npm | ⚠️ **AGPL-3.0** | 36.500 (98) | OpsAgent | ✅ **PELAJARI / PAKAI INTERNAL** — kandidat **hemat RAM VPS** (kita ketat memori); AGPL → hati-hati kalau masuk produk yang dijual |
-| **agent-browser** | github.com/vercel-labs/agent-browser | **CLI Rust** buat agen: `npm i -g agent-browser` lalu perintah buka/klik/ekstrak (unduh Chrome for Testing sendiri) | Rust / npm | ✅ Apache-2.0 | 43.983 (107) | OpsAgent | ⚠️ PELAJARI — dari Vercel Labs & commit aktif (66 commit/60 hari), tapi ⭐ 44k dalam 9 bulan → uji dulu |
+| **Lightpanda** ⬆️ **(diuji 11 Des — lihat bagian Browser untuk agen)** | github.com/lightpanda-io/browser | Headless browser **dibuat dari nol (Zig)** khusus agen/crawler — benchmark: **123 MB vs 2 GB RAM** & 9x lebih cepat dari Chrome (100 halaman); sudah jalan **JS via V8** | Zig (binary) / npm | ⚠️ **AGPL-3.0** | 43.102 (107) · **v1.0.7** · 100 commit/60d | OpsAgent | ✅ **PAKAI INTERNAL — TERUJI**: 25,2 MB (example.com) / 78,9 MB (situs desa) / JS jalan; **40 tool MCP** sudah terpasang di profil reposcout. Telemetri default ON → matikan |
+| **agent-browser** | github.com/vercel-labs/agent-browser | **CLI Rust** buat agen: `npm i -g agent-browser` lalu perintah buka/klik/ekstrak (unduh Chrome for Testing sendiri) | Rust / npm | ✅ Apache-2.0 | 43.983 (107) | OpsAgent | ⚠️ **PC user saja** (butuh Chrome for Testing; VPS tanpa Chrome & root ditolak) — 56.050⭐ dalam 11 bulan 🚩, v0.45.0 |
 | **Skyvern** | github.com/Skyvern-AI/skyvern | Otomasi workflow browser pakai LLM + **computer vision** (klaim tahan perubahan layout), ada UI | Python | ⚠️ AGPL-3.0 | 23.198 (101) | OpsAgent | ⚠️ CADANGAN — AGPL + butuh browser penuh (berat untuk VPS kita) |
 | **Nanobrowser** | github.com/nanobrowser/nanobrowser | Ekstensi Chrome: beberapa agen AI bekerja di browser **punya user sendiri** (bring-your-own API key) | TypeScript | ✅ Apache-2.0 | 14.089 (70) | OpsAgent + user | ⚠️ CADANGAN — buat **PC user (Windows)**, bukan VPS |
 | **Magentic-UI** | github.com/microsoft/magentic-ui | Prototipe Microsoft: agen bekerja lintas **browser + file lokal** (human-in-the-loop) | Python | ✅ MIT | 10.097 (71) | RepoScout | ⚠️ PANTAU — eksperimental |
@@ -2681,6 +2681,45 @@ Kebutuhan: (1) sistem komentar/kritik-saran buat pengumuman desa — katalog `gr
 ### 🔎 Catatan query
 - ✅ `self-hosted+comment+…` = bersih (vanblog muncul tapi itu blog platform, bukan komentar; sisanya DM-automation IG → abaikan).
 - ✅ `astro+integration+in:name,description+stars:>100+pushed:>2026-06-01` = bersih, langsung tepat kelas.
+
+## 🌐 Browser untuk agen (agentic AI) + Audit TLS situs klien (web dev) — riset 2026-12-11
+
+Dua topik: (1) **mata agen yang muat di VPS 1,9 GB** — sekaligus menutup separuh tugas kanban `t_2af5e946` (Lightpanda vs Stagehand); (2) **kelas audit TLS/header** yang belum ada di katalog, padahal ini "aspek keamanan" yang bisa dijual ke finalis lomba desa.
+
+### A. Browser headless untuk agen
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Lightpanda** ⭐ | github.com/lightpanda-io/browser | Headless browser **dibuat dari nol (Zig)**, bukan fork Chromium: `fetch`, `serve` (CDP), **`mcp` (40 tool)**, `agent`, `run` | Zig → **1 binary 77,5 MB** + V8 | ⚠️ **AGPL-3.0** (`LICENSE` dibaca: "GNU AFFERO GENERAL PUBLIC LICENSE Version 3") | 43.102 (subs 107) · **100 commit/60d** · **v1.0.7 (4 Des 2026)**, 1.0.8-rc1 (9 Des) · repo 52 MB | OpsAgent + RepoScout | ✅ **PAKAI (internal)** — **terukur di VPS ini**: example.com **0,34 s / MAXRSS 25,2 MB** · halaman desa nyata **2,73 s / 78,9 MB** · halaman ber-JS lokal **0,26 s / 23,7 MB** dan JS **benar dieksekusi** (`JS-JALAN:3`, UA `Lightpanda/1.0`) · `lp mcp` → **40 tool** (`tree`, `markdown`, `extract`, `detectForms`, `structuredData`, `acceptCookies`, `login`, `session_*`), `markdown` halaman desa **36.518 char / 2,81 s**. ⚠️ **telemetri ON default** → `LIGHTPANDA_DISABLE_TELEMETRY=true` |
+| **agent-browser** | github.com/vercel-labs/agent-browser | CLI Rust untuk agen: buka/klik/ekstrak lewat perintah | Rust (npm) | ✅ **Apache-2.0** | 56.050 (subs 111) · 100 commit/60d · v0.45.0 (25 Nov) · **created 2026-01-11 → 56k⭐ dalam 11 bulan** 🚩 | OpsAgent | ⚠️ **HANYA DI PC USER** — tetap **mengunduh Chrome for Testing**; VPS kita tanpa Chrome & Chrome menolak jalan sebagai root (pelajaran #79). Belum diuji jalan |
+| **Stagehand** | github.com/browserbase/stagehand | SDK TypeScript `act`/`extract`/`observe`/`agent` di atas Playwright | TS + Chromium | ✅ MIT | 26.298 (subs 102) · 100 commit/60d · v3.7.4 (18 Nov) · repo 208 MB | WebBuilder + OpsAgent | ✅ tetap untuk **"agen QA" di PC**, bukan VPS (butuh Chromium) |
+| **ego-lite** | github.com/citrolabs/ego-lite | "Browser tercepat untuk agen", **memakai state browser login pengguna** | JS | ✅ MIT | 27.261 (subs 58 = rasio **470:1** 🚩) · created 2026-04-16 (8 bulan) · v2.3.0 (8 Des) | — | 🚫 **JANGAN** — berbagi sesi login = permukaan risiko kredensial; belum diuji & jelas hype (pelajaran #23/#37) |
+| **browser-act/skills** | github.com/browser-act/skills | CLI automation + "menembus anti-bot" | Python | ✅ MIT | 6.489 · **3 commit/60d** | — | 🚫 jangan — mandek + klaim anti-bot (etika ToS) |
+| **browser-use** | github.com/browser-use/browser-use | (sudah di katalog) framework agen browser paling populer | Python | ✅ MIT | 117.993 (subs 481) | OpsAgent + RepoScout | ✅ tetap — paling fleksibel, **paling berat**; sekali-jalan saja |
+
+- 🎯 **Keputusan:** **Lightpanda = mata agen default di VPS** (25–79 MB vs Chromium ratusan MB–2 GB) → dipanggil **sekali-jalan**, bukan service menetap. Chromium-based (`agent-browser`, Stagehand, browser-use) hanya di **PC user**.
+- 🔌 **Sudah dipasang sebagai MCP Hermes** (terverifikasi): wrapper `/root/repos/lightpanda/lp-mcp.sh` → `hermes mcp add lightpanda --command /root/repos/lightpanda/lp-mcp.sh` → **40/40 tool**, `hermes mcp test lightpanda` ✅. Telemetri dimatikan di wrapper.
+- ⚖️ **AGPL-3.0 = aman untuk pemakaian internal**, tapi kalau nanti Lightpanda dijadikan **layanan jaringan untuk klien** (mis. endpoint "baca halaman" multi-tenant) → wajib menawarkan source. Untuk deliverable klien tetap pakai `browser_exec`/manual.
+- 🔍 Query yang bekerja: **`lightpanda+in:name,description`** (tepat sasaran, memunculkan ekosistemnya: `agent-skill` Apache-2.0, `gomcp`) · `browser+automation+agent+in:name,description+stars:>2000` (bagus, tapi 6/8 hasil = browser "pakai sesi login Anda" → saring).
+
+### B. Audit TLS & header keamanan (bahan paket audit situs klien)
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **testssl.sh** | github.com/testssl/testssl.sh | Uji TLS/SSL end-to-end: versi protokol, cipher, forward secrecy, vuln (heartbleed/CCS), **grade ala SSL Labs** — tanpa agent | Bash + OpenSSL (nol install) | ✅ **GPL-2.0** (dipakai sebagai **alat CLI internal**, bukan ditanam ke produk) | 9.337 (subs 164) · **99 commit/60d** · v3.2.5 · repo 152 MB (**ambil tarball tag 7 MB**) | OpsAgent + SalesAgent | ✅ **PAKAI** — terukur di VPS: **46 s / MAXRSS 18,4 MB** per domain |
+| **hsecscan** | github.com/riramar/hsecscan | Scanner header respons HTTP | Python | ✅ GPL-2.0 | 298 · **0 commit/60d** | — | 🚫 tidak dipakai — header cukup `curl -sD -` (nol install) |
+
+**Hasil lapangan 11 Des 2026 (pasif, hanya handshake/GET publik):**
+
+| Situs | testssl (--fast) | Temuan header |
+|---|---|---|
+| `karangtengahprandon.desa.id` | **A- (skor 84)** — TLS 1.2 saja, **TLS 1.3 tidak didukung** | HSTS **dobel** (dua nilai `Strict-Transport-Security`), `X-Frame-Options: SAMEORIGIN`, `nosniff`, Referrer-Policy — **CSP tidak ada** |
+| `layanan.desa.id` | **B (skor 79)** — **TLS 1.0 & TLS 1.1 masih ditawarkan** (deprecated), tanpa TLS 1.3 → grade di-cap B | **CSP-Report-Only** (bagus tapi **belum menegakkan**), Permissions-Policy lengkap, HSTS, nosniff, Referrer-Policy `strict-origin` |
+| `desa.id` | tidak menjawab (dilewati) | — |
+
+- 💰 **Cara jualnya:** "situs Bapak masih menerima TLS 1.0/1.1 (protokol 1999) dan belum menegakkan CSP" = **temuan konkret ber-grade**, bukan kata "kurang aman". Cukup 2 perintah, 46 detik, 0 biaya.
+- 🧪 **Pola pengerjaan:** `testssl.sh --quiet --color 0 --fast --severity HIGH <url>` → ambil baris `Overall Grade`, `Grade cap reasons`, `TLS 1`; lalu `curl -sD -` untuk header. Jangan pernah pakai scanner invasif (`nuclei`, `nikto`, `zap`) ke situs **pihak ketiga** — hanya ke situs klien **dengan izin**, dan itu pun di luar paket audit standar kita.
+- ⚠️ **Jebakan nama repo:** `drwetter/testssl.sh` kini **1⭐** — ternyata **`fork: true`, `parent: testssl/testssl.sh`, created 2026-11-25**. Repo kanonik **pindah org** ke `testssl/`; tutorial lama masih menunjuk `drwetter/`. Cek `.fork`/`.parent` sebelum menyimpulkan "repo mati/squatter".
 
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
