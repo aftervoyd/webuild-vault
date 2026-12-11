@@ -912,3 +912,28 @@ Semua China-domestik (iQiyi 30 Nov, Hunan/Quanzhou/Taizhou Des, Shenzhen 6 Des, 
 3. **Daftar STORY LEAGUE S0** (gratis, tools bebas, 30 Jan) — format trailer ≤2 mnt paling ringan.
 4. Cascade Greenlight 15 Des: hanya kalau mau belajar Cascade sekarang; kalau tidak, lepas.
 5. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4–26,3 koin/dtk (video 16 dtk ≈ 431 koin). Hitung koin dulu.
+
+## 37. SCAN 11 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-37 kosong) + kontes baru: Dobogó AI Series $30K
+**SALDO: 0 RH Coins** (Δ **0** vs cek terakhir). Wallet $0,0000. Tugas jalan: 0. Ambil saldo: SUKSES.
+
+### Baru (aifilmcontests.com `/contests/new` — 11 kontes masuk ≤2 minggu; yang BELUM tercatat)
+| Kontes | Deadline | Hadiah | Syarat kunci |
+|---|---|---|---|
+| **Dobogó AI Series Awards 2027** (Fanaai/Dobogó, Korea) | **30 Des 2026** | **$30K** (Grand 15K, Excellence 6K, Merit 3K, 3×Special 2K) | **GRATIS**, tools APA PUN, bahasa apa pun, 19+, pilot episode **4+ mnt** 16:9 1080p + sinopsis (9 genre) |
+| AARON Awards 2027 | 28 Feb 2027 | **tanpa cash** (ajang iklan/brand AI) | gugur — reputasi saja |
+| CUT Prize 2027 (arsitektur) | 16 Apr 2027 | $4.500 | niche arsitektur/kota, 30 dtk–3 mnt |
+| OMNI Tokyo 2027 | 1 Jan 2027 | >¥500K (±$3,3K) | 1 hari screening, juri Kanetsuke; biaya entri belum jelas |
+| OMNI: ERRATA (Sydney/Splice) | 4 Jan 2027 | screening live 17 Jan | ≤3 mnt, ≥90% generative |
+Catatan: SIAFF 6th (15 Feb 2027), Flick (15 Jan, $10K), Cascade Greenlight (15 Des) sudah tercatat sebelumnya.
+
+### Penilaian Dobogó (kenapa layak dilihat, tapi bukan prioritas #1)
+- **Plus:** gratis, tools bebas (tidak mengunci RH/ElevenLabs), $30K nyata, deadline 30 Des masih 20 hari.
+- **Minus fatal:** skor **60–70% dari viewer likes di app Dobogó** (popularitas, bukan kualitas) + finalis wajib tarik video dari platform lain (eksklusif). Produksi 4+ menit = ±240 dtk motion ⇒ **±6.300 koin RH** di tarif 26,3 koin/dtk. Saldo 0 ⇒ tidak realistis tanpa bahan lama.
+- **Kesimpulan:** hanya masuk kalau ada cut 4 mnt siap pakai. Kalau tidak: **lepas**, fokus Chroma S2 (7 Jan) + STORY LEAGUE (30 Jan, trailer ≤2 mnt = beban paling ringan).
+
+### Aksi 11 Des
+1. Login web RH klaim ±100 koin harian (hangus 24 jam) — tetap klaim walau produksi 0.
+2. Chroma S2: 27 hari lagi — tulis 1 logline + shot list kategori sepi (Documentary/Experimental).
+3. STORY LEAGUE S0: naskah trailer ≤2 mnt (gratis, 30 Jan, tools bebas) — prioritas realistis.
+4. Dobogó: skip kecuali ada aset 4 mnt lama.
+5. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ video 16 dtk ≈ 431 koin. Hitung koin dulu sebelum render.
