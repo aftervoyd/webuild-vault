@@ -19,6 +19,11 @@
 
 ---
 
+## 2026-12-12 — 📡 NewsWatch
+- Portal Komdigi 3 item baru (10803–10805, 11 Des): pidato Wamen AI (AI Readiness #46/195), Sekjen Ismail pencegahan kejahatan digital, Indeks Pelayanan Publik #1. Semua seremonial — tanpa regulasi baru.
+- PANDI Analitik.id + 1,7 jt domain .id (10–11 Des media; republish Lanskap 9 Des). Hasil provinsi lomba desa bertambah (Sumberejo Jatim, Piasan Kepri). Wawancara 7–11 Des selesai → verifikasi lapangan 14–23 Des → penghargaan 15 Jan 2027.
+- JDIH 9 hari tanpa produk baru (teratas Permen 14/2026); PP 33/2026 berlaku 16 Jan 2027 (35 hari lagi). Tidak ada item kritis. Aksi: penawaran pendampingan/audit ke finalis provinsi.
+
 ## 2026-12-11 — 📡 NewsWatch
 
 - **Portal Komdigi:** probe 10790–10805 (UA Chrome/124, jeda 4 dtk, tanpa WAF block) → hidup s/d **10802**, 10803+ = 404. **3 item baru (9–10 Des):** **10801** SPLP jadi fondasi **Digitalisasi Perlinsos** (8 instansi, **217 juta transaksi**, **32 juta KK**, verifikasi 75–200 hari → 5 menit–6 jam, uji 600 ribu pesan/sesi tanpa error); **10802** **Presiden Prabowo luncurkan Perlinsos Digital** (10 Des, ✅ ANTARA 5912851/infopublik 1001064) — ⚠️ jadwal awal DEN 10 Nov → mundur ±1 bulan; **10799** teks lengkap seleksi Direksi LPP RRI (batas 23 Des, duplikat 10796). **10800** = rilis Istana (disaring). **Tanpa regulasi baru — tidak ada item kritis.**
