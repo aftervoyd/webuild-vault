@@ -889,3 +889,26 @@ Semua China-domestik (iQiyi 30 Nov, Hunan/Quanzhou/Taizhou Des, Shenzhen 6 Des, 
 3. **Daftar Flick AI Film Festival** (gratis, tanpa kunci tool, 45 hari) → ini jalur cash terbaik yang benar-benar terbuka: pakai aset apa pun yang sudah ada (≥1 Mar 2026).
 4. Cek inbox/spam **Cascade Greenlight** ($65K, 15 Des) — follow-up kalau belum ada balasan grant 5.000 kredit.
 5. ⚠️ **TIDAK ADA jam gratis.** Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ video 16 dtk ≈ 431 koin. Hitung koin dulu sebelum render.
+
+## 36. SCAN 10 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-36 kosong) + kontes baru: STORY LEAGUE
+**SALDO: 0 RH Coins** (Δ **0**). Wallet $0,0000. Tugas jalan: 0. Ambil saldo: SUKSES.
+
+### Baru (belum tercatat)
+| Kontes | Deadline | Hadiah | Syarat kunci |
+|---|---|---|---|
+| **STORY LEAGUE S0** (TNJ Intl, verif 9 Des) | **30 Jan 2027** | **KRW 4jt** (Grand 2jt + Story 1jt, s/d 4 juara) | **GRATIS**, global 14+, tools APA PUN, trailer AI ≤2 mnt, naskah orisinal; EN/VI perlu sub |
+| **ReelFlix AI Series** | 31 Des 2026 | $50K/$30K/$20K + 5×$1K | gratis, tapi butuh 20+ klip ~90 dtk (40 episode utk hadiah utama) — beban produksi besar |
+| **AIFFNZ New Zealand** (ed.1) | early bird 31 Des (NZ$20) | fee, bukan kontes | Open div berbayar; Rangatahi (<16) gratis |
+
+### Koreksi
+- Chroma S2 detail terverifikasi: deadline **7 Jan 2027 23:45 PT**, pool $450K+, karya dibuat ≥1 Feb 2026, 4 kriteria × 25%, sanksi hanya Rusia/OFAC. Track sponsor ElevenLabs $22K / 22 pemenang tanpa entry terpisah.
+- Cascade Greenlight: **15 Des 2026 23:59 GST** — 5 hari lagi. Wakil Indonesia BOLEH (eksklusi: Italia, Brasil, China, Rusia, dst.), tapi SEMUA shot wajib dibuat di Cascade.
+- Pollo AI Christmas (25 Des) & Migoo (31 Des): Pollo khusus Jepang, Migoo khusus US ⇒ gugur.
+- AKOOL (20 Des): tool-locked AKOOL + $100 bonus hanya akun Premium ⇒ tetap layak rendah prioritas.
+
+### Aksi 10 Des
+1. Login web RH klaim ±100 koin harian (hangus 24 jam).
+2. **Chroma S2** tetap target utama (28 hari lagi) — tulis logline + shot list kategori sepi.
+3. **Daftar STORY LEAGUE S0** (gratis, tools bebas, 30 Jan) — format trailer ≤2 mnt paling ringan.
+4. Cascade Greenlight 15 Des: hanya kalau mau belajar Cascade sekarang; kalau tidak, lepas.
+5. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4–26,3 koin/dtk (video 16 dtk ≈ 431 koin). Hitung koin dulu.
