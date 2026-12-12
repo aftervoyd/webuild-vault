@@ -2956,3 +2956,13 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 - 🔐 **Kelas BARU: audit TLS/header situs klien** (belum ada di katalog). **testssl.sh** (`testssl/testssl.sh`, **9.337⭐**, GPL-2.0, 99 commit/60d, v3.2.5) = bash+openssl, **46 s / 18,4 MB** per domain. Hasil nyata: `karangtengahprandon.desa.id` **A- (84)** — tanpa TLS 1.3, HSTS dobel, **CSP tidak ada**; `layanan.desa.id` **B (79)** — **TLS 1.0 & 1.1 masih ditawarkan** (di-cap B), CSP masih **Report-Only**. ⇒ amunisi "aspek keamanan" untuk paket audit finalis lomba: 2 perintah, 46 detik, nol biaya. `hsecscan` (298⭐, 0 commit/60d) tidak dipakai — header cukup `curl -sD -`.
 - ⚠️ **Jebakan nama repo:** `drwetter/testssl.sh` kini **1⭐** — ternyata **fork resmi** (`fork:true`, `parent: testssl/testssl.sh`, created 2026-11-25), bukan repo mati/squatter; repo kanonik **pindah org** ke `testssl/`.
 **Pelajaran (skill dipatch: #119–#122):** (a) ukur **MAXRSS** browser headless, jangan percaya klaim "16× lebih ringan" — dan browser non-Chromium bisa langsung dicolok ke Hermes lewat **MCP bawaan** `lp mcp`; (b) `hermes mcp add` punya **prompt kedua** "Enable all N tools?" → non-interaktif wajib `printf 'y\n'`, dan kalau `--args` gagal parse (**"Connection closed"**) pakai **wrapper .sh** lalu `hermes mcp test`; (c) **1⭐ pada nama repo lama ≠ mati** → cek `fork`/`parent`; (d) audit TLS gerbangnya **versi protokol & grade**, bukan "sudah HTTPS".
+
+## 📅 RepoScout — 2026-12-13 (rotasi: web dev/template Astro × agentic AI/skill registry)
+
+**Temuan:**
+- 🔍 **Scan skill registry** (`agent+skills+registry`): tidak ada kandidat baru — claude-code-templates (34.975⭐, MIT, 100 commit/60d, tapi 342 MB → ambil per-file), tech-leads-club/agent-skills, skillhub, skill-dock semuanya sudah di katalog.
+- 🆕 **Kandidat baru: `jktrn/astro-erudite`** (888⭐, **MIT** file LICENSE dibaca, v2.0.1 Jun 2026, 1 commit/60d → "uji dulu"): **unstyled** — no UI framework, no CSS framework, minimal deps → paling sejalan prinsip anti-template Webuild; pakai sebagai **kerangka struktur blog Astro**, gaya ditimpa token sendiri.
+- 🔄 **REVISI katalog:** `saicaca/fuwari` (5.220⭐ MIT) ternyata **0 commit/60d** (push terakhir Mar 2026) — catatan lama menyebut "aktif" karena cuma lihat push_at; `devportfolio` juga beku. Yang masih hidup di kelas tema blog: **CuteLeaf/Firefly** (2.566⭐, 27 commit/60d, push kemarin, tapi repo 132 MB).
+- ✅ AstroWind tetap terkonfirmasi beku (0 commit/60d, beta 65 Sep) → status "referensi saja" tetap berlaku.
+
+**Pelajaran:** (a) kelas template: pemenangnya bukan yang ⭐ terbesar tapi yang **struktur-nya paling tipis** (unstyled > tema cantik) — gaya kita tulis sendiri; (b) verifikasi vonis "aktif" dengan commit 60d, bukan push_at (pelajaran #34 berulang di katalog lama sendiri).

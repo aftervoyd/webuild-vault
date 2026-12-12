@@ -149,7 +149,10 @@
 | Repo | ⭐ | Catatan |
 |---|---|---|
 | github.com/surjithctly/astroship | 1.982 | Populer & aktif (push 2026-10-05) **tapi GPL-3.0** + disponsori Web3Templates → hindari buat produk yang dijual |
-| github.com/saicaca/fuwari · CuteLeaf/Firefly · RyanFitzgerald/devportfolio | 5.073 · 2.282 · 4.984 | Semua **MIT** — tema blog/blog & portfolio; Firefly paling aktif (push 2026-10-09). Bagus jadi **referensi desain**, bukan fondasi |
+| github.com/CuteLeaf/Firefly | 2.566 | **MIT** (file `LICENSE` dibaca) · **27 commit/60d, push 2026-12-11** — tema blog Astro paling aktif di kelasnya. ⚠️ repo 132 MB (banyak aset demo) → clone selektif. Referensi desain, bukan fondasi |
+| github.com/saicaca/fuwari | 5.220 | **MIT** tapi **0 commit/60d** (push terakhir Mar 2026) — REVISI dari catatan lama "aktif"; beku |
+| github.com/RyanFitzgerald/devportfolio | 5.007 | MIT · 0 commit/60d — beku |
+| github.com/jktrn/astro-erudite | 888 | **MIT** (file `LICENSE` dibaca) · v2.0.1 (Jun 2026) · **UNSTYLED: no UI framework, no CSS framework, minimal deps** — paling cocok prinsip anti-template kita; tinggal buang semua gaya bawaan & pasang token sendiri. ⚠️ 1 commit/60d → status "uji dulu", bukan fondasi |
 
 **Kesimpulan buat Webuilder:** (1) kumpulkan *token* dari situs referensi pakai **designlang/Dembrandt** (bukan jiplak template) → jaga prinsip anti-template; (2) fondasi Astro pakai **AstroWind**, komponen dari **Starwind UI + Fulldev UI + Bearnie**, jamin aksesibilitas pakai **Accessible Astro Starter**.
 
