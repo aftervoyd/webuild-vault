@@ -2966,3 +2966,7 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 - ✅ AstroWind tetap terkonfirmasi beku (0 commit/60d, beta 65 Sep) → status "referensi saja" tetap berlaku.
 
 **Pelajaran:** (a) kelas template: pemenangnya bukan yang ⭐ terbesar tapi yang **struktur-nya paling tipis** (unstyled > tema cantik) — gaya kita tulis sendiri; (b) verifikasi vonis "aktif" dengan commit 60d, bukan push_at (pelajaran #34 berulang di katalog lama sendiri).
+
+## 🗓️ 2026-12-13 — 📡 NewsWatch
+**Temuan:** Minggu — portal 3 id baru (10803–10805, semua bertanggal 11 Des, seremonial: pidato AI Nezar/GSMA Sekjen Ismail + Indeks Pelayanan Publik 2026); JDIH tanpa produk baru (**koreksi: Kepmen 336/2026 diunggah 3 Des, bukan 23 Okt** → 10 hari tanpa produk, bukan 50); PANDI Analitik.id republish (1,7 jt domain .id s/d 8 Des); hasil provinsi lomba desa bertambah (Sumberejo Jatim 100, Piasan Kepri); tanpa item kritis.
+**Pelajaran:** tanggal unggah JDIH wajib dibaca ulang tiap run — catatan run 12 Des salah hitung 9 hari karena mengambil '23 Okt' dari catatan lama (regex segmen 'Diunggah pada' memberi 3 Des). PP 33/2026 berlaku 16 Jan 2027 = 34 hari lagi.

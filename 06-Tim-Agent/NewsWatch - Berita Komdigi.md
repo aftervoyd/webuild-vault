@@ -1,3 +1,25 @@
+## Ringkasan Terbaru (13 Des 2026 — Minggu; portal 3 item baru (11 Des) — semua seremonial; JDIH tanpa produk baru (50 hari); tanpa item kritis)
+
+**Koreksi run 12 Des:** note kemarin menulis "9 hari tanpa produk baru (sejak Kepmen 336/2026, 23 Okt)" — SALAH; tanggal unggah Kepmen 336/2026 di JDIH = **3 Desember 2026**, bukan 23 Okt (regex segmen 'Diunggah pada' 13 Des). Produk baru terakhir **Kepmen 336/2026 (diunggah 3 Des)** → **10 hari tanpa produk baru** (bukan 50).
+
+**1) Portal Komdigi: 3 id baru (10803–10805), probe 10799–10860 (UA Chrome/124, jeda 4 dtk, tanpa WAF block; 10806–10860 = 404).** Rincian:
+- **10803 (Jumat 11 Des 08:00, Siaran Pers)** — Wamen Nezar Patria di **UK-Indonesia Responsible AI Adoption Workshop** (10/12): masa depan AI bergantung **kendali manusia**; angka **Government AI Readiness Index 2025: Indonesia peringkat 46/195** (skor kapasitas kebijakan 77, adopsi publik 73). Pidato/penegasan — bukan regulasi baru (tema tata kelola AI berulang; KYA dst sudah ada).
+- **10804 (11 Des 11:00, Siaran Pers)** — Sekjen Ismail di **GSMA Digital Nation Summit 2026** (9/12): **pencegahan kejahatan digital > penindakan** ("sistem pencegahan jauh lebih penting"). Penegasan; nilai jual kecil: narasi "pencegahan" cocok untuk pitch audit keamanan situs.
+- **10805 (11 Des 18:40, Siaran Pers)** — **Kemkomdigi raih nilai tertinggi lingkup kementerian Indeks Pelayanan Publik 2026** (PEKPPP PANRB; 27 satker berpartisipasi). ✅ Padanan: ANTARA 5915887. Seremonial — bukan regulasi.
+
+**2) PANDI lanjutan (media 10–11 Des):** platform **Analitik.id** resmi diluncurkan + **1,7 juta domain .id terdaftar s/d 8 Des** — ✅ padanan ≥5 media (`antaranews.com/berita/5910563`, `darilaut.id`, `angkaberita.id` 11 Des, `tutur.co.id`, `lingkar.news`, `harapanrakyat.com`). Ini **peluruhan dari acara Lanskap Domain .id 2026 (9 Des)** yang sudah dicatat run 10–11 Des — republish, tanpa angka baru selain "1,7 juta s/d 8 Des".
+
+**3) Hasil provinsi lomba desa bertambah (via situs desa finalis + ANTARA daerah):** **Sumberejo (Madiun) juara 1 Jatim** (`sumberejo-madiun.desa.id`), **Piasan juara 1 kab+prov Kepri** (`piasan.desa.id`), **Tambak Sirang Baru lanjut nasional** (Infopublik Banjarkab 8 Des 13:54). Wawancara nasional 7–11 Des **selesai** → **verifikasi lapangan 14–23 Des** → penghargaan **15 Jan 2027** (Mojokerto). Aksi tetap: tawarkan paket pendampingan/audit ke finalis provinsi.
+
+**4) JDIH: tidak ada produk baru** — teratas **Kepmen 336/2026 (KKNI Manajemen Layanan TI; diunggah 3 Des — koreksi, bukan 23 Okt)**. **Rancangan PUU 34 · Partisipasi Publik 23** (tidak berubah).
+
+**5) Sumber lain tanpa perubahan:** `domain.go.id/berita` teratas tetap **/berita/42** (waspada social engineering mengatasnamakan registrar, surat B-771/DJTPD.4/AI.01.01/12/2026, 1 Des — ⚠️ detail `/berita/42` tanpa slug = 404; selalu pakai slug penuh + epoch). **BSSN:** teratas tetap **Imbauan Microsoft 365 Global Outage (13 Nov)** = **30 hari tanpa advisory baru**. **Layanan desa normal** (`layanan.desa.id` 200; `website.desa.id` 200). **UU PDP:** tetap "RPerpres di meja Presiden, tahap final"; **PP 33/2026 berlaku 16 Jan 2027 = 34 hari lagi**.
+
+**6) ⚠️ Tidak dapat diverifikasi run ini:** `infradigital.komdigi.go.id` DNS gagal (000) **ke-11 berturut-turut** (anggap nonaktif sementara). `cekdomain.komdigi.go.id` tetap 000.
+
+**Kesimpulan harian:** portal hari ini = **seremonial (pidato AI + penghargaan pelayanan publik), bukan regulasi baru** — tidak ada item kritis. Lanjutkan aksi: tawarkan paket pendampingan/audit keamanan ke **finalis provinsi lomba** (paling cepat dijumpai via situs desa sendiri + ANTARA daerah), amunisi angka lansa PANDI (HTTPS 64% / DMARC 47%) tetap utuh.
+
+---
 ## Ringkasan Terbaru (12 Des 2026 — Sabtu; portal 3 item baru (11 Des) — semua seremonial; ANALITIK.ID + PANDI lanjutan di media; tanpa regulasi baru)
 
 **1) Portal Komdigi: 3 id baru (10803–10805), probe 10800–10844 (UA Chrome/124, jeda 2,5 dtk, tanpa WAF block), 10806+ = 404.** Rincian:
