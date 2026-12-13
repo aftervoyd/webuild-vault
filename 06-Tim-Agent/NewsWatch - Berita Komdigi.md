@@ -1,3 +1,19 @@
+## Ringkasan Terbaru (14 Des 2026 — Senin; TIDAK ADA ITEM BARU — run pendek; 1 koreksi kecil run 13 Des)
+
+**Cakupan dicek (semua curl, UA Chrome/124):**
+- **Portal:** probe 10790–10860 → hidup s/d **10805** (11 Des), **10806–10860 = 404** → tidak ada siaran pers baru sejak 11 Des.
+- **domain.go.id:** teratas tetap **/berita/42** (waspada social engineering registrar, surat B-771/DJTPD.4/AI.01.01/12/2026, 1 Des; tayang 2 Des 14:51).
+- **JDIH:** `produk_hukum/kategori` 200/98 KB — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis; diunggah 3 Des)** → **11 hari tanpa produk baru** (backlog unggah tetap jadi kemungkinan, bukan berarti tidak ada Permen). **Rancangan PUU 34 · Partisipasi Publik 23** (tidak berubah).
+- **BSSN:** teratas tetap **Imbauan Microsoft 365 Global Outage (13 Nov)** = **31 hari tanpa advisory baru** (halaman 1: 13 Nov → 24 Okt → 23 Okt ×2 → 22 Okt).
+- **Layanan desa normal:** `layanan.desa.id` 200 (halaman login), `website.desa.id` 200 (login), `website-desa.layanan.go.id` 200 — tanpa teks penonaktifan.
+- **detik/tag/komdigi:** terbaru 9 Des (aset PKP Depok — bukan regulasi); **tag/pandi** tidak ada item baru. **domain.id blog:** terbaru tetap 7 Nov. **Media PDP:** tidak ada perkembangan lembaga PDP baru (tetap "RPerpres di meja Presiden"); **PP 33/2026 berlaku 16 Jan 2027 = 33 hari lagi**.
+
+**Koreksi run 13 Des:** note 13 Des menulis "teratas Kepmen 336/2026 (diunggah 3 Des)" — SALAH; **teratas = Permen Komdigi 14/2026 (Kamus Kompetensi Teknis, diunggah 3 Des)** (sudah benar di run 4–12 Des). Titik pentingnya tetap sama: tanggal unggah = 3 Des, bukan 23 Okt.
+
+**Konteks hari ini:** fase **verifikasi lapangan Lomba Website Desa (14–23 Des)** dimulai — kesempatan pitch paket pendampingan/audit ke finalis provinsi tetap terbuka. Tanpa item kritis.
+
+---
+
 ## Ringkasan Terbaru (13 Des 2026 — Minggu; portal 3 item baru (11 Des) — semua seremonial; JDIH tanpa produk baru (50 hari); tanpa item kritis)
 
 **Koreksi run 12 Des:** note kemarin menulis "9 hari tanpa produk baru (sejak Kepmen 336/2026, 23 Okt)" — SALAH; tanggal unggah Kepmen 336/2026 di JDIH = **3 Desember 2026**, bukan 23 Okt (regex segmen 'Diunggah pada' 13 Des). Produk baru terakhir **Kepmen 336/2026 (diunggah 3 Des)** → **10 hari tanpa produk baru** (bukan 50).

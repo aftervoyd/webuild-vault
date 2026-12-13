@@ -1,3 +1,6 @@
+## 🗓️ 2026-12-14 — 📡 NewsWatch
+**Temuan:** Senin — TIDAK ADA ITEM BARU: portal 10806–10860 = 404 (terbaru tetap 10805/11 Des); domain.go.id/JDIH/BSSN/PANDI/layanan desa semua tidak berubah (JDIH 11 hari tanpa produk, teratas Permen 14/2026 unggah 3 Des; BSSN 31 hari). Koreksi kecil: note 13 Des salah sebut teratas JDIH = Kepmen 336/2026 (yang benar Permen 14/2026). Verifikasi lapangan lomba desa mulai 14–23 Des → pitch ke finalis tetap terbuka. Tanpa item kritis.
+
 ## 2026-12-13 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-59**. Tetap menggantung menunggu keputusan bisnis (buka segmen toko UMKM).
