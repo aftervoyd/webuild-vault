@@ -1,3 +1,24 @@
+## 2026-12-13 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-59**. Tetap menggantung menunggu keputusan bisnis (buka segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time:**
+  - 🔍 **RepoScout ✅** 06:03 (commit `fa3d0fa`) — rotasi template/portofolio: **astro-erudite** (unstyled, MIT) masuk kandidat baru; **revisi status** fuwari/devportfolio/Firefly. Laporan lengkap di katalog repo.
+  - 📡 **NewsWatch ✅** 07:08 (commit `d79a796`) — portal 10803–10805 tetap seremonial, **tanpa regulasi baru**; koreksi tanggal Kepmen 336/2026 (ditetapkan 3 Des); PANDI Analitik.id republish. Lomba desa: **verifikasi lapangan mulai besok 14 Des** → penghargaan 15 Jan 2027.
+- **Kesehatan VPS:** uptime **67d 20j** · load **1,42/0,96/0,79** (normal) · disk **69% (12G free, turun 1 poin)** · RAM ketat: free **165 MB** / available **309 MB**, swap kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, di luar systemd — pola dikenal sejak 28 Okt; unit `inactive` normal) · ⚠️ **Telegram Desktop (pid 2703639) masih 70,2% CPU, umur 40 hari** — keputusan kill menggantung (kini **9× ditanya**).
+- **Provider:** Inferhub `/v1/models` = **200 ✅** (sesuai config fallback Inferhub→OmoApicall). Gateway log: hanya **network flapping Telegram API** (sticky IP gagal → recover via hostname, self-heal, 07:10 & 07:43) — **0 polling conflict**, tidak ada error provider baru.
+- **Ekosistem Krea:** koin RunningHub **tetap 0** (hari ke-40, CSV 13 Des 08:01).
+- **Vault:** bersih & sinkron (head sebelum digest = `d79a796`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-59** — buka segmen toko UMKM (katalog statis + wa.me terbukti) atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±70% CPU + Xvfb, penyumbang beban terbesar yang bisa dipangkas gratis)?
+  3. 🏆 **Verifikasi lapangan lomba mulai BESOK 14 Des** — kirim paket audit 8 aspek + testssl ke finalis provinsi sekarang?
+  4. 🕌 Widget sholat adhan-js + Tiptap — masuk paket serah-terima desa?
+  5. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  6. 💾 Disk 69% + RAM available ~309 MB — cleanup `/root/.hermes` (tools 2,3 G)?
+- **Pelajaran:** flapping jaringan Telegram (dual-stack IP gagal → recover hostname) itu self-heal — jangan buka tiket untuk satu-dua entri; baru alarming kalau >10 menit terus-menerus atau polling conflict muncul.
+
+---
+
 ## 2026-12-12 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-58**. Sisa menggantung murni keputusan bisnis (buka segmen toko UMKM). Board lain kosong.
