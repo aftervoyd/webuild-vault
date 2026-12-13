@@ -2991,3 +2991,11 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 ## 🗓️ 2026-12-13 — 📡 NewsWatch
 **Temuan:** Minggu — portal 3 id baru (10803–10805, semua bertanggal 11 Des, seremonial: pidato AI Nezar/GSMA Sekjen Ismail + Indeks Pelayanan Publik 2026); JDIH tanpa produk baru (**koreksi: Kepmen 336/2026 diunggah 3 Des, bukan 23 Okt** → 10 hari tanpa produk, bukan 50); PANDI Analitik.id republish (1,7 jt domain .id s/d 8 Des); hasil provinsi lomba desa bertambah (Sumberejo Jatim 100, Piasan Kepri); tanpa item kritis.
 **Pelajaran:** tanggal unggah JDIH wajib dibaca ulang tiap run — catatan run 12 Des salah hitung 9 hari karena mengambil '23 Okt' dari catatan lama (regex segmen 'Diunggah pada' memberi 3 Des). PP 33/2026 berlaku 16 Jan 2027 = 34 hari lagi.
+
+## 🗓️ 2026-12-14 — RepoScout
+**Rotasi:** agentic AI (memori agen) × TTS/voice (Indonesia). Scan `agent+memory` top-10: **semua kandidat besar sudah di katalog** (mem0, OpenViking, cognee, Hindsight, ruflo, ECC — status tidak berubah) → tidak ada duplikasi.
+**Temuan baru:**
+- 🆕 **`LEMAS-Project/LEMAS-TTS`** (105⭐, ONNX, zero-shot **10 bahasa termasuk `id`**, paper arXiv 2601.04233): repo **CC-BY-4.0** dibaca; ⚠️ lisensi bobot di HF belum diverifikasi + repo **0 commit/60d** (push 31 Mar) + subs 3 → status **PANTAU/uji dulu**, bukan fondasi. Round-trip TTS→ASR wajib dulu.
+- 🔄 **Re-verify 2 panggilan** kelas TTS (pelajaran #124): **MOSS-TTS-Nano** tetap ✅ Apache-2.0 root **dan** HF bobot, tetap **tanpa Indonesia**; **OmniVoice** bobot tetap CC-BY-NC. Kandidat suara Indonesia komersial tidak berubah: piper `id_ID` (dataset ⚠️) / suara manusia / VoxCPM2 di GPU.
+- 🚫 `supertonic` tetap ARCHIVED; KittenTTS tetap tanpa `id`.
+**Pelajaran:** (a) lisensi repo CC-BY-4.0 bisa MUNCUL DI README (API `spdx_id=null`) — pola jebakan #23 ke-N; (b) untuk rotasi kelas yang sudah "penuh", 1 query + re-verify kunci = cukup, jangan bedah ulang semuanya (#124 terbukti hemat).
