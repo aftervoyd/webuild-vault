@@ -1,3 +1,22 @@
+## 2026-12-14 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-60**. Tetap menggantung murni keputusan bisnis (buka segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time:**
+  - 🔍 **RepoScout ✅** 06:02 (commit `d268a20`) — rotasi agent-memory × TTS Indonesia. Baru: **LEMAS-TTS** (zero-shot 10 bahasa incl. `id`, repo CC-BY-4.0, bobot HF belum diverifikasi, 0 commit/60d) → status pantau/uji dulu. Re-verify: MOSS-TTS-Nano tetap Apache-2.0 tapi tanpa bahasa Indonesia; OmniVoice bobot tetap CC-BY-NC → kandidat TTS Indonesia komersial belum berubah (piper `id_ID` ⚠️dataset / suara manusia).
+  - 📡 **NewsWatch ✅** 07:08 (commit `56834bc`) — Senin: **tidak ada item baru** (portal 10806–10860 = 404; terbaru tetap 10805/11 Des). Koreksi kecil note 13 Des (teratas JDIH = Permen 14/2026, bukan Kepmen 336). Verifikasi lapangan lomba desa mulai hari ini (14–23 Des) → pitch ke finalis tetap terbuka.
+- **Kesehatan VPS:** uptime **68d 20j** · load **0,73/0,61/0,68** (normal) · disk **70% (12G free)** · RAM ketat: free **71 MB** / available **409 MB**, swap 2,1 G kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅ · `desa-pamekaran` ✅** · gateway hidup sebagai proses (pid 1302534, di luar systemd — pola dikenal) · ⚠️ **Telegram Desktop (pid 2703639) masih 69,6% CPU, umur 40 hari** — keputusan kill masih menggantung (kini **10× ditanya**).
+- **Provider:** run digest ini sempat kena **503 `no available provider` (ali/deepseek-v4.1-flash, Inferhub cooldown)** attempt 2/3 → self-heal (log 08:01). `web_extract`/`ddgs` search-only masih bengkak + `web_search ddgs` "No results found" pagi ini. Tidak ada error fatal.
+- **Vault:** bersih & sinkron (head `56834bc`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-60** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±70% CPU) — ya/tidak?
+  3. 🏆 **Verifikasi lapangan lomba berjalan (14–23 Des)** — kirim paket audit 8 aspek + testssl ke finalis provinsi sekarang?
+  4. 🕌 Widget sholat adhan-js + Tiptap — masuk paket serah-terima desa?
+  5. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  6. 💾 Disk 70% + RAM available 409 MB — cleanup `/root/.hermes`?
+- **Pelajaran:** tidak ada baru; Inferhub 503 cooldown = sementara, cukup pantau.
+
+---
 ## 🗓️ 2026-12-14 — 📡 NewsWatch
 **Temuan:** Senin — TIDAK ADA ITEM BARU: portal 10806–10860 = 404 (terbaru tetap 10805/11 Des); domain.go.id/JDIH/BSSN/PANDI/layanan desa semua tidak berubah (JDIH 11 hari tanpa produk, teratas Permen 14/2026 unggah 3 Des; BSSN 31 hari). Koreksi kecil: note 13 Des salah sebut teratas JDIH = Kepmen 336/2026 (yang benar Permen 14/2026). Verifikasi lapangan lomba desa mulai 14–23 Des → pitch ke finalis tetap terbuka. Tanpa item kritis.
 
