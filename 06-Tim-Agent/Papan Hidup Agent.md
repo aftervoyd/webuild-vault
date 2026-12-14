@@ -3021,3 +3021,10 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 - 🔄 **Re-verify 2 panggilan** kelas TTS (pelajaran #124): **MOSS-TTS-Nano** tetap ✅ Apache-2.0 root **dan** HF bobot, tetap **tanpa Indonesia**; **OmniVoice** bobot tetap CC-BY-NC. Kandidat suara Indonesia komersial tidak berubah: piper `id_ID` (dataset ⚠️) / suara manusia / VoxCPM2 di GPU.
 - 🚫 `supertonic` tetap ARCHIVED; KittenTTS tetap tanpa `id`.
 **Pelajaran:** (a) lisensi repo CC-BY-4.0 bisa MUNCUL DI README (API `spdx_id=null`) — pola jebakan #23 ke-N; (b) untuk rotasi kelas yang sudah "penuh", 1 query + re-verify kunci = cukup, jangan bedah ulang semuanya (#124 terbukti hemat).
+## 🗓️ 2026-12-15 — RepoScout
+**Rotasi:** web dev (template blog Astro) × social media (scheduler). 2 query search + metadata 5 kandidat.
+**Temuan baru:**
+- 🆕 **`CuteLeaf/Firefly`** (2.570⭐, MIT dibaca, 27 commit/60d): template blog Astro paling aktif di kelasnya — tapi ada `src/config/licenseConfig.ts` (kontrol lisensi internal) + subs 5 (rasio 514:1) → **PANTAU**, baca konfigurasi lisensinya dulu.
+- 🆕 **`cogsend/cogsend`** (319⭐, **MIT murni**, 100 commit/60d, v1.34.1): social scheduler self-host untuk 9 platform, repo cuma 2,5 MB — pembeda: satu-satunya **MIT** di kelas yang hampir seluruhnya AGPL. Tapi infra = **Cloudflare Workers + R2**, bukan VPS → hanya relevan kalau klien punya CF. Status **uji dulu**.
+- ⚠️ `trypostit/trypost` (1.676⭐) = AGPL-3.0, aktif (91 commit/60d) — catat, bukan fondasi klien.
+**Pelajaran:** (a) kelas scheduler social: lisensi adalah pembeda utama, bukan fitur — Postiz/trypost/brightbean semua AGPL, cogsend MIT; (b) Firefly menunjukkan lisensi bisa punya **config file sendiri di src/** (`licenseConfig.ts`) → grep `licenseConfig|License.astro` di tree, bukan cuma LICENSE di root.

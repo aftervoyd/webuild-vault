@@ -2725,6 +2725,22 @@ Dua topik: (1) **mata agen yang muat di VPS 1,9 GB** — sekaligus menutup separ
 - 🧪 **Pola pengerjaan:** `testssl.sh --quiet --color 0 --fast --severity HIGH <url>` → ambil baris `Overall Grade`, `Grade cap reasons`, `TLS 1`; lalu `curl -sD -` untuk header. Jangan pernah pakai scanner invasif (`nuclei`, `nikto`, `zap`) ke situs **pihak ketiga** — hanya ke situs klien **dengan izin**, dan itu pun di luar paket audit standar kita.
 - ⚠️ **Jebakan nama repo:** `drwetter/testssl.sh` kini **1⭐** — ternyata **`fork: true`, `parent: testssl/testssl.sh`, created 2026-11-25**. Repo kanonik **pindah org** ke `testssl/`; tutorial lama masih menunjuk `drwetter/`. Cek `.fork`/`.parent` sebelum menyimpulkan "repo mati/squatter".
 
+### C. Template blog Astro (rotasi 15 Des)
+
+| **Firefly** | github.com/CuteLeaf/Firefly | Template blog Astro aesthetic (fresh theme, koleksi konten) | Astro + Tailwind | ✅ **MIT** (LICENSE dibaca, © saicaca — beda dari owner org) | 2.570 (subs **5**) · **27 commit/60d** · tanpa rilis · repo **132 MB** (jangan clone) | WebBuilder + DesignerBot | ⚠️ **PANTAU** — ada `src/config/licenseConfig.ts` = kontrol lisensi internal → baca dulu sebelum pakai; **subs 5 = rasio 514:1** 🚩 |
+
+- Kelas ini katalog sudah penuh (astro-erudite jadi referensi). Firefly = kandidat baru satu-satunya di atas 300 bintang yang aktif. Pola pelajaran #123 berulang: pilih berdasar struktur tipis, bukan bintang.
+
+### D. Social scheduler - kandidat baru (rotasi 15 Des)
+
+| **cogsend** | github.com/cogsend/cogsend | Social scheduler self-host: Mastodon/Bluesky/Telegram/LinkedIn/Threads/IG/FB/YT/X — draft 1x, kustom per platform, auto-split thread, video dikonversi di browser | TypeScript (Cloudflare Workers + R2, single-admin) | ✅ **MIT** (LICENSE dibaca, © DeepakNess) | 319 (subs **1**) · **100 commit/60d** · v1.34.1 (14 Des) · repo **2,5 MB** | SocialAgent | 🆕 **PANTAU/uji dulu** — muda (Sep 2026) & subs 1, tapi **MIT murni** + sangat aktif; infra = **Cloudflare Workers** (bukan VPS) → tanpa CF tidak jalan; free plan = backlog drain perlahan |
+
+| **trypost** | github.com/trypostit/trypost | Social scheduler untuk AI agent + tim | PHP/Laravel + Vue | ⚠️ **AGPL-3.0** (LICENSE.md dibaca) | 1.676 (subs 11) · **91 commit/60d** · v2.1.0 (19 Nov) · repo 49 MB | SocialAgent | ⚠️ AGPL — instalasi internal OK, layanan publik klien ikut AGPL; belum diuji |
+
+- Re-verify (pelajaran #111/#124): **Postiz** tetap AGPL-3.0 + 100 commit/60d (push 14 Des) - status katalog tidak berubah. Mixpost: catatan lama <1 bulan, tidak dicek ulang.
+- Pola makin jelas: kelas scheduler social = hampir semua **AGPL** (Postiz, trypost, brightbean) - **cogsend = MIT murni** = pembeda utamanya, bukan fitur. Untuk klien desa: `wa.me` tetap jalur utama.
+- Bukan kandidat: brightbean-studio (2.722, AGPL, 20 commit/60d), postmill-app (372, AGPL, repo 297 MB) - kelas sama dengan Postiz.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
