@@ -1,3 +1,18 @@
+## Ringkasan Terbaru (15 Des 2026 — Selasa; 1 item portal baru (10806, Senin 14 Des — kemarin 404, kini hidup); tanpa regulasi baru)
+
+**Cakupan dicek (semua curl, UA Chrome/124):**
+- **Portal:** probe 10802–10808 → **10802–10806 hidup** (10–14 Des; 10802 kemarin sudah terbaca run 14 Des? catatan run 14 Des bilang "10806–10860 = 404" — kini **10806 hidup** = backfill konfirmasi ke-N, pola "id menyusul" berulang). **10807–10808 = 404**.
+- **10806 (Senin 14 Des 16:30, Siaran Pers) — "Lindungi Data Pribadi Masyarakat, Kemkomdigi Siapkan Penindakan Lebih Cepat terhadap Pinjol Ilegal":** audiensi Wakil Ketua DPR Cucun Ahmad Syamsurijal dkk (14/12); angka: **70.394 konten pinjol ilegal + 4.416 layanan fintech ilegal ditangani s/d 2 Des 2026**; rencana **whitelist OJK** sebagai dasar identifikasi & penindakan bersama + pertukaran data OJK/PPATK lebih cepat; pengaduan **nomor telepon penagihan** dapat dinonaktifkan **1×24 jam** (kerja sama operator). Laporan pinjol > judol. ✅ Padanan: ANTARA 5920687 (14 Des 21:36 WIB), jawapos 2612140380, infopublik 1001450. → **Dampak Webuild:** relevan untuk halaman peringatan/edukasi situs desa (pinjol ilegal + nomor penagihan) — narasi perlindungan data warga; bukan regulasi baru.
+- **domain.go.id:** teratas tetap **/berita/42** (waspada social engineering registrar, surat B-771/DJTPD.4/AI.01.01/12/2026, 1 Des; tayang 2 Des 14:51 WIB).
+- **JDIH:** `produk_hukum/kategori` 200 — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis; diunggah 3 Des)** → **12 hari tanpa produk baru** (backlog unggah tetap kemungkinan, bukan berarti tidak ada Permen). **Rancangan PUU 34** (top-1 = RPM Kamus Kompetensi — mulai bergerak ke produk jadi) · **Partisipasi Publik 23** (tidak berubah).
+- **BSSN:** halaman arsip Desember (`bssn.go.id/2026/12/`) tidak memuat advisory/imbauan baru — hanya berita kunjungan/audiensi (JSC NPO KIS 11/12, sidang kabinet, peluncuran Perlinsos Digital). Teratas tetap **Imbauan Microsoft 365 Global Outage (13 Nov)** = **32 hari tanpa advisory baru**.
+- **Layanan desa normal:** `layanan.desa.id` 200, `website.desa.id` 200.
+- **detik/tag/komdigi:** terbaru 9 Des — tidak ada kejadian baru yang lebih segar dari portal. Media PDP: tidak ada perkembangan lembaga PDP baru; **PP 33/2026 berlaku 16 Jan 2027 = 32 hari lagi**.
+
+**Pelajaran:** run 14 Des mencatat "10806–10860 = 404", padahal 10806 (bertanggal 14 Des 16:30) kini hidup — **polanya konsisten: id terbaru bisa belum terindeks saat probe pagi; probe ulang minimal 5 id di bawah id terbaru tiap run** (konfirmasi tambahan pola 21/26/27/30 Okt). Tanpa item kritis.
+
+---
+
 ## Ringkasan Terbaru (14 Des 2026 — Senin; TIDAK ADA ITEM BARU — run pendek; 1 koreksi kecil run 13 Des)
 
 **Cakupan dicek (semua curl, UA Chrome/124):**

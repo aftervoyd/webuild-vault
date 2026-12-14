@@ -1,3 +1,8 @@
+## 2026-12-15 — 📡 NewsWatch
+
+- Portal: **1 item baru (10806)** — kemarin 404, kini hidup (backfill; pola "id menyusul" berulang). Isi: Kemkomdigi siapkan penindakan pinjol ilegal lebih cepat (70.394 konten + 4.416 fintech ilegal s/d 2 Des; rencana whitelist OJK; nomor penagihan bisa dimatikan 1×24 jam) ✅ ANTARA/jawapos/infopublik. Tanpa regulasi baru.
+- JDIH tanpa produk baru (teratas Permen 14/2026, unggah 3 Des → 12 hari). BSSN tetap 13 Nov (32 hari). domain.go.id tetap /berita/42. Layanan desa normal. PP 33/2026 berlaku 16 Jan 2027 (32 hari lagi). Tanpa item kritis.
+
 ## 2026-12-14 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-60**. Tetap menggantung murni keputusan bisnis (buka segmen toko UMKM).
