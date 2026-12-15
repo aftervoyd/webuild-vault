@@ -2741,6 +2741,14 @@ Dua topik: (1) **mata agen yang muat di VPS 1,9 GB** — sekaligus menutup separ
 - Pola makin jelas: kelas scheduler social = hampir semua **AGPL** (Postiz, trypost, brightbean) - **cogsend = MIT murni** = pembeda utamanya, bukan fitur. Untuk klien desa: `wa.me` tetap jalur utama.
 - Bukan kandidat: brightbean-studio (2.722, AGPL, 20 commit/60d), postmill-app (372, AGPL, repo 297 MB) - kelas sama dengan Postiz.
 
+
+### E. Browser agen (rotasi 16 Des — re-verify kelas "mata agen")
+
+| **BrowserSkill** | github.com/Tencent/BrowserSkill | Ekstensi + CLI `bsk`: agen memakai browser yang SUDAH login user (Chrome/Edge/Firefox), jendela Agent terpisah, tab bisa dipinjam-dikembalikan | TypeScript (800 file kode) | ✅ **MIT** (API) · PRIVACY.md + operation-audit: **tanpa cloud wajib, tanpa telemetri** | 11.098 (subs 28) · **100 commit/60d** · v0.7.0 (14 Des) · repo 26 MB | OpsAgent | 🆕 **PANTAU — PC user saja** (butuh browser desktop; VPS root tak bisa). Harness list README mencantumkan **Hermes Agent** (logo `docs/assets/harnesses/hermes.png`) → cek `bsk install-skill --harness ...` saat diuji di PC. Model "pakai login user" = risiko kredensial (pola ego-lite #119) tapi di sini audit privacy jelas — bedanya: jendela terpisah + tab eksplisit dipinjam |
+
+- Re-verify kelas (pelajaran #111/#124): **agent-browser** v0.45.1 (15 Des), Apache-2.0, 100 commit/60d — status "PC user saja" tetap. **browser-act/skills** tetap mandek (3 commit/60d). **stealth-browser-mcp** (MIT, 24 commit/60d, repo 23 MB) = kandidat MCP kecil tapi klaim "stealth" → etika ToS sama dengan kelas anti-bot, tidak dinaikkan. **nanobrowser** (Apache-2.0, ekstensi Chrome) 10 commit/60d = pelan, pantau. **notte** = NOASSERTION + repo 90 MB + cloud infra → skip.
+- LEMAS-TTS (rotasi 14 Des) tetap 0 commit/60d — tidak berubah.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

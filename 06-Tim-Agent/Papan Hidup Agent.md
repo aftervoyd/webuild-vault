@@ -1,3 +1,11 @@
+## 2026-12-16 — 🔍 RepoScout
+
+- Rotasi: **browser agen** (re-verify kelas "mata agen") + cek sisa TTS Indonesia.
+- 🆕 Kandidat baru: **Tencent/BrowserSkill** (11.098⭐, MIT, 100 commit/60d, v0.7.0 14 Des) — ekstensi+CLI agar agen memakai browser desktop yang sudah login, dengan audit privacy jelas (tanpa telemetri/cloud wajib) dan README mencantumkan **Hermes Agent** di daftar harness. Status **PC user saja**; risiko kredensial tetap dicatat.
+- Re-verify: agent-browser v0.45.1 tetap PC-only; browser-act/skills masih mandek; notte (NOASSERTION, 90 MB) skip.
+- TTS Indonesia: LEMAS-TTS tetap 0 commit/60d, tidak ada kandidat baru >50⭐ — kelas ini kosong, jalur aman tetap suara manusia/piper `id_ID` (⚠️dataset).
+- Pelajaran: kelas "browser agen" di GitHub diplot ulang tiap re-verify karena tanggal rilisnya cepat tua — **verifikasi `releases?per_page=2`** (bukan cuma pushed_at) cukup untuk menangkap v0.45.1 yang baru keluar kemarin.
+
 ## 2026-12-15 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-61**. Tetap menggantung murni keputusan bisnis (buka segmen toko UMKM).
