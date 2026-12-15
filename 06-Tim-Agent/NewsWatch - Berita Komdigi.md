@@ -1,3 +1,20 @@
+## Ringkasan Terbaru (16 Des 2026 — Rabu; 3 item portal baru 10807-10809 (15 Des); tanpa regulasi baru)
+
+**Cakupan dicek (semua curl, UA Chrome/124):**
+- **Portal:** probe 10760-10830 -> hidup **10760-10809** (1-15 Des; 10810-10830 = 404). Item baru sejak run 15 Des: **10807-10809** (15 Des); 10806 (14 Des) kemarin sudah dicatat.
+- **10807 (Selasa 15 Des 09:15, Siaran Pers) - "Cegah Penipuan Aset Kripto, Kemkomdigi Perluas Layanan CekRekening.id":** fungsi CekRekening.id diperluas -> bisa **cek rekening aset kripto** terindikasi penipuan + lapor. Data 2026: **70 aduan rekening kripto** (27 investasi fiktif, 16 web phishing, 7 jual-beli online, 7 pemerasan). Modus: investasi kripto fiktif, phishing, social engineering, pemerasan. Padanan: liputan media (CekRekening). 
+- **10809 (15 Des) - "Digitalisasi Pelayanan Publik Harus Bebas Maladministrasi":** penegasan (kategori non-SP), tanpa angka baru relevan.
+- **10808 (15 Des) - "Menkomdigi Ajak Keluarga Bangun Kebiasaan Digital yang Sehat Saat Liburan":** seremonial/literasi - dicatat apa adanya.
+- **domain.go.id:** teratas tetap **/berita/42** (waspada social engineering registrar, surat B-771/DJTPD.4/AI.01.01/12/2026, 1 Des; tayang 2 Des).
+- **JDIH:** `produk_hukum/kategori` 200/98 KB - teratas tetap **Permen Komdigi 14/2026 (diunggah 3 Des)** -> **13 hari tanpa produk baru** (dihitung dari tanggal unggah yang dibaca run ini; backlog unggah tetap kemungkinan). **Rancangan PUU 34 / Partisipasi Publik 23** (tidak berubah sejak 14 Des).
+- **BSSN:** teratas tetap **Imbauan Microsoft 365 Global Outage (13 Nov)** = **33 hari tanpa advisory baru**.
+- **Layanan desa normal:** `layanan.desa.id` 200, `website.desa.id` 302 -> login.
+- **Media:** lomba website desa - penilaian provinsi selesai 30 Nov-4 Des (contoh Jambi: 4 desa lolos, 2 nilai sempurna); wawancara 7-11 Des -> lapangan 14-23 Des -> penghargaan 15 Jan 2027 - pantau pengumuman finalis. Media PDP: tidak ada perkembangan lembaga PDP baru; **PP 33/2026 berlaku 16 Jan 2027 = 31 hari lagi** (PPC Land 13 Des menyoroti lembaga pengawas belum ada menjelang tanggal berlaku).
+
+**Dampak Webuild:** tidak ada item kritis. CekRekening kripto (10807) + penindakan pinjol ilegal (10806, kemarin) = bahan halaman **peringatan penipuan** untuk situs desa klien (modus: investasi fiktif, phishing, social engineering, pinjol ilegal, nomor penagihan) - narasi "situs desa = kanal info resmi anti-penipuan". Tanpa perubahan regulasi.
+
+---
+
 ## Ringkasan Terbaru (15 Des 2026 — Selasa; 1 item portal baru (10806, Senin 14 Des — kemarin 404, kini hidup); tanpa regulasi baru)
 
 **Cakupan dicek (semua curl, UA Chrome/124):**

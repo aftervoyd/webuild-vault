@@ -3059,3 +3059,10 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 - 🆕 **`cogsend/cogsend`** (319⭐, **MIT murni**, 100 commit/60d, v1.34.1): social scheduler self-host untuk 9 platform, repo cuma 2,5 MB — pembeda: satu-satunya **MIT** di kelas yang hampir seluruhnya AGPL. Tapi infra = **Cloudflare Workers + R2**, bukan VPS → hanya relevan kalau klien punya CF. Status **uji dulu**.
 - ⚠️ `trypostit/trypost` (1.676⭐) = AGPL-3.0, aktif (91 commit/60d) — catat, bukan fondasi klien.
 **Pelajaran:** (a) kelas scheduler social: lisensi adalah pembeda utama, bukan fitur — Postiz/trypost/brightbean semua AGPL, cogsend MIT; (b) Firefly menunjukkan lisensi bisa punya **config file sendiri di src/** (`licenseConfig.ts`) → grep `licenseConfig|License.astro` di tree, bukan cuma LICENSE di root.
+
+## 2026-12-16 — 📡 NewsWatch
+- Portal: 3 item baru 15 Des (10807 CekRekening kripto, 10809 bebas maladministrasi, 10808 literasi liburan); probe 10760-10830, 10810+ 404.
+- JDIH: 13 hari tanpa produk baru (teratas Permen 14/2026, unggah 3 Des); Rancangan PUU 34 / Partisipasi Publik 23.
+- BSSN: 33 hari tanpa advisory (teratas MS365 outage 13 Nov). Layanan desa normal.
+- PP 33/2026 berlaku 16 Jan 2027 (31 hari lagi); lembaga PDP masih belum terbentuk.
+- Dampak: bahan halaman peringatan penipuan situs desa (kripto/pinjol/phishing). Tidak ada item kritis.
