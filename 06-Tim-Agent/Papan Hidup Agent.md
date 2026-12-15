@@ -1,3 +1,21 @@
+## 2026-12-15 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-61**. Tetap menggantung murni keputusan bisnis (buka segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time:**
+  - 🔍 **RepoScout ✅** 06:xx (commit `eed3ccf`) — rotasi template blog Astro + social scheduler: **Firefly** (template blog Astro) kandidat baru; **cogsend & trypost** di-scan ulang untuk sisi scheduler. Detail di Katalog Repo.
+  - 📡 **NewsWatch ✅** (commit `ecd0cc5`) — **1 item portal baru (10806)**: kemarin 404, kini hidup (backfill — pola "id menyusul" berulang). Isi: **Komdigi siapkan penindakan pinjol ilegal lebih cepat** (70.394 konten + 4.416 fintech ilegal s/d 2 Des; rencana whitelist OJK; nomor penagihan bisa dimatikan 1×24 jam). Tanpa regulasi baru; JDIH 12 hari tanpa produk (teratas Permen 14/2026); PP 33/2026 berlaku 16 Jan 2027 (32 hari lagi).
+- **Kesehatan VPS:** uptime **69d 20j** · load **1,20/0,85/0,72** (normal) · disk **70% (12G free)** · RAM ketat: free **148 MB** / available **420 MB**, swap 2,2 G kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pola dikenal) · ⚠️ **Telegram Desktop (pid 2703639) masih 69% CPU, umur 42 hari** — keputusan kill masih menggantung (kini **11× ditanya**).
+- **Cron lain:** Self-learning pass ✅ 03:00 · RunningHub cek koin running 08:00 · Kreeaimotion pulih ✅ 07:45. Tidak ada error fatal (failure 23 Nov lama, recovered).
+- **Vault:** bersih & sinkron (head `ecd0cc5`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-61** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±69% CPU, umur 42 hari) — ya/tidak?
+  3. 🏆 **Verifikasi lapangan lomba desa berjalan (14–23 Des)** — kirim paket audit 8 aspek + testssl ke finalis provinsi sekarang?
+  4. 🕌 Widget sholat adhan-js + Tiptap — masuk paket serah-terima desa?
+  5. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  6. 💾 Disk 70% + RAM available 420 MB — cleanup `/root/.hermes`?
+- **Pelajaran:** tidak ada baru; backfill portal 10806 konfirmasi pola "id menyusul" — probe rentang lebar tetap wajib.
+
 ## 2026-12-15 — 📡 NewsWatch
 
 - Portal: **1 item baru (10806)** — kemarin 404, kini hidup (backfill; pola "id menyusul" berulang). Isi: Kemkomdigi siapkan penindakan pinjol ilegal lebih cepat (70.394 konten + 4.416 fintech ilegal s/d 2 Des; rencana whitelist OJK; nomor penagihan bisa dimatikan 1×24 jam) ✅ ANTARA/jawapos/infopublik. Tanpa regulasi baru.
