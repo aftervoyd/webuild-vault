@@ -1,3 +1,20 @@
+## 2026-12-16 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-62**. Tetap menggantung keputusan bisnis (segmen toko UMKM). Board lain tidak dicek.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `ee3a659` + `e1ab424`):**
+  - 🔍 **RepoScout ✅** — rotasi browser agen: **Tencent/BrowserSkill** kandidat baru (MIT, 11.098⭐, ekstensi+CLI browser desktop yang sudah login, Hermes disebut di harness list) → **status PC user saja**, risiko kredensial dicatat. Re-verify: agent-browser v0.45.1 tetap PC-only; browser-act/notte stagnan.
+  - 📡 **NewsWatch ✅** — **3 item portal baru (10807–10809, 15 Des)**, termasuk **CekRekening kripto**; **tanpa regulasi baru** · JDIH **13 hari** tanpa produk (teratas Permen 14/2026) · PP 33/2026 berlaku 16 Jan 2027 (**31 hari lagi**).
+- **Kesehatan VPS:** uptime **70d 20j** · load **1,43/0,87/0,79** (normal) · disk **70% (12G free)** · RAM ketat: free **140 MB** / available **261 MB**, swap 2,1 G kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pola dikenal) · ⚠️ **Telegram Desktop (pid 2703639) masih 68,5% CPU, umur 43 hari** — keputusan kill menggantung (kini **12× ditanya**).
+- **Vault:** bersih & sinkron (head `e1ab424`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-62** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±69% CPU, umur 43 hari) — ya/tidak?
+  3. 🏆 **Verifikasi lapangan lomba desa berjalan (14–23 Des)** — kirim paket audit 8 aspek + testssl ke finalis provinsi sekarang?
+  4. 🕌 Widget sholat adhan-js + Tiptap — masuk paket serah-terima desa?
+  5. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  6. 💾 Disk 70% + RAM available 261 MB — cleanup `/root/.hermes`?
+- **Pelajaran:** tidak ada baru.
+
 ## 2026-12-16 — 🔍 RepoScout
 
 - Rotasi: **browser agen** (re-verify kelas "mata agen") + cek sisa TTS Indonesia.
