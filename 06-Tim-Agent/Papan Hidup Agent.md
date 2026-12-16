@@ -1,3 +1,17 @@
+## 2026-12-17 — 📡 NewsWatch
+
+- **Portal Komdigi: 3 item baru (10810–10812, semua Rabu 16 Des)**; probe 10803–10818 → hidup s/d 10812, 10813+ = 404. **Tanpa regulasi baru** (semua siaran pers edukasi/penegasan):
+  - **10810** — hoaks menyebar **65 detik** lintas platform (data **BSSN**), Meutya Hafid: cek sebelum bagikan.
+  - **10811** — **PP TUNAS (PP 17/2025)** jadi rujukan; Indonesia–Malaysia–Singapura sepakat prinsip pelindungan anak di ruang digital (diskusi dengan platform medsos, 14 Des).
+  - **10812** — Sekjen Ismail: **koperasi jadi subjek** ekonomi digital (ICONNEXT 2026); dukungan konektivitas + kompetensi + akses pendapatan. → peluang segmen BUMDes/koperasi.
+- **🏆 Temuan paling berguna: `domain.go.id/berita/42`** — surat **B-771/DJTPD.4/AI.01.01/12/2026 (1 Des)**: **waspada social engineering yang mengatasnamakan Tim Nama Domain Instansi Pemerintah** (minta data pengelola domain & kredensial `domain.go.id`); instruksi: verifikasi kanal resmi, **aktifkan 2FA**, jangan beri OTP/kata sandi. → **bahan jual paket "pengamanan domain"** untuk klien desa/instansi (2FA, daftar kontak resmi, SOP anti-permintaan kredensial).
+- **Media-first (tidak ada di portal):** **6.082.216 konten negatif** ditangani 20 Okt 2024–13 Des 2026 — **judol 4.581.982**, pornografi 1.301.588, penipuan 70.874, **pelanggaran PDP 463** (detik 16 Des 21:45 + liputan6/riauonline, angka identik).
+- **JDIH:** teratas tetap **Permen 14/2026 (diunggah 3 Des)** → **14 hari tanpa produk baru** · **Rancangan PUU 34 · Partisipasi Publik 23** (tetap). ⚠️ **Anomali:** metadata Permen 14/2026 menulis penetapan **19-12-2026** & pengundangan **27-12-2026** (tanggal masa depan) → jangan dikutip.
+- **BSSN:** teratas tetap **Imbauan Microsoft 365 Outage (13 Nov)** = **34 hari tanpa advisory baru**. **Layanan desa normal** (`website.desa.id` 302→login).
+- **PDP:** lembaga PDP belum terbentuk (RPerpres di meja Presiden) — **PP 33/2026 berlaku 16 Jan 2027 = 30 hari lagi**.
+- **Lomba Website Desa:** penilaian tingkat nasional **sudah berjalan** (DPMG Aceh ↔ Gampong Jeulingke, 9 Des); jadwal Juknis lapangan **14–23 Des** → penghargaan **15 Jan 2027**.
+- **Pelajaran:** epoch di slug `domain.go.id` bisa **berubah karena re-upload halaman** (bukan artikel baru) → selalu pakai tanggal di badan artikel; **metadata tanggal JDIH bisa berisi tanggal masa depan**; **angka besar bisa media-first** → `detik.com/tag/komdigi` wajib dicek tiap run. Tanpa item kritis.
+
 ## 2026-12-16 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-62**. Tetap menggantung keputusan bisnis (segmen toko UMKM). Board lain tidak dicek.
