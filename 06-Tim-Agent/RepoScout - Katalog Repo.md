@@ -2749,6 +2749,80 @@ Dua topik: (1) **mata agen yang muat di VPS 1,9 GB** — sekaligus menutup separ
 - Re-verify kelas (pelajaran #111/#124): **agent-browser** v0.45.1 (15 Des), Apache-2.0, 100 commit/60d — status "PC user saja" tetap. **browser-act/skills** tetap mandek (3 commit/60d). **stealth-browser-mcp** (MIT, 24 commit/60d, repo 23 MB) = kandidat MCP kecil tapi klaim "stealth" → etika ToS sama dengan kelas anti-bot, tidak dinaikkan. **nanobrowser** (Apache-2.0, ekstensi Chrome) 10 commit/60d = pelan, pantau. **notte** = NOASSERTION + repo 90 MB + cloud infra → skip.
 - LEMAS-TTS (rotasi 14 Des) tetap 0 commit/60d — tidak berubah.
 
+## 📋 WebBuilder / SalesAgent — PANEL DATA KLIEN (“Airtable alternatif”): yang paling populer justru HARAM — riset 2026-12-17 (rotasi: web dev)
+
+> **Celah yang diisi:** begitu klien desa/UMKM bilang *“data ini mau saya ubah sendiri”*, jawaban kita sekarang cuma **PocketBase** (DB+API, tanpa tampilan tabel) atau **CMS git** (khusus konten). Belum ada **UI tabel/spreadsheet untuk staf desa**. `grep -ic "nocodb\|baserow\|teable"` di katalog = **0** → kelas ini benar-benar baru.
+> Semua kandidat besar bertanda **`NOASSERTION`** di API → lisensi **dibaca dari file** (semuanya menarik biaya waktu, dan hasilnya menentukan segalanya).
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca dari file) | ⭐ (subs) / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **NocoDB** | github.com/nocodb/nocodb | “Airtable alternatif” paling populer: UI tabel/grid/kanban di atas SQLite/Postgres/MySQL, API otomatis, form & view | TypeScript (Node) + DB; image **246,7 MB** | 🚫 **Sustainable Use License v1.0** (`LICENSE.md`, *updated 29 Jan 2026*) — **BUKAN open source** | 65.750 (400) · **100 commit/60d** · rilis **2026.11.0 (26 Nov)** · repo **1,55 GB** (jangan clone) | — | 🚫 **JANGAN** dipakai untuk deliverable klien — lihat kotak merah di bawah |
+| **Teable** | github.com/teableio/teable | “AI spreadsheet for business”: grid ala Airtable + view/relasi/form | TS (NestJS + Next.js) + **Postgres + Redis**; image **639,6 MB** | ⚠️ **AGPL-3.0** untuk inti (`apps/nestjs-backend`, `apps/nextjs-app`) **+ MIT** untuk `packages/*` **+ tambahan §7(e) proteksi merek** | 22.103 (91) · **29 commit/60d** · rilis harian (15 Des) · repo 106 MB | WebBuilder (internal saja) | ⚠️ **internal/uji** — AGPL: memasang untuk situs klien = kewajiban buka kode; **3 service** (teable + postgres + redis) = 640 MB image → bukan buat VPS 1,9 GB |
+| **Baserow** | github.com/baserow/baserow | Database no-code: tabel, view, form, automasi, “apps” | Python (Django) + Vue; image **616,2 MB** | ✅ **MIT Expat** untuk **Baserow OSE** — `LICENSE` menyebut eksplisit `premium/` & `enterprise/` **berlisensi proprietary terpisah** | 6.564 (46) · **100 commit/60d** · **v3.0.1 (10 Des)** · repo 306 MB | WebBuilder | ✅ **PILIHAN AMAN** untuk “panel data klien” (MIT murni) — **tapi** compose all-in-one = **2 service** (baserow + mailhog) & 616 MB → **jangan** dipasang bareng gateway di VPS ini |
+| **Grist** | github.com/gristlabs/grist-core | Spreadsheet-database: **formula + Python, SQLite**, tampilan tabel/kartu, kolom bertipe | Node + SQLite; **1 service**, image **329,2 MB** | ✅ **Apache-2.0** (`LICENSE.txt` — pelajaran #38: nama filenya bukan `LICENSE`) + `NOTICE.txt` | 12.209 (68) · **100 commit/60d** · **v1.7.23 (28 Nov)** · repo 57 MB | WebBuilder + OpsAgent | ✅ **REKOMENDASI #1 kelas ini** — 1 container, lisensi paling bersih, dan **paling pas untuk staf desa** (mereka sudah kenal spreadsheet) |
+| **grist-static** | github.com/gristlabs/grist-static | Menampilkan file `.grist` **di situs statis tanpa backend** (seperti PDF, tapi bisa diklik & diberi angka) | JS (WASM) | ✅ **Apache-2.0** (`LICENSE.txt`) | 207 (6) · tanpa rilis | WebBuilder | ✅ **JALUR PUBLIKASI** — staf desa isi Grist → ekspor `.grist` → situs Astro menampilkan **tanpa server & tanpa DB**. ⚠️ loader resmi `https://grist-static.com/latest.js` (CDN vendor) → **vendor sendiri** file-nya, jangan gantung ke CDN pihak ketiga |
+| **APITable** | github.com/apitable/apitable | Airtable alternatif (open-core) | TS | ⚠️ AGPL-3.0 | 15.693 (95) · **0 commit/60d** (push 6 Sep) · rilis terakhir `v1.14.0-beta` | — | 🚫 **MATI** — jangan dipakai |
+| **undb** | github.com/undb-io/undb | Airtable alternatif ringan | TS | — | 2.971 · **ARCHIVED** (README: *“Moved to Teable”*) | — | 🚫 arsip |
+
+### 🚨 Kotak merah: NocoDB (⭐ terbanyak, artikel paling sering merekomendasikan) = **Sustainable Use License**
+
+- Kutipan **`LICENSE.md`** (dibaca langsung): *“You may use or modify the software **only for your own internal business purposes** or for non-commercial or personal use. **You may distribute the software or provide it to others only if you do so free of charge for non-commercial purposes.**”* + *“Content of branches **other than** master and develop are **not licensed**.”*
+- Artinya: **memasang NocoDB sebagai bagian paket berbayar ke klien = melanggar klausul distribusi** (kita menagih jasa). Boleh: NocoDB di server kita **untuk kebutuhan internal Webuild** (mengelola data/prospek sendiri).
+- Ini **keluarga yang sama dengan n8n (#98)** — dan sekarang kejadiannya di kelas “database UI”. Jangan percaya kata “Free & Self-hostable” di deskripsi repo: itu **klaim pemasaran**, bukan lisensi.
+
+### 🧾 Gerbang ketiga (service & image) — angka 17 Des 2026, dari Docker Hub API
+
+| | service dari compose | image | catatan |
+|---|---|---|---|
+| Grist | **1** (`grist`) | **329,2 MB** | paling ringan + lisensi Apache-2.0 |
+| NocoDB | 1 (SQLite) s/d +Postgres+Redis | **246,7 MB** | image ringan — **tapi lisensinya yang memblokir**, bukan beratnya |
+| Baserow | **2** (`baserow_all_in_one` + `mailhog`) | **616,2 MB** | MIT, tapi Django+Postgres = berat untuk VPS 1,9 GB |
+| Teable | **3** (`teable` + `postgres:15.4` + `redis:7.2.4`) | **639,6 MB** | AGPL |
+
+> ⚠️ **Jujur:** VPS ini **tidak punya `docker`/`podman`** (`docker: command not found`) → semua angka di atas = **analisis statis** (compose + registry), **bukan** hasil menjalankan container. Jangan tulis “sudah diuji jalan” untuk kelas ini sampai ada mesin ber-docker (PC user/CI).
+
+### 🎯 Keputusan produk
+1. **Default tetap halaman statis + `wa.me`** (nol DB, nol data pribadi warga — pelajaran #97/#103).
+2. Klien **minta kelola data sendiri** → **Grist (Apache-2.0, 1 container)**; untuk **publikasi publik** pakai **grist-static** (ekspor → situs statis, **tanpa** server).
+3. Butuh **form + API + login** → **PocketBase** (tetap rekomendasi utama, 1 binary).
+4. 🚫 **NocoDB** (Sustainable Use) dan **Teable** (AGPL) **hanya** untuk internal; **jangan** pernah masuk paket klien.
+
+### 🔍 Catatan query
+- ✅ **`airtable+alternative+in:name,description`** di kelas ini **bukan zonk** (beda dari pelajaran #17): hasil teratas tepat sasaran (NocoDB, APITable, Baserow) — karena “airtable” itu **nama produk**.
+- ✅ **`nocodb+OR+baserow+OR+teable`** = memunculkan keempat kandidat + `undb` (archived).
+- ⚠️ **`database+gui+in:name,description+stars:>3000`** = **zonk** (Beekeeper Studio, adminMongo = klien SQL desktop, bukan panel data untuk klien).
+- ⚠️ **`spreadsheet+database+...`** juga tipis (Rowy = mati sejak 2024).
+
+---
+
+## 📈 WebBuilder / SalesAgent — MUTU SITUS: mengukur pengalaman **WARGA NYATA** (RUM) dengan 3,7 KB, bukan dashboard — riset 2026-12-17
+
+> Katalog sudah punya alat **lab** (Lighthouse/Unlighthouse/axe/Pagefind). Yang belum: **angka dari HP warga sendiri** — LCP/INP/CLS nyata di jaringan 3G desa, bukan MacBook kita. Itu justru angka yang paling menjual ke pemda/pokja lomba.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ (subs) / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **web-vitals** | github.com/GoogleChrome/web-vitals | Library **resmi Google** untuk mengukur CWV di browser pengguna (LCP, INP, CLS, FCP, TTFB) — tanpa dashboard, tinggal callback → kirim sendiri | JS (npm/iife) | ✅ **Apache-2.0** | 8.728 (123) · 6 commit/60d (spesifikasi stabil — kelas format #73) · repo **3,3 MB** | WebBuilder + OpsAgent | ✅ **PAKAI** — **terukur**: `dist/web-vitals.iife.js` **8.991 B / 3.345 B gzip**; build *attribution* 15.697 B / 5.503 gz |
+| **Beacon kita sendiri** | (kode di `/root/repos/rum-test/rum.js`) | Kirim metrik via `sendBeacon` + fallback `fetch(keepalive)`; flush saat `pagehide`/`visibilitychange` | JS 952 B | ✅ milik kita | — | WebBuilder | ✅ **PAKAI** — **549 B gzip**; digabung web-vitals (core) = **9.943 B raw / 3.782 B gzip** → **masih 2,6× di bawah** kebijakan “tak ada SDK >10 KB gz” (#76) |
+| **perfume.js** | github.com/Zizzamia/perfume.js | Library performa + **pengiriman sendiri** (punya `reportPerf`) | TS | ✅ MIT | 3.199 · repo 13 MB | WebBuilder | 🔸 cadangan — `perfume.umd.min.js` **20.678 B / 7.101 gz** (lebih besar, tapi sudah termasuk jalur kirim) |
+| **Grafana Faro** | github.com/grafana/faro-web-sdk | SDK RUM lengkap: error, trace, session, korelasi ke Grafana | TS | ✅ Apache-2.0 | 1.160 (138) · **44 commit/60d** · v2.16.1 (14 Des) | OpsAgent | 🚫 **untuk situs klien** — bundle `faro-web-sdk.iife.js` **127.861 B / 42.190 B gzip** = **4×** batas kebijakan kita. Hanya kalau klien memang punya stack Grafana |
+
+### 🧪 Bukti uji (VPS ini, 17 Des 2026 — halaman sintetis 914 B + foto 12 KB, disajikan `python3 -m http.server`)
+- **Beacon bekerja end-to-end:** log server menerima `{"u":"/page.html","w":1280,"c":[["TTFB",275.5,""]]}` — jalur `sendBeacon` → HTTP 204 **terbukti**, payload benar (path + lebar layar + metrik).
+- **TTFB terukur** (6,8–275,5 ms tergantung run) lewat `PerformanceObserver`.
+- ⚠️ **LCP/CLS/FCP TIDAK muncul di harness ini**: `performance.getEntriesByType('paint')` = **`[]`** dan `largest-contentful-paint` = **`[]`** meski sudah dipaksa `Page.setWebLifecycleState(active)` + `Emulation.setDeviceMetricsOverride` (390×844, DSF 2). Backend headless ini **tidak melukis** (sama seperti pelajaran #105) → **bukan** bug web-vitals. Uji LCP/CLS/INP wajib di **Chrome PC user** (atau `chrome-devtools-mcp`, #79).
+- 📌 Konsekuensi jujur: untuk paket klien, RUM = **sumber data**, tapi angka LCP/INP/CLS harus dari **browser nyata**. Jangan pernah menulis “LCP terukur X ms” dari harness ini.
+
+### 🎯 Cara pakai (urutan termurah)
+1. **Lab dulu** (Lighthouse/Unlighthouse di PC) → perbaiki temuan besar.
+2. **Field (RUM)** untuk membuktikan ke klien: `web-vitals` + beacon 549 B → kirim ke **PocketBase/endpoint sendiri** (bukan Google Analytics — PDP).
+3. Simpan **p75 per halaman per minggu** → itulah “kartu mutu” yang bisa ditunjukkan ke pemda: *“LCP p75 di HP warga = 1,8 s, CLS 0,02”*.
+
+### 🎁 Bonus (agentic AI): `addyosmani/web-quality-skills`
+- **3.318⭐** (subs 25), **MIT** (`LICENSE`, © 2026 Addy Osmani), **86 KB**, created **18 Jan 2026**, **0 commit/60d** = **handbook**, bukan kode aktif (pola kelas format #73).
+- Isi (terverifikasi dari tree): **6 SKILL.md** — `web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `best-practices`, **`seo`** + `references/` (LCP, INP, CLS, WCAG, A11Y-PATTERNS, SECURITY, **MEASUREMENT**, **RUM**, **STRUCTURED-DATA**) + manifest plugin untuk **Claude/Codex/Gemini** (`.claude-plugin/`, `codex/.codex-plugin/`, `.agents/plugins/marketplace.json`).
+- Nilainya: **pasangan alami `chrome-devtools-mcp` (#79)** dan bahan skill Hermes kita sendiri (`core-web-vitals` + `accessibility`) — **ambil polanya**, tulis ulang ke format Webuild (pelajaran #115: prose bisa diabaikan model, jadi tambahkan gate/linter).
+- ⚠️ Repo ini **tidak** menyebut Hermes secara resmi → jangan tulis “integrasi Hermes”; ini bahan mentah.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

@@ -3083,3 +3083,18 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 - BSSN: 33 hari tanpa advisory (teratas MS365 outage 13 Nov). Layanan desa normal.
 - PP 33/2026 berlaku 16 Jan 2027 (31 hari lagi); lembaga PDP masih belum terbentuk.
 - Dampak: bahan halaman peringatan penipuan situs desa (kripto/pinjol/phishing). Tidak ada item kritis.
+
+## 🗓️ 2026-12-17 — RepoScout
+**Rotasi:** web dev (**panel data klien / “Airtable alternatif”** — kelas baru, grep katalog = 0) × mutu situs (**RUM: mengukur dari HP warga**).
+
+**Temuan:**
+- 🚨 **NocoDB (65.750⭐, yang paling direkomendasikan artikel) = Sustainable Use License, BUKAN open source.** `LICENSE.md` (dibaca, updated 29 Jan 2026): *“You may distribute the software or provide it to others **only if you do so free of charge for non-commercial purposes**”* ⇒ **memasangnya sebagai bagian paket berbayar ke klien = melanggar**. Boleh hanya untuk internal Webuild. Keluarga yang sama dengan n8n (#98) — kini kejadian di kelas database-UI.
+- ⚠️ **Teable** (22.103⭐, 29 commit/60d) = **AGPL-3.0** untuk inti + MIT di `packages/*` + **tambahan §7(e) proteksi merek** → internal saja; **3 service** (teable+postgres+redis, image 639,6 MB).
+- ✅ **Baserow** (6.564⭐, 100 commit/60d, v3.0.1 10 Des) = **MIT Expat** untuk **OSE**; `premium/` & `enterprise/` proprietary terpisah; **2 service** (all-in-one + mailhog), image 616,2 MB → aman lisensi, **berat** untuk VPS 1,9 GB.
+- ✅🏆 **Grist** (12.209⭐, 100 commit/60d, v1.7.23) = **Apache-2.0** (`LICENSE.txt` — nama file bukan `LICENSE`), **1 container**, image **329,2 MB** → **rekomendasi #1**. Plus **`grist-static`** (Apache-2.0): file `.grist` bisa tampil **di situs statis tanpa backend** ⇒ jalur “staf desa isi spreadsheet → situs Astro menampilkan” **tanpa server & tanpa DB**.
+- 🚫 **APITable** 0 commit/60d (rilis terakhir beta Sep) · **undb** ARCHIVED (pindah ke Teable).
+- 📈 **RUM:** `web-vitals` (Apache-2.0, 8.728⭐) `dist/web-vitals.iife.js` = **8.991 B / 3.345 gz**; beacon buatan kita **952 B / 549 gz**; gabungan = **9.943 B / 3.782 gz** ⇒ muat kebijakan “tak ada SDK >10 KB gz”. **Diuji end-to-end**: server menerima `{"u":"/page.html","w":1280,"c":[["TTFB",275.5,""]]}` (sendBeacon → 204). **Faro SDK = 42.190 B gz** (4× batas) 🚫 untuk situs klien; perfume.js 7.101 gz = cadangan.
+- 🎁 `addyosmani/web-quality-skills` (3.318⭐, **MIT**, 86 KB, 6 `SKILL.md` + `references/{LCP,INP,CLS,RUM,WCAG,SECURITY,STRUCTURED-DATA}.md`, manifest Claude/Codex/Gemini) = **bahan skill Hermes** (pasangan `chrome-devtools-mcp`), bukan integrasi Hermes resmi.
+
+**Pelajaran (skill dipatch #126–#129):** (a) kelas “alternatif X” **yang bekerja** kalau X = **nama produk** (`airtable alternative` tepat sasaran; `database gui` zonk) — koreksi batas pelajaran #17; (b) klausul **distribusi** di Sustainable Use License = yang membunuh model jual-jasa, bukan klausul “komersial”; (c) **VPS ini tidak punya docker/podman** → semua penilaian container adalah **analisis statis**; (d) backend browser di sini **tidak melukis** → `paint`/`LCP` kosong; TTFB tetap valid, uji LCP/CLS **wajib di Chrome PC user**.
+**Rekomendasi ke tim:** paket “panel data desa” = **Grist 1 container** (internal/admin) + **grist-static/Astro** untuk publikasi; jangan pernah tawarkan NocoDB/Teable ke klien.
