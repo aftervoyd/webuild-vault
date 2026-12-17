@@ -2823,6 +2823,68 @@ Dua topik: (1) **mata agen yang muat di VPS 1,9 GB** — sekaligus menutup separ
 - Nilainya: **pasangan alami `chrome-devtools-mcp` (#79)** dan bahan skill Hermes kita sendiri (`core-web-vitals` + `accessibility`) — **ambil polanya**, tulis ulang ke format Webuild (pelajaran #115: prose bisa diabaikan model, jadi tambahkan gate/linter).
 - ⚠️ Repo ini **tidak** menyebut Hermes secara resmi → jangan tulis “integrasi Hermes”; ini bahan mentah.
 
+## 💬 WebBuilder / ContentAgent — WIDGET TANYA-JAWAB SITUS KLIEN (chat/FAQ, opsional AI): **dua repo "AI agent UI" terpopuler sudah ARCHIVED** — riset 2026-12-18 (rotasi: agentic AI × web dev)
+
+> Pertanyaan yang dijawab: kalau warga buka situs desa jam 9 malam dan mau tanya "syarat SKTM?", apa yang kita pasang? Katalog belum pernah menyentuh kelas **widget chat/FAQ yang bisa ditanam di situs klien** (Postiz = sosial, RAG arsip = private-gpt, Open WebUI = app berat). Hasilnya: kelas ini **kuburan** — sebagian besar kandidat populer mati/arsip.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ (subs) / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Widget kita sendiri** | (kode: `/root/repos/icon-bench/widget.html`) | Bubble "Tanya Desa": 3 FAQ akordeon (`<details>`, **0 JS** untuk akordeon) + tombol `wa.me` berisi pesan terisi + 1 handler toggle (aria-expanded) | HTML+CSS+JS 1 file, ikon inline SVG | ✅ milik kita | — | WebBuilder | ✅ **PAKAI** — **3.832 B / 1.742 B gzip** (= **12%** halaman APBDes 14,1 KB gz). Terverifikasi headless: klik → `hidden:false`, `aria-expanded:true`, 3 `details`, 1 akordeon terbuka; **360 px tanpa overflow** (panel 328 px, `scrollWidth 360 = innerWidth`) |
+| **Flowise** | github.com/FlowiseAI/Flowise | Builder agent/chatflow **visual** (drag-drop), punya `FlowiseChatEmbed` untuk widget di situs | Node/TS | 🚫 arsip | 55.620 (392) · **ARCHIVED 13 Agu 2026**, 0 commit/60d, rilis terakhir **3.1.4 (29 Jul 2026)** | — | 🚫 **JANGAN** — README baris pertama: *"Flowise has been archived"*; discussion #6727 (**EOL**): *"we've decided to wind down our operations… As AI models become more capable at reasoning, developers are increasingly relying on new coding agents… The typical rigid workflow low-code approach quickly hits the limit"*. Seluruh org ikut diarsipkan (ChatEmbed, EmbedReact, Docs, SDK) |
+| **Chainlit** | github.com/Chainlit/chainlit | Framework UI chat untuk app LLM Python (paling sering direkomendasikan artikel "chatbot RAG") | Python | ✅ Apache-2.0 | 12.490 (58) · **ARCHIVED Sep 2026**, rilis terakhir 2.12.0 (25 Agu 2026) | — | 🚫 **JANGAN untuk fondasi** — notice di README: *"Chainlit is now community-maintained… original team has stepped back (1 Mei 2025)"* → lalu diarsipkan. Pola pelajaran #112 ("memanggil maintainer baru" = sekarat) |
+| **Typebot** | github.com/baptisteArno/typebot.io | Form/chat percakapan (typeform-like) + embeddable bubble viewer | Next.js + Postgres + Redis | ⚠️ **FSL-1.1-Apache-2.0** | 10.757 (63) · 24 commit/60d · v3.19.1 (20 Okt 2026) · 94 kontributor · repo **400 MB** | OpsAgent | 🔸 **boleh untuk klien** (lihat catatan lisensi) tapi **4 container** (`typebot-db`+`redis`+`builder`+`viewer`) → berat untuk VPS 1,9 GB. Repo tidak di-clone |
+| **Chatwoot** | github.com/chatwoot/chatwoot | Live-chat + email + omni-channel desk (Intercom alternative), widget bisa ditanam | Ruby on Rails + Postgres + Redis + Sidekiq | ✅ **MIT Expat** untuk semua di luar `enterprise/`; `enterprise/LICENSE` = Enterprise License (butuh langganan berbayar) | 41.607 (300) · 100 commit/60d · **v4.21.0 (17 Des 2026)** · 414 kontributor | OpsAgent | 🔸 **aman lisensi, berat infra**: compose = `rails` + `sidekiq` + `postgres` + `redis` + (`vite`/`mailhog` dev) = **±5 container**, Rails+Sidekiq butuh RAM besar → bukan untuk VPS kita, **jangan pasang `enterprise/`** (butuh ToS berbayar) |
+| **intergram** | github.com/idoco/intergram | Widget live-chat yang meneruskan pesan ke **Telegram** kita (tanpa DB, stateless) | Node (era Node 6.9) | ✅ MPL-2.0 | 1.416 (35) · **0 commit/60d** · repo 4,8 MB | OpsAgent | 🚫 **jangan** — README-nya sendiri: versi hosted-nya *"will soon start bundling a Loadmill component with the Intergram script"* (injeksi pihak ketiga), dependency 2017, tanpa rilis. Kalau butuh pola: **ambil idenya** (Telegram sebagai backend chat) |
+| **ConvoStack** | github.com/ConvoStack/convostack | "Embeddable AI chatbot widget + backend" (paling dekat dengan kebutuhan) | TS/React | ✅ MIT | 260 (5) · **mati sejak Jun 2023** | — | 🚫 mati |
+| **sitechat** | github.com/raksbisht/sitechat | Self-hosted AI chatbot dari isi website (RAG + embed) | Python | ? | 46 · proyek satu orang | — | 🚫 terlalu mentah (subs & ⭐ tidak layak jadi fondasi) |
+
+### 🧠 Catatan lisensi Typebot (penting, jangan salah vonis)
+`LICENSE` baris 1 = **Functional Source License 1.1, Apache 2.0 Future License (FSL-1.1-Apache-2.0)** — **bukan** AGPL (banyak artikel menyebut AGPL):
+- *"Permitted Purpose is any purpose other than a Competing Use"*; Competing Use = *"making the Software available to others in a commercial product or service that substitutes for the Software"*.
+- Tapi **Permitted Purposes secara eksplisit mencakup**: *"in connection with **professional services that you provide to a licensee** using the Software"* ⇒ **agensi memasang Typebot untuk klien = diizinkan**.
+- Yang 🚫: menjual **layanan "form/chatbot builder" hosted** yang menyaingi Typebot. Setelah **2 tahun** tiap rilis otomatis jadi **Apache-2.0**.
+- Bandingkan keluarga lain: **Sustainable Use** (n8n #98, NocoDB #127) = larang memberi ke pihak lain; **Commons Clause** (#32) = larang jual komponen; **FSL** = izin jasa, larang substitusi.
+
+### 🎯 Keputusan produk
+1. **Default untuk situs desa = widget FAQ 1 file (1,7 KB gz) + `wa.me`.** Nol backend, nol data pribadi warga, nol SDK pihak ketiga (PDP-friendly).
+2. Kalau klien benar-benar minta "AI jawab otomatis": **`llama-server` lokal (pelajaran #68) + RAG arsip (#private-gpt)** di belakang endpoint sendiri — **jangan** pasang Flowise/Chainlit (arsip) atau Chatwoot (Rails, 5 container).
+3. Kalau butuh **manusia** yang jawab (bukan AI): Chatwoot satu-satunya yang lisensi bersih & hidup, tapi harus di VPS lain/PC; alternatif termurah tetap **tombol `wa.me`** yang sudah ada di widget.
+
+---
+
+## 🎨 DesignerBot / WebBuilder — IKON & ASET VISUAL: webfont **142 KB** vs inline SVG **608 B** (234×), dan lisensi ikon ≠ lisensi repo — riset 2026-12-18 (rotasi: design/UI)
+
+> Prinsip anti-template kita butuh **ikon sendiri**, bukan ikon font bawaan tema. Yang diukur: berapa berat tiap pendekatan, dan **lisensi mana yang benar-benar berlaku** (set ikon sering "kumpulan lisensi", bukan satu lisensi).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ (subs) / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Lucide** | github.com/lucide-icons/lucide | Set ikon stroke konsisten (1.600+), SVG per file, dipakai shadcn | SVG/JS | ✅ **ISC** (dibaca: `LICENSE` © 2026 Lucide Icons) | 26.580 (62) · **100 commit/60d** · push hari ini | DesignerBot | 🏆 **PILIHAN #1** — **terukur**: 10 ikon inline (phone, map-pin, clock, calendar-days, file-text, chevron-right, menu, search, arrow-right, download) = **3.364 B mentah / 608 B gzip**. Nol request eksternal |
+| **Tabler Icons** | github.com/tabler/tabler-icons | 7.000+ ikon, MIT, grid 24 px | SVG | ✅ MIT | 23.058 (108) · **100 commit/60d** · ⚠️ **repo 1,15 GB** | DesignerBot | ✅ cadangan — 10 ikon sama = **4.067 B / 1.008 B gzip** (file-nya lebih verbose). **Jangan clone** (1,15 GB) — ambil per-file via raw |
+| **Heroicons** | github.com/tailwindlabs/heroicons | Ikon Tailwind Labs, 24/20/16 px | SVG | ✅ MIT | 23.959 (164) · **0 commit/60d** (push 12 Mei 2026) | DesignerBot | 🔸 **beku** — masih benar (kelas format #73) tapi jangan jadi fondasi baru |
+| **Phosphor Icons** | github.com/phosphor-icons/react (core: `phosphor-icons/core`) | 9.000+ ikon, 6 bobot | SVG/React | ✅ MIT | 1.821 (8) core 428 · **0 commit/60d** keduanya | DesignerBot | 🔸 beku |
+| **Simple Icons** | github.com/simple-icons/simple-icons | SVG **logo merek** (WhatsApp, DANA, Instagram…) | SVG | ⚠️ repo **CC0-1.0**, **tapi** `DISCLAIMER.md`: *"Simple Icons is released under CC0 — though that doesn't mean to imply that all icons within the project are also CC0"* + **brand guidelines** + data lisensi per-ikon | 26.371 (180) · 43 commit/60d · repo 69 MB | DesignerBot | ⚠️ **hanya untuk logo pihak ketiga, dengan izin merek** — logo bank/e-wallet di footer situs klien = **merek dagang**, bukan soal lisensi kode |
+| **Font Awesome Free** | github.com/FortAwesome/Font-Awesome | Ikon + webfont (cara "praktis" yang biasa dipakai tema) | CSS + webfont | ⚠️ **campur, dibaca dari `LICENSE.txt`**: ikon SVG/JS = **CC BY 4.0** (atribusi wajib), webfont = **SIL OFL 1.1**, kode = MIT | 77.085 (1.328) · **0 commit/60d** (push 15 Jul 2026) | DesignerBot | 🚫 **untuk situs klien baru** — **terukur**: `fa-solid-900.woff2` **119.488 B** + `all.min.css` **90.336 B / 22.503 B gz** = **141.991 B over wire** vs **608 B** ikon inline = **234× lebih berat**. Atribusi hilang kalau SVG di-inline |
+| **Iconify** | github.com/iconify/iconify | Agregator **289 set ikon** (API JSON, `iconify-icon` web component) | TS/JS | ✅ MIT (kode) — **lisensi mengikuti SET-nya** | 6.452 (23) · 29 commit/60d | DesignerBot | ⚠️ **pakai hanya untuk mencari nama ikon** — komposisi lisensi terverifikasi dari `api.iconify.design/collections`: **154 MIT · 57 CC-BY-4.0 (atribusi wajib) · 32 Apache-2.0 · 12 OFL · 10 CC0 · 7 CC-BY-SA-4.0 (share-alike) · 4 ISC · 5 GPL** (mis. `entypo`, `typcn`, `openmoji` = CC-BY-SA; `dashicons`, `wordpress` = GPL; `fa6-solid` = CC-BY-4.0). Web component-nya **22.529 B / 8.230 gz** |
+| **unplugin-icons** | github.com/unplugin/unplugin-icons (bukan `unplugin-icons/…` → 404, pindah org) | Import ikon **saat build** di Vite/Astro (hanya yang dipakai ikut ter-bundle) | TS/Vite | ✅ MIT | 4.960 (10) · 8 commit/60d | WebBuilder | ✅ **alat**, bukan set ikon — jalur kalau ikon dipakai dinamis. Pasang paket data per-set, **jangan** `lucide-static` |
+
+### 🧪 Bukti ukur (VPS ini, 18 Des 2026)
+```
+lucide 10 ikon inline : 3.364 B mentah / 608 B gzip
+tabler 10 ikon inline : 4.067 B / 1.008 B gzip
+Font Awesome (woff2 119.488 B + all.min.css gzip 22.503 B) = 141.991 B over wire
+  → 234× lebih berat dari lucide inline
+iconify-icon web component (CDN) : 22.529 B / 8.230 B gzip + request ke CDN pihak ketiga
+@iconify-json/lucide (npm)  : 728 KB unpacked   ← pakai ini
+lucide-static (npm)         : 60,5 MB unpacked  ← JANGAN
+tabler/tabler-icons (repo)  : 1,15 GB           ← JANGAN clone
+```
+### 🎯 Aturan ikon Webuild
+1. **Ikon = inline SVG saat build** dari **Lucide (ISC)**; salin hanya file yang dipakai (200–500 B/ikon) → 10 ikon ≈ **608 B gz**.
+2. **Jangan pakai webfont ikon** (FA/ikon-font lain): 141 KB over wire + atribusi CC BY 4.0 + FOUT.
+3. **Kalau menarik dari Iconify, cek `license` set-nya** (`curl api.iconify.design/collections`): CC-BY = atribusi, CC-BY-SA = ikon turunan wajib CC-BY-SA, GPL = hindari.
+4. **Logo merek** (WA/DANA/bank/IG) = **merek dagang**: hanya kalau klien memang punya hak/kerja sama, dan jangan dimodifikasi.
+5. Tidak ada satupun request ke CDN ikon (PDP + tahan internet lemot).
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

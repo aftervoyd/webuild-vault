@@ -1,3 +1,21 @@
+## 🗓️ 2026-12-18 — RepoScout
+**Rotasi:** agentic AI × web dev (kelas BARU: **widget tanya-jawab/chat untuk situs klien**) × design/UI (**ikon & aset visual**).
+
+**Temuan:**
+- 🚨 **Kelas "AI agent UI" = kuburan.** Dua repo yang paling sering direkomendasikan artikel **sudah ARCHIVED**:
+  - **Flowise 55.620⭐** — `archived:true`, arsip **13 Agu 2026**, 0 commit/60d, rilis terakhir 3.1.4 (29 Jul 2026). README baris pertama: *"Flowise has been archived"*; discussion #6727 (**EOL**): *"we've decided to wind down our operations… developers are increasingly relying on new coding agents… the typical rigid workflow low-code approach quickly hits the limit"*. Seluruh org diarsipkan (ChatEmbed/EmbedReact/Docs/SDK).
+  - **Chainlit 12.490⭐** — `archived:true` (Sep 2026), Apache-2.0, rilis 2.12.0 (25 Agu 2026), notice: *"community-maintained… original team stepped back (1 Mei 2025)"* → pola #112 (memanggil maintainer = sekarat).
+- ⚠️ **Typebot (10.757⭐) = FSL-1.1-Apache-2.0, BUKAN AGPL** (banyak artikel salah). FSL: *"Permitted Purpose = any purpose other than a Competing Use"* **tapi** secara eksplisit mencakup *"professional services that you provide to a licensee"* ⇒ **memasang untuk klien ✅**, menjual layanan form-builder hosted yang menyaingi Typebot 🚫; 2 tahun → Apache-2.0. Infra **4 container** (`typebot-db`, `redis`, `builder`, `viewer`), repo 400 MB.
+- ✅ **Chatwoot (41.607⭐, subs 300, 100 commit/60d, v4.21.0 17 Des, 414 kontributor)** = **MIT Expat** di semua luar `enterprise/` (yang ber-Enterprise License → butuh langganan). Tapi Rails+Sidekiq+Postgres+Redis = **±5 container** → **bukan** untuk VPS 1,9 GB.
+- 🚫 `intergram` (1.416⭐, MPL-2.0, 0 commit/60d) — README-nya sendiri mengaku versi hosted akan **membundel komponen Loadmill**; `ConvoStack` & `sitechat` mati/mentah.
+- 🏆 **Keputusan: widget sendiri.** Dibangun + diuji di VPS: bubble "Tanya Desa" = akordeon **`<details>` (0 JS)** + tombol `wa.me` berisi pesan terisi = **3.832 B / 1.742 B gzip** (12% halaman APBDes 14,1 KB gz). Headless: klik → panel terbuka, `aria-expanded:true`, 3 akordeon, **360 px tanpa overflow** (panel 328 px).
+- 🎨 **Ikon: webfont 142 KB vs inline SVG 608 B.** Diukur: **lucide 10 ikon inline = 3.364 B / 608 B gz** (ISC, 100 commit/60d) vs **Font Awesome** `fa-solid-900.woff2` 119.488 B + `all.min.css` gz 22.503 B = **141.991 B** = **234×**. Tabler 1.008 gz (MIT) tapi repo **1,15 GB**; Heroicons/Phosphor **0 commit/60d** (beku).
+- ⚠️ **Lisensi ikon ≠ lisensi repo.** Iconify API: 289 set = **154 MIT · 57 CC-BY-4.0 (atribusi) · 32 Apache · 10 CC0 · 7 CC-BY-SA (share-alike) · 5 GPL**. `simple-icons` repo CC0 **tapi** `DISCLAIMER.md`: *"CC0 doesn't mean all icons are CC0"* + brand guidelines → **logo WA/DANA/bank = merek dagang**. Font Awesome: ikon **CC BY 4.0** (atribusi wajib; hilang kalau di-inline), font OFL, kode MIT.
+- 📦 Jangan install seluruh set: `@iconify-json/lucide` **728 KB** vs `lucide-static` **60,5 MB**.
+
+**Pelajaran (skill dipatch #131–#135):** (a) di sektor "low-code agent builder", ⭐ tidak lagi sinyal — **baca `archived` + discussion EOL**; (b) **FSL ≠ Sustainable Use ≠ Commons Clause**: FSL justru **mengizinkan** jasa ke klien; (c) ikon: ukur **bytes over wire**, dan lisensi **per-set** (CC-BY-SA = share-alike, GPL = hindari) bukan lisensi repo.
+**Rekomendasi ke tim:** situs desa = **widget FAQ 1 file 1,7 KB + `wa.me`**; kalau klien minta AI → `llama-server` lokal + RAG di belakang endpoint sendiri. Ikon: **Lucide inline saja**, jangan webfont.
+
 ## 2026-12-17 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-63**. Keputusan bisnis (segmen toko UMKM) masih menggantung.
