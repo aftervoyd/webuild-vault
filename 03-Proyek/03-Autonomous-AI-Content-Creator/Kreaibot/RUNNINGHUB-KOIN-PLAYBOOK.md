@@ -937,3 +937,25 @@ Catatan: SIAFF 6th (15 Feb 2027), Flick (15 Jan, $10K), Cascade Greenlight (15 D
 3. STORY LEAGUE S0: naskah trailer ≤2 mnt (gratis, 30 Jan, tools bebas) — prioritas realistis.
 4. Dobogó: skip kecuali ada aset 4 mnt lama.
 5. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ video 16 dtk ≈ 431 koin. Hitung koin dulu sebelum render.
+
+## 38. SCAN 17 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-43 kosong) + 5 kandidat, 3 gugur
+**SALDO: 0 RH Coins** (Δ **0**). Wallet $0,0000. Tugas jalan: 0. Ambil saldo: SUKSES.
+
+### Kandidat yang muncul di aifilmcontests `/contests/new` + `/prize/cash-prizes` (verif sumber 16–17 Des)
+| Kontes | Deadline | Hadiah | Putusan |
+|---|---|---|---|
+| **IA Play Madrid 2027** (Cultural Beast, Festhome) | **1 Jan 2027** (15 hari) | €1.200 total (Jury €250 + Audience €150 @Madrid; Grand Final €500/€300) | ✅ BARU & realistis — worldwide, ≤40 mnt, film ≥Jan 2023, fee **€6**, wajib sub Spanyol, 100 film terseleksi, gala 20 Mar Madrid |
+| **AIU Kuwait (AIUKIFF) — AI in Film** | 5 Jan 2027 | gratis | ✗ cash **hanya** untuk penerima Kuwait/GCC/Arab |
+| **Hapeel Greenlight Challenge** | 31 Jan 2027 | tanpa cash; top-10 dipitch ke distributor | ✗ fee $100, tanpa hadiah uang |
+| **Cannes Film Awards — kategori AI** (baru 2027) | 21 Jan 2027 | $1K cash dibagi 6 kategori LAIN; kategori AI = laurel + paket promosi | ✗ gugur (bukan jalur cash) |
+| **AI Entertainment Conference / AI Film 3 (Year IV)** | open call dibuka **Des 2026**, event 16–18 Sep 2027 | belum diumumkan | 👀 pantau — halaman baru, detail hadiah TBA |
+
+### Koreksi/verifikasi
+- Chroma S2 (16 Des): divisi **Film&TV $38K · Ad $35K · MV $24K · Game $20,5K · BTS $17K · Student $60,5K + $263.750 award tool sponsor** (Kling, Luma, LTX, PixVerse, TapNow, CapCut, ElevenLabs, MiniMax, Adobe). Tutup **7 Jan 23:45 PT**, gratis, film ≥1 Feb 2026.
+- Flick AI FF terverifikasi: **$27.500** total 8 award (Best Film $10K), gratis, tutup 15 Jan, film ≥1 Mar 2026, tim ≤4.
+- HASFA: $2.750 (Best Picture $750 + 8 genre ×$250), late tier tutup 15 Des → sekarang tinggal 11 Jan final.
+
+### Aksi 17 Des
+1. Login web RH klaim ±100 koin harian (hangus 24 jam).
+2. Lanjut naskah 1 film pendek yang bisa dipakai **Chroma S2 (7 Jan) + HASFA (11 Jan)**; kalau ada cut lama ≤40 mnt, lempar juga ke **IA Play Madrid** (€6, sub Spanyol).
+3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ 16 dtk ≈ 431 koin. Hitung dulu.
