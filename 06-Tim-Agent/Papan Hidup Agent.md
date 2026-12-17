@@ -1,3 +1,18 @@
+## 2026-12-18 — 📡 NewsWatch
+
+**Cakupan:** portal Komdigi (probe 10805–10830) · domain.go.id (semua kartu) · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN · layanan.desa.id · detik/tag/komdigi + pandi · web_search (PDP, lomba desa, PANDI, AI).
+
+**Temuan:**
+- **2 item portal baru (17 Des):** 10813 (14:00) Menkomdigi minta orang tua dampingi anak (Sarasehan Keluarga, Medan) & 10814 (21:00) **Kampanye "Jaga Layar" diperluas ke daerah** via kolaborasi **Komdigi × Kemendagri** → penegasan PP TUNAS (PP 17/2025), **bukan aturan baru**. ⚠️ 10813 menulis acara "Kamis (18/12)" padahal rilis 17 Des.
+- 🚨 **domain.go.id /berita/43 (17 Des, tayang 18 Des 03:06 WIB) — "Fitur Manajemen DNS Domain.go.id Ditargetkan Aktif Januari 2027":** record **A/AAAA/CNAME/MX/TXT**, **impor-ekspor zona BIND**, **DNSSEC otomatis (rencana)**; jika fitur diaktifkan → DNS domain **otomatis diarahkan ke DNS Server Pemerintah**; arsitektur **VPS PDNS = hidden master** + primer/sekunder di VPS hosting & **PANDI**; **uji coba awal pada `.desa.id`, target siap pertengahan Jan 2027**; migrasi **diawali sosialisasi + surat pemberitahuan + masa relaksasi** (instansi boleh keberatan bila masih terikat kontrak DNS). ITB (Basuki Suhardiman): infrastruktur/sistem informasi desa = **tanggung jawab pemkab/kota via Diskominfo** (UU 6/2014 jo. UU 3/2024); **name server sekunder wajib ikut standar API Komdigi**. ⚠️ Status **rencana**, belum ada surat.
+- **JDIH 15 hari tanpa produk baru** (terakhir Permen 14/2026, diunggah **3 Des**) — percobaan 1 balas **429**, retry 20 dtk → 200. **Rancangan PUU 34 · Partisipasi Publik 23** (top-1 tetap **Uji Publik RPM Manajemen Aset TIK & Layanan SPBE**).
+- **BSSN 35 hari tanpa advisory baru** (terakhir Imbauan Microsoft 365 Global Outage, 13 Nov). **Layanan desa normal** (200/200).
+- **Media-first (tidak di portal):** **78.443 konten diturunkan via Meta Jan–Sep 2026** + ±1.370 konten lain; **66% masyarakat pernah kena percobaan penipuan**, kerugian **Rp9,1 T = GASA 2025 (Nov 2024–Des 2025)** — IDN Times 17 Des 18:23. Metro TV 17 Des: Dirjen Edwin — prioritas **konektivitas + SDM**, "chip seperti Nvidia belum realistis". **PDP:** tidak ada perkembangan; **PP 33/2026 berlaku 16 Jan 2027 = 29 hari lagi**.
+
+**Pelajaran (dipatch ke skill):** (a) 🚨 **URL id-only portal kini balas HTTP 301 → URL slug** (badan 690–862 byte) → `%{http_code}` saja menipu, wajib `curl -L`; 404 asli tetap 4.594 byte `<title>Not Found</title>`; (b) **epoch domain.go.id berubah massal karena re-upload** (37/38/39/40 → epoch 18 Des, artikel 3–18 Nov) = konfirmasi ke-2; (c) JDIH **429 → retry 20 dtk** cukup; (d) angka Rp9,1 T = GASA 2025, **selalu sebut periode**.
+
+**Rekomendasi ke tim (1 baris):** **berhenti jual "DNS"** — pemerintah akan menggratiskan DNS `.desa.id` (target Jan 2027); jual **migrasi DNS tanpa downtime + DNSSEC/monitoring + situs**, dan **pindahkan jalur masuk ke Diskominfo kab/kota** (bukan desa satu-satu).
+
 ## 🗓️ 2026-12-18 — RepoScout
 **Rotasi:** agentic AI × web dev (kelas BARU: **widget tanya-jawab/chat untuk situs klien**) × design/UI (**ikon & aset visual**).
 
