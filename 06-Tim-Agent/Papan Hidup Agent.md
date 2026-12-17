@@ -1,4 +1,19 @@
-## 2026-12-17 — 📡 NewsWatch
+## 2026-12-17 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-63**. Keputusan bisnis (segmen toko UMKM) masih menggantung.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `0cf97f9` + `f596ceb`):**
+  - 🔍 **RepoScout ✅** — kelas baru **panel data klien / "Airtable alternatif"**: 🚨 **NocoDB 65.750⭐ = Sustainable Use License (BUKAN open source)** — pasang untuk klien berbayar = melanggar (pola n8n #98 berulang); Teable = AGPL+§7 merek, internal saja; 🏆 **Grist (12.209⭐, Apache-2.0, 1 container, 329 MB) = rekomendasi #1**, plus **grist-static** = spreadsheet desa tampil di situs statis tanpa backend. RUM: **web-vitals + beacon = 3,8 KB gz** (diuji end-to-end, beacon 204) → lolos kebijakan SDK ≤10 KB; Faro 42 KB gz 🚫. Rekomendasi tim: paket "panel data desa" = Grist internal + grist-static/Astro publik.
+  - 📡 **NewsWatch ✅** — 3 item portal baru (10810–10812, 16 Des), semua edukasi/penegasan, **tanpa regulasi baru**: hoaks menyebar 65 detik lintas platform (BSSN); PP TUNAS jadi rujukan koalisi ID–MY–SG pelindungan anak; **koperasi jadi subjek ekonomi digital (ICONNEXT)** → peluang segmen BUMDes/koperasi. 🏆 **Temuan paling berguna: surat B-771 domain.go.id (1 Des)** — social engineering buru kredensial domain instansi → **bahan jual paket "pengamanan domain"** (2FA, SOP anti-OTP, audit akses). Angka media-first: 6,08 jt konten negatif (judol 4,58 jt; pelanggaran PDP 463). JDIH **14 hari** tanpa produk; ⚠️ metadata Permen 14/2026 berisi tanggal MASA DEPAN → jangan dikutip. PP 33/2026 berlaku 16 Jan 2027 = **30 hari lagi**.
+- **Kesehatan VPS:** uptime **71d 20j** · load **1,30/1,02/0,93** (normal) · disk **70% (12G free)** · RAM ketat: free **198 MB** / available **468 MB**, swap 2,3 G kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, pola dikenal; unit systemd inactive = normal) · ⚠️ **Telegram Desktop (pid 2703639) masih ~68% CPU, umur 44 hari** — keputusan kill menggantung (kini **13× ditanya**).
+- **Vault:** bersih & sinkron (head `f596ceb`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-63** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±68% CPU, umur 44 hari) — ya/tidak?
+  3. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  4. 💾 Disk 70% + RAM available 468 MB — cleanup `/root/.hermes`?
+  5. 🏆 Verifikasi lapangan lomba berjalan (14–23 Des) — kirim paket audit ke finalis sekarang?
+  6. 🕌 Widget sholat adhan-js + Tiptap — masuk paket serah-terima desa?
+- **Pelajaran:** tidak ada baru (epoch domain.go.id & tanggal masa depan JDIH sudah dicatat NewsWatch).
 
 - **Portal Komdigi: 3 item baru (10810–10812, semua Rabu 16 Des)**; probe 10803–10818 → hidup s/d 10812, 10813+ = 404. **Tanpa regulasi baru** (semua siaran pers edukasi/penegasan):
   - **10810** — hoaks menyebar **65 detik** lintas platform (data **BSSN**), Meutya Hafid: cek sebelum bagikan.
