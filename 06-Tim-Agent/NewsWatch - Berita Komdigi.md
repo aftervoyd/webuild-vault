@@ -1,3 +1,50 @@
+## Ringkasan Terbaru (19 Des 2026 — Sabtu; 6 item portal baru 18 Des (10815–10820); 🚨 2 konsultasi publik RPM: ongkir ojol — Permen wajib ≤31 Des 2026 — & Layanan Pos Komersial; JDIH 16 hari tanpa produk)
+
+**Cakupan dicek:**
+- **Portal:** ⚠️ **curl diblokir Akamai** — semua id (termasuk URL slug) balas **403 "Access Denied" (424–566 byte)**. **Jalur berhasil = browser** (`goto_url` + `page_info`). Probe **10812–10825**: hidup **10812–10820**, **10821–10825 = 404 `<title>Not Found</title>`**. **6 item baru 10815–10820 — semuanya Jumat 18 Des 2026** (4 Siaran Pers + 2 Pengumuman).
+- **domain.go.id:** tidak ada artikel baru — teratas tetap **/berita/43** (artikel 17 Des, Fitur Manajemen DNS).
+- **JDIH:** `produk_hukum/kategori` 200/98 KB — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis, diunggah Kamis 3 Des 2026)** → **16 hari tanpa produk baru** (kemungkinan backlog unggah JDIH). **Rancangan PUU 34 · Partisipasi Publik 23** = **tidak berubah** dari run 18 Des (top-1 Partisipasi tetap *Uji Publik RPM Manajemen Aset TIK & Manajemen Layanan SPBE*).
+- **BSSN:** `imbauan-keamanan` 200/377 KB — teratas tetap **Imbauan Keamanan Microsoft 365 Global Outage (13 Nov 2026)** → **36 hari tanpa advisory/imbauan baru**.
+- **Layanan desa normal:** `layanan.desa.id` 200 (halaman aplikasi → `/login`), `website.desa.id` **302 → `/cms/login` → 200**, tanpa teks penonaktifan.
+
+### 🚨 TEMUAN UTAMA
+
+**1. 10818 (Jumat 18 Des 2026, 14:24, kategori Pengumuman) — "Konsultasi Publik RPM tentang Pedoman Penyelenggaraan Layanan Transportasi Roda Dua Pengantaran Barang dan Makanan Berbasis Platform Digital"**
+- **Dasar hukum: Perpres 27/2026** (Pelindungan Ekosistem Transportasi Berbasis Platform Digital) → Pasal 27: **peraturan pelaksana (Permen) wajib ditetapkan paling lambat 31 Desember 2026** (≈12 hari dari hari ini).
+- **Substansi RPM (4 hal):** (a) pengaturan umum layanan pengantaran berbasis platform; (b) **jaminan pendapatan pengemudi**; (c) **kewajiban menyampaikan laporan pelaksanaan** penyelenggaraan layanan; (d) **sanksi administratif**. (Pedoman **biaya jasa** = mandat utama Perpres.)
+- **Konsultasi publik 5 hari kerja**, masukan ke **fadl004@komdigi.go.id** dan/atau **shin008@komdigi.go.id**. ⚠️ Tanggal mulai/akhir tidak dicantumkan di badan pengumuman → inferensi **18–24 Des 2026** (perlu verifikasi).
+- ✅ Padanan media (18 Des): detik inet `d-8804319`, InfoPublik 1002128, gadget.qoo10, harianjogja (13 Okt untuk target terbit).
+- 🔁 **Bukan topik baru**: Wamen Nezar sudah membahas transparansi harga antar barang & makanan (siaran pers `www` 9 Okt 2026) dan target terbit sebelum 31 Des (bisnis.com 13 Okt) → **ini tahap konsultasi publik**, bukan aturan baru jadi.
+
+**2. 10817 (Jumat 18 Des 2026, 13:59, Pengumuman) — "Konsultasi Publik RPM tentang Perubahan atas Permen Komdigi Nomor 8 Tahun 2025 tentang Layanan Pos Komersial"**
+- Substansi: **penyesuaian masa transisi pemenuhan sarana & prasarana serta wilayah operasi** layanan pos.
+- **Izin usaha baru** (setelah PM 8/2025 berlaku): waktu **paling lambat 3 tahun** sejak izin diperoleh. **Penyelenggara pos eksisting**: batas pemenuhan **paling lambat 14 Mei 2028**.
+- **Konsultasi 7 hari kerja**, email sama (fadl004 / shin008). ⚠️ Tanggal mulai/akhir tidak dicantumkan → inferensi **18–29 Des 2026**.
+- Dasar proses: UU 12/2011 + Kepmen Kominfo **279/2023** (Pedoman Pembentukan Peraturan Menteri).
+
+**3. Siaran pers lain (18 Des):**
+- **10815 (08:00)** — *Anak Kecanduan Gawai, Menkomdigi: Platform Digital Juga Harus Bertanggung Jawab*: Meutya Hafid di **Jaga TUNAS Indonesia, Pos Bloc Medan**; **adiksi = akibat desain/algoritma platform berisiko tinggi**, bukan kesalahan keluarga → **penegasan PP 17/2025 (PP TUNAS)**, bukan aturan baru.
+- **10816 (11:35)** — *Diplomasi Presiden di G20 Buka Peluang Penguatan Ekosistem AI Nasional*: respons atas **Deklarasi Doral (KTT G20 Miami, 14–15 Des 2026)**; prinsip "negara berkembang bukan konsumen teknologi" (rujukan KTT APEC Shenzhen, Nov 2026); rangkaian **Carolina Principles** (G20 Innovation Ministerial, Sep 2026). → diplomasi/penegasan.
+- **10819 (15:20)** — *Sekjen Ismail: Indonesia Harus Naik Kelas dari Pengguna Menjadi Pengembang Teknologi*: HUT ke-33 **MASTEL** (Jakarta, Kamis 17/12); kunci = **R&D + talenta**; keberhasilan infrastruktur diukur dari produktivitas & daya saing, bukan hanya konektivitas.
+- **10820 (19:30)** — *Buka Posko Nasional, Kemkomdigi Pastikan Layanan Telekomunikasi Andal Selama Nataru*: **11 posko nasional 18 Des 2026 – 6 Jan 2027**; proyeksi **127,78 juta orang (44,49%)** bepergian, trafik komunikasi **+14–15%**; operator menyiapkan **1.746 titik prioritas** + **156 unit MBTS**; **gangguan jaringan wajib ditangani maksimal 3 jam** ("kalau bisa 1 jam"); koordinasi **AirNav Indonesia** untuk spektrum penerbangan.
+
+**4. Media-first (TIDAK ada di portal):**
+- **detik 18 Des 22:30 — "Komdigi Minta Masyarakat Waspada Penipuan Digital Saat Nataru"** (Meutya Hafid; aduan diperketat & koordinasi lintas lembaga). Kemungkinan rilis terpisah yang belum terbit di portal → ⚠️ cek id 10821 besok.
+- **PANDI 18 Des 18:14 — Aksara Nusantara disiapkan jadi alamat domain (IDN):** dukungan **Kemenko PMK** lewat **surat tertanggal 1 Desember 2026**; dorongan **standardisasi internasional** + kerja sama lintas kementerian (termasuk Kementerian Kebudayaan). ✅ ≥2 sumber: detik (tag pandi), ANTARA ("PANDI percepat digitalisasi Aksara Nusantara"), Republika ("Domain Internet Kode Negara Beraksara Arab Nusantara"). **Nol item di portal Komdigi & `domain.go.id`** → catat sebagai perkembangan PANDI ⚠️ (bukan aturan).
+
+**Dampak Webuild (ringkas):**
+1. 🚨 **Produk kurir lokal: Permen ongkir WAJIB terbit ≤31 Des 2026.** Struktur produk harus punya tempat untuk: **komponen biaya jasa sesuai pedoman**, **jaminan pendapatan pengemudi**, **kewajiban pelaporan**, **sanksi administratif**. Jangan finalkan model tarif/kurir sebelum Permen terbit — desain dulu **data laporan** (jumlah trip, durasi, jarak, potongan) supaya bisa dilaporkan tanpa rombak sistem.
+2. ⚠️ **Jasa antar barang = "penyelenggara pos"** (PM 8/2025). Izin usaha + kewajiban **sarana/prasarana & wilayah operasi**; eksisting diberi sampai **14 Mei 2028**. Artinya: (a) kalau Webuild mengoperasikan kurir sendiri → **hambatan perizinan nyata**; (b) peluang: **jadi integrator/pendamping** bagi kurir & BUMDes yang belum berizin, atau bermitra dengan penyelenggara pos berizin.
+3. **PP 33/2026 tinggal 28 hari** (berlaku **16 Jan 2027**) — paket "situs desa PDP-ready" makin relevan sebagai penawaran Q1 2027.
+4. **Konsultasi publik = pintu masuk relasi & intelijen regulasi**: kirim masukan singkat (mis. usulan format laporan sederhana untuk platform kecil) → nama Webuild tercatat di proses pembentukan Permen.
+5. **IDN Aksara Nusantara** belum berdampak komersial (adopsi ~0, kendala Universal Acceptance), tapi **pantau katalog domain** sebelum menawarkan ke desa.
+
+**Tidak ada item kritis** yang langsung mengikat hari ini — tapi **tenggat 31 Des 2026 (Permen ongkir)** adalah batas waktu yang memengaruhi keputusan produk kurir.
+
+**Pelajaran baru (dipatch ke skill):** (a) 🚨 **Akamai bisa memblokir curl TOTAL di portal Komdigi (403 "Access Denied" 424–566 byte) walau URL slug** → **pakai browser** untuk probe & baca; jangan simpulkan "0 item/portal mati" dari 403; (b) ✅ **probe id via browser = paling cepat & kebal WAF**: `goto_url` + `page_info()['title']` → hidup = `"🐴 Berita Kini - <judul>"`, mati = `"🐴 Not Found"`, dan URL otomatis redirect ke slug; (c) ⚠️ **hasil `web_search` kini memberi URL portal berbentuk SLUG (tanpa id)** → id tak bisa dibaca dari URL, harus probe; (d) **tenggat Permen ongkir: 31 Des 2026 (Perpres 27/2026 Pasal 27)**.
+
+---
+
 ## Ringkasan Terbaru (18 Des 2026 — Jumat; 2 item portal baru 17 Des (10813–10814); 🚨 domain.go.id: Manajemen DNS + uji coba `.desa.id` target Jan 2027; JDIH 15 hari tanpa produk)
 
 **Cakupan dicek (curl semua, UA Chrome/124, jeda 4 dtk, tanpa WAF block):**

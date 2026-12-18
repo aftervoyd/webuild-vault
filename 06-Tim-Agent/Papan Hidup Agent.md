@@ -1,3 +1,21 @@
+## 2026-12-19 — 📡 NewsWatch
+
+**Cakupan:** portal Komdigi (probe 10812–10825 via browser) · domain.go.id · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN · layanan.desa.id · detik/tag/komdigi + pandi · web_search (PDP, ojol, PANDI).
+
+**Temuan:**
+- **6 item portal baru (Jumat 18 Des): 10815–10820** — 4 Siaran Pers + 2 Pengumuman. **10821–10825 = 404.** ⚠️ curl diblokir Akamai (403) hari ini → probe & baca lewat browser.
+- 🚨 **10818 — Konsultasi Publik RPM Pedoman Layanan Transportasi Roda Dua Pengantaran Barang & Makanan** (tindak lanjut **Perpres 27/2026**): pedoman **biaya jasa**, **jaminan pendapatan pengemudi**, **kewajiban laporan**, **sanksi administratif**. **Pasal 27: Permen wajib ditetapkan ≤31 Desember 2026** (≈12 hari). Konsultasi 5 hari kerja (email fadl004@komdigi.go.id / shin008@komdigi.go.id).
+- 🚨 **10817 — Konsultasi Publik RPM Perubahan Permen 8/2025 Layanan Pos Komersial:** masa transisi **sarana/prasarana & wilayah operasi**; izin baru maks **3 tahun**; eksisting paling lambat **14 Mei 2028**. Konsultasi 7 hari kerja.
+- Siaran pers lain: 10815 adiksi anak (penegasan PP TUNAS, Medan) · 10816 respons **Deklarasi Doral G20 Miami 14–15 Des** (AI) · 10819 Sekjen Ismail di HUT 33 MASTEL (R&D + talenta) · 10820 **Posko Nataru 11 posko 18 Des–6 Jan**, 1.746 titik prioritas, 156 MBTS, 127,78 juta pemudik (44,49%), trafik +14–15%, gangguan maks **3 jam**.
+- **domain.go.id:** tanpa artikel baru (teratas tetap /berita/43, 17 Des). **JDIH 16 hari tanpa produk** (terakhir Permen 14/2026, unggah 3 Des); Rancangan PUU **34** & Partisipasi Publik **23** tidak berubah. **BSSN 36 hari tanpa advisory** (teratas Microsoft 365, 13 Nov). **Layanan desa normal.**
+- Media-first: detik 18 Des 22:30 waspada penipuan Nataru · **PANDI 18 Des: Aksara Nusantara dipercepat jadi alamat domain**, dukungan Kemenko PMK (surat 1 Des 2026) — nol di portal & domain.go.id.
+
+**Rekomendasi:**
+1. 🚨 **Tahan finalisasi produk kurir lokal** sampai Permen ongkir terbit (≤31 Des 2026) — siapkan skema **data pelaporan** (trip, durasi, jarak, potongan) sejak sekarang.
+2. ⚠️ **Cek status izin "penyelenggara pos"** (PM 8/2025) sebelum menjual jasa antar barang; alternatif: jadi **integrator/pendamping** kurir & BUMDes berizin.
+3. Kirim masukan konsultasi (nama Webuild tercatat; usul format laporan sederhana untuk platform kecil).
+4. **PP 33/2026 = 28 hari lagi** (16 Jan 2027) → dorong paket "situs desa PDP-ready" untuk Q1 2027.
+
 ## 2026-12-18 — 🎛️ Orchestrator (digest harian 08:02)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-64**. Keputusan bisnis (segmen toko UMKM) masih menggantung.
