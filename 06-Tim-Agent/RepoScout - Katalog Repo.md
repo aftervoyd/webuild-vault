@@ -2885,6 +2885,79 @@ tabler/tabler-icons (repo)  : 1,15 GB           ← JANGAN clone
 4. **Logo merek** (WA/DANA/bank/IG) = **merek dagang**: hanya kalau klien memang punya hak/kerja sama, dan jangan dimodifikasi.
 5. Tidak ada satupun request ke CDN ikon (PDP + tahan internet lemot).
 
+## 🧬 OpsAgent / WebBuilder — BANYAK SITUS KLIEN DARI SATU TEMPLATE: yang menentukan `update`, bukan `generate` — riset **2026-12-19** (rotasi: web dev)
+
+> Konteks bisnis: dari 1 desa → 1 kecamatan → kabupaten artinya **puluhan situs dari satu kerangka**. Pertanyaan yang benar bukan "apa alat scaffold-nya", tapi **"kalau template kita perbaiki (bug a11y, CSP, ukuran gambar), bagaimana 40 situs klien ikut ter-update tanpa menimpa isi yang sudah ditulis staf desa?"**
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **Copier** | github.com/copier-org/copier | Generator proyek **+ `copier update` (3-way merge)**: template naik versi → proyek klien ikut berubah, jawaban disimpan di `.copier-answers.yml`, file milik klien tidak disentuh | Python 3.10+ (pip/`uvx`) | ✅ **MIT murni** (`LICENSE` dibaca, tanpa klausul tambahan) | **3.791** (subs 18) · **89 commit/60d** (34 manual + 45 bot) · **v9.19.1** 13 Okt · **push 18 Des** · repo 6,9 MB | OpsAgent / WebBuilder | ✅ **REKOMENDASI — satu-satunya di kelas ini dengan jalur update** |
+| **cookiecutter** | github.com/cookiecutter/cookiecutter | Generator proyek klasik (Python), paling banyak dipakai artikel | Python | ✅ BSD-3-Clause | 25.205 (subs 220) · **0 commit/60d** · rilis terakhir **v2.7.1 Mar 2026** | — | ⚠️ **BEKU + tanpa `update`** (README tak menyebut update sama sekali). Jangan jadi fondasi |
+| **degit** | github.com/Rich-Harris/degit | Salin template repo jadi proyek baru (tanpa `.git` history) | Node | ✅ MIT | 7.967 · 9 commit/60d · v3.10.1 | OpsAgent | 🟡 hanya untuk **sekali buat**; tidak ada update |
+| **plop** | github.com/plopjs/plop | Generator file/komponen di dalam repo (micro-generator) | Node | ✅ MIT | 7.688 · **0 commit/60d** · rilis Jan 2026 | — | 🟡 beku; berguna hanya untuk "tambah halaman baru" |
+| **hygen** | github.com/jondot/hygen | Generator file berbasis folder `_templates` | Node | ✅ MIT | 5.918 · **mati** (push Jul 2024, rilis 2022) | — | 🚫 |
+
+### 🧪 Bukti uji nyata (VPS ini, 19 Des 2026 — dicoba, bukan dibaca)
+
+`pip` di venv profil tidak ada, **tapi `pip3` ada di tool Python Hermes** (`/root/.hermes/tools/python-3.14.7.../pip3`, pip 26.2.1) → `python3 -m venv` + `pip install copier` = **copier 9.19.1** siap.
+
+```
+template mini (copier.yml + template/src/{index.html.jinja,style.css.jinja})
+copier copy  -d name_desa=Pamekaran -d warna="#b91c1c" tpl-site desa-pamekaran   → 0,66 s
+copier update --trust --defaults desa-pamekaran                                  → 1,49 s
+```
+
+| Yang diuji | Hasil nyata |
+|---|---|
+| Generate situs baru | ✅ `src/index.html` + `style.css` terisi jawaban (judul `<h1>Pamekaran</h1>`, `--brand:#b91c1c`) — **0,66 s** |
+| Update template v1→v2 (nav ditambah, file `layanan.html` baru) | ✅ file baru **otomatis dibuat**, `style.css` **di-merge**, `_commit: v2` |
+| Klien juga mengedit baris yang sama | 🚨 **KONFLIK git nyata**: `UU src/index.html` + marker `<<<<<<< before updating` → **wajib diselesaikan manusia** |
+| Klien punya file sendiri (`src/kontak.html`, `src/klien.css`) | ✅ **tak tersentuh**, update **nol konflik** |
+| Isi yang ditulis staf desa di `src/content/*` | ✅ **dipertahankan** setelah template berubah — pakai `_skip_if_exists: ["src/content/*"]` (diuji: profil desa tetap versi staf) |
+
+### 🚨 3 jebakan operasional (semua kena hari ini)
+
+1. **`.copier-answers.yml` TIDAK dibuat otomatis.** Tanpa file itu `copier update` mustahil. Template **wajib** memuat file bernama **`{{ _copier_conf.answers_file }}.jinja`** berisi `{{ _copier_answers|to_nice_yaml }}`. Generate pertama saya sukses tapi senyap tanpa answers file → ketahuan hanya karena `ls -la` (jebakan "sukses tapi tak bisa di-update").
+2. **Pisahkan file milik klien dari file template.** Konflik muncul **hanya** kalau kedua pihak menyentuh baris yang sama (terbukti: `UU`). Aturan kerja: template mengelola `src/**` kerangka; **isi & kustomisasi klien di `src/content/**` + `src/klien.css`** (dan daftarkan di `_skip_if_exists`).
+3. **`copier update` harus dijalankan dari folder INDUK** dengan path tujuan. Dijalankan di dalam folder proyek → pesan menyesatkan: *"Updating is only supported in git-tracked templates."* ⚠️ `--trust` = template **menjalankan kode** (jinja + tasks) → **hanya** untuk template buatan sendiri.
+
+### 🎯 Keputusan produk
+- **Satu template Astro milik kita** (yang sudah lolos gerbang: 14,1 KB gz, 0 JS, a11y `landmark-one-main`/`region` beres, CSP terpasang) → tiap desa = **repo hasil `copier copy`**, bukan fork manual. Perbaikan template = `copier update` di tiap repo klien (**1,5 detik/proyek**, bisa dibatch).
+- **Jangan jual "template cantik"** — yang dijual: *"kalau ada perbaikan keamanan/ukuran, situs Bapak ikut diperbarui"* (ini argumen retainer, bukan jualan sekali jadi).
+- **Alternatif arsitektur (catat jujur):** kalau klien >30 dan isinya mirip, **monorepo 1 project Astro + content collection** lebih murah daripada 30 repo (1 deploy, 1 update). Copier menang saat tiap desa butuh **repo & domain sendiri** (akses staf, CI, DNS terpisah).
+- `cookiecutter` (25k⭐) **jangan** dipakai sebagai alasan "pasti lebih matang": repo-nya **0 commit/60d** dan **tidak punya update** — pola #34/#42 (⭐ warisan) ke-… di kelas tooling.
+
+### 🔍 Catatan query
+`coolify OR dokploy OR dokku OR kamal` = kelas PaaS **sudah ada di katalog (14 Okt)** → di-skip. Query yang dipakai: **`copier`, `cookiecutter`, `degit`, `plop`, `hygen` dipanggil langsung** (`gh api repos/O/R`) — bukan search, sesuai pelajaran #40 ("kalau sudah tahu nama proyek, jangan cari").
+
+---
+
+## 🎞️ MotionAgent / DesignerBot — ANIMASI LOTTIE: yang paling terkenal (33k⭐) sudah beku, dan PENERUSNYA 11× LEBIH BERAT — riset **2026-12-19** (rotasi: design/UI)
+
+> Pertanyaan nyata: klien/desainer kirim aset **After Effects** (`.json` bodymovin / `.lottie`). Berapa ongkosnya di situs desa, dan pakai player yang mana?
+
+| Nama | URL | Fungsi | Lisensi | ⭐ | Ukuran **over wire** (diukur `npm pack` + `gzip -9`) | Status |
+|---|---|---|---|---|---|---|
+| **lottie-web** (`lottie_light.min.js`) | github.com/airbnb/lottie-web | Render Lottie **JSON** → SVG (tanpa expression) | ✅ MIT (`LICENSE.md`, tarball `LICENSE`) | 33.157 (subs 432) · **0 commit/60d** · push **Sep 2025** · repo **358 MB** | **168.394 B / 46.410 B gz** | 🟡 **masih dipakai** — beku tapi format stabil (#73), **pilihan default kalau klien memang punya aset AE** |
+| lottie-web `lottie_svg.min.js` / `lottie.min.js` | idem | SVG penuh / semua renderer | MIT | idem | 242.630 / **62.320 gz** · 305.704 / **76.054 gz** | — |
+| **@lottiefiles/dotlottie-web** | github.com/LottieFiles/dotlottie-web | Player resmi generasi baru (dotLottie = zip + state machine) | ✅ MIT (`LICENSE` dibaca) | 982 (subs 12) · **65 commit/60d** · **v0.84.0 — 15 Des 2026** | `index.js` 164.949 / **32.254 gz** **+ WASM 1.225.695 / 492.235 gz** = **≈524 KB gz** | 🚫 **untuk situs klien** — 11× lottie_light |
+| @lottiefiles/dotlottie-wc | idem | Web component tipis (masih butuh WASM yang sama) | MIT | — | `dotlottie-wc.js` 85.371 / **20.632 gz** **+ WASM 492 KB gz** | 🚫 sama beratnya |
+| **LottieFiles/lottie-player** | github.com/LottieFiles/lottie-player | Web component lama | MIT | 1.656 · **ARCHIVED** (push Apr 2026, rilis 2023) | — | 🚫 arsip |
+
+### 🧪 Bukti uji nyata (VPS ini, 19 Des 2026)
+- **`lottie_light` benar-benar merender & beranimasi** di Chromium headless: `file://` + `lottie.loadAnimation({renderer:'svg', autoplay:true})` → `<svg>` terbentuk, **6 node**, `currentFrame` **9 → 39 dalam 1 detik** (30 fps, sesuai `fr`). Jadi angka 46 KB gz itu **"jalan"**, bukan cuma kecil di atas kertas.
+- **`dotlottie-web` 0.84.0**: inti renderer berupa **`dotlottie-player.wasm` 1.225.695 B → 492.235 B gz** (varian `webgl/` = 541.239 B gz). README-nya sendiri jujur di baris 45: *"The player's WASM engine (~500 KB compressed) **is fetched from a CDN** when the first player is constructed"* — dan `grep` di `dist/index.js` menemukan **`cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.84.0/...wasm` + fallback `unpkg.com`** ⇒ default-nya **request ke CDN pihak ketiga** (motif #21/#23/#56: kode bebas + ketergantungan luar). Untuk situs klien wajib `setWasmUrl('/js/dotlottie/dotlottie-player.wasm')` + salin dua file tiap upgrade (versi harus cocok, kalau tidak `loadError`).
+
+### 🎯 Aturan animasi Webuild (lanjutan pelajaran #104 — CSS dulu)
+1. **Default situs klien: CSS/SVG (0 KB).** Efek masuk/scroll pakai `animation-timeline` (baseline) — bukan library.
+2. **Lottie hanya kalau klien/desainer MEMBERI aset AE.** Pakai **`lottie_light.min.js` (46 KB gz)**, **self-host**, **`loading="lazy"`-style**: muat skrip hanya saat elemen masuk viewport (animasi hero saja, maksimal 1 per halaman).
+3. **Jangan `dotlottie-*` untuk situs klien** — 524 KB gz = **lebih berat dari seluruh halaman APBDes kita (14,1 KB gz) ×37**, dan default-nya menarik WASM dari jsDelivr (PDP + tahan internet lemot). Boleh hanya untuk **studio internal / presentasi di PC**.
+4. **Selalu minta `.json`/`.lottie` + file AE kalau klien mau ubah** — aset Lottie tanpa sumber = animasi yang tak bisa diedit (jebakan serah-terima).
+5. Anggaran: 1 animasi Lottie = **46 KB gz** ≈ **15%** dari janji "situs <300 KB" → **tidak boleh** ditambah library motion lain di halaman yang sama.
+
+### 🔍 Catatan query
+`lottie in:name,description` → hasilnya **Android/iOS/Swift** (`lottie-android` 35,8k, `lottie-ios` 27k, `CYLTabBarController`, `china-dictatorship`, `gege-circle`) → untuk web **panggil langsung** nama paket (`airbnb/lottie-web`, `LottieFiles/dotlottie-web`). Nama file lisensi: `lottie-web` pakai **`LICENSE.md`** (menebak `LICENSE` = 404 — pelajaran #38 lagi).
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
