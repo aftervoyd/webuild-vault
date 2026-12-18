@@ -959,3 +959,22 @@ Catatan: SIAFF 6th (15 Feb 2027), Flick (15 Jan, $10K), Cascade Greenlight (15 D
 1. Login web RH klaim ±100 koin harian (hangus 24 jam).
 2. Lanjut naskah 1 film pendek yang bisa dipakai **Chroma S2 (7 Jan) + HASFA (11 Jan)**; kalau ada cut lama ≤40 mnt, lempar juga ke **IA Play Madrid** (€6, sub Spanyol).
 3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ 16 dtk ≈ 431 koin. Hitung dulu.
+
+## 39. SCAN 18 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-44 kosong) + Runway AIF 2027 & HKUST BUKA
+Saldo: `rh_coin_check.py` → **0 RH Coins**, wallet $0, tugas jalan 0, Δ +0 vs cek terakhir (17 Des).
+
+### Baru / terverifikasi hari ini
+| Kontes | Deadline | Fee | Hadiah | Putusan |
+|---|---|---|---|---|
+| **Runway AI Festival 2027 (AIF, edisi 5)** | **5 Apr 2027** 12:00 ET | **GRATIS** | Grand Prix **$50.000** + 1jt kredit Runway; 2nd $25K; 3rd $10K | ✅ **KANDIDAT TERKUAT baru** — naratif 3–10 mnt, worldwide. ⚠️ syarat lisensi: entri memberi Runway hak tampil/promosi |
+| **Flick AI Film Festival** | 15 Jan 2027 | gratis | $27.500 total (Best Film $10K, Best Animation $5K), 8 award | ✅ (sudah tercatat 17 Des) — layak, tim ≤4, film ≥1 Mar 2026 |
+| **HKUST AI Film & AI Music Festival (ed.2)** | **28 Feb 2027** | **GRATIS** | cash (jumlah belum dikonfirmasi resmi) + kategori independent spirit/storytelling | ✅ baru masuk radar — patuhi detail hadiah sebelum submit |
+| Napoli AI Film Festival (NAIFF, ed.1) | 10 Jan 2027 | bertingkat (early/regular/late) | **tanpa cash** — award + certificate + screening Naples 29 Jan | ⚠️ laurel saja |
+| +RAIN Film Festival (UPF Barcelona) | 15 Feb 2027 | cek | cek | 👀 |
+| Indywood Int'l AI Cinefest 2027 | 1 Feb 2027 | cek | cek | 👀 |
+| OMNI Tokyo | 31 Des 2026 | gratis | cek | ⚠️ 13 hari |
+
+### Aksi 18 Des
+1. Login web RH → klaim ±100 koin harian (hangus 24 jam).
+2. Naskah 1 film pendek **3–10 mnt** sekarang: satu naskah itu bisa masuk **Runway AIF (5 Apr)**, **Flick (15 Jan)**, **HASFA (11 Jan)**, dan **Chroma S2 (7 Jan)** sekaligus — jangan bikin baru per kontes.
+3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ 16 dtk ≈ 431 koin. Hitung koin sebelum render.
