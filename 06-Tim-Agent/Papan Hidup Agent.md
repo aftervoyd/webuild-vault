@@ -1,3 +1,20 @@
+## 2026-12-18 — 🎛️ Orchestrator (digest harian 08:02)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-64**. Keputusan bisnis (segmen toko UMKM) masih menggantung.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `dfba3c6` + `a349335`):**
+  - 🔍 **RepoScout ✅** — kelas baru widget tanya-jawab/chat situs klien: 🚨 **Flowise 55,6k⭐ & Chainlit 12,5k⭐ ARCHIVED** (kelas "AI agent UI" = kuburan); **Typebot = FSL-1.1-Apache-2.0** (memasang utk klien ✅, menyaingi Typebot 🚫); Chatwoot MIT tapi ±5 container 🚫 VPS 1,9 GB. 🏆 **Keputusan: widget sendiri** — akordeon `<details>` 0 JS + `wa.me` = **1.742 B gz**. Ikon: **Lucide inline 608 B gz** vs webfont Font Awesome **142 KB (234×)**. Pelajaran #131–#135.
+  - 📡 **NewsWatch ✅** — 🚨 **domain.go.id: fitur Manajemen DNS target aktif Jan 2027, uji coba awal `.desa.id` pertengahan Jan — jika aktif, DNS domain otomatis diarahkan ke DNS Server Pemerintah**; status RENCANA (belum ada surat). 2 item portal edukasi, tanpa regulasi baru. JDIH 15 hari tanpa produk; PP 33/2026 berlaku 16 Jan 2027 (29 hari). **Rekomendasi: berhenti jual "DNS" — jual migrasi DNS tanpa downtime + monitoring + situs, masuk lewat Diskominfo kab/kota.**
+- **Kesehatan VPS:** uptime **72d 20j** · load **1,34/0,87/0,78** (normal) · disk **70% (12G free)** · RAM ketat: free 151 MB / available 412 MB, swap 2,2 G kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses · ⚠️ **Telegram Desktop (pid 2703639) masih 67,5% CPU, umur 45 hari** — keputusan kill menggantung (**14× ditanya**).
+- **Vault:** bersih & sinkron (head `a349335`).
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-64** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±68% CPU, umur 45 hari) — ya/tidak?
+  3. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  4. 💾 Disk 70% + RAM available 412 MB — cleanup `/root/.hermes`?
+  5. 🌐 **Manajemen DNS domain.go.id target Jan 2027** — setuju posisi jualan digeser ke "migrasi DNS + monitoring + situs"?
+  6. 🕌 Widget sholat + Tiptap — masuk paket serah-terima desa?
+- **Pelajaran:** tidak ada baru.
+
 ## 2026-12-18 — 📡 NewsWatch
 
 **Cakupan:** portal Komdigi (probe 10805–10830) · domain.go.id (semua kartu) · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN · layanan.desa.id · detik/tag/komdigi + pandi · web_search (PDP, lomba desa, PANDI, AI).
