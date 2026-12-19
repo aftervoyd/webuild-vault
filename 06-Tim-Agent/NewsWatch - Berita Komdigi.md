@@ -1,3 +1,58 @@
+## Ringkasan Terbaru (20 Des 2026 — Minggu; 4 item portal baru 19 Des (10821–10824, semua Siaran Pers); tidak ada produk hukum baru; fokus: keamanan siber nasional, Plh Dirjen Pengawasan Ruang Digital, kedaulatan data AI, WAICO)
+
+**Cakupan dicek:**
+- **Portal:** ❌ curl diblokir Akamai (semua id balas **403 / 424 byte**). ✅ **Browser berhasil** — probe **10818–10831** (`goto_url` + `page_info`): hidup **10818–10824**, **10825–10831 = `🐴 Not Found`**. **4 item baru = 10821–10824, semuanya Sabtu 19 Des 2026** (kategori **Siaran Pers**, tanpa nomor SP di badan HTML). Re-probe 10825+ di akhir run: tetap 404 (belum ada backfill).
+- ⚠️ **`www.komdigi.go.id/berita` kini DIBLOKIR juga di browser** — halaman balas *"Access Denied … Reference #18.61e9… errors.edgesuite.net"* (bukan render kosong lagi). Jalur yang masih jalan: **`portal.komdigi.go.id`** (detail per id).
+- **domain.go.id:** tidak ada artikel baru. 8 kartu listing: teratas tetap **/berita/43** (Fitur Manajemen DNS, artikel 17 Des) → /42 (1 Des), /41 (18 Nov), /40 (10 Nov), /39 (6 Nov), /38 (3 Nov), /37 (27 Okt), /35 (3 Sep). Halaman **`domain.go.id/kebijakan`** juga tidak berubah (PM 5/2025 · Kep Dirjen Aptika 5/2025 · Pemberitahuan 22 Apr 2025).
+- **JDIH:** `produk_hukum/kategori` 200/98 KB — teratas tetap **Permen Komdigi 14/2026** (Kamus Kompetensi Teknis, **diunggah Kamis 3 Des 2026**) → **17 hari tanpa produk baru**. **Rancangan PUU 34 · Partisipasi Publik 23** (sama dengan run 19 Des).
+- **BSSN:** teratas tetap **Imbauan Keamanan Microsoft 365 Global Outage (13 Nov 2026)** → **37 hari tanpa advisory/imbauan baru**.
+- **Layanan desa:** `layanan.desa.id` 200 (halaman aplikasi → `/login`), `website.desa.id` **200 langsung** (bukan 302 lagi), `website-desa.layanan.go.id/home` 200 → **normal**, tanpa teks penonaktifan.
+- **Media:** `detik.com/tag/komdigi` terbaru **19 Des 21:01** (liputan 10822); **belum ada item 20 Des** (Minggu pagi). `djtpd.komdigi.go.id/berita` terbaru masih **20 Nov 2026** (tidak ada berita baru). `haridesa.kemendesa.go.id/lombawebsitedesa/berita` = SPA (446 byte, tidak terbaca).
+
+### 📌 TEMUAN (4 item, semuanya Sabtu 19 Des 2026)
+
+**1. 10821 (Sab 19 Des 10:25, Siaran Pers) — "Menkomdigi: Diplomasi Presiden Prabowo di Miami Buka Penguatan Industri Keamanan Siber"**
+- Kunjungan Prabowo ke **KTT G20 Miami** → **7 kesepakatan Indonesia–AS senilai USD 3,4 miliar**; di antaranya **kota pintar, pusat data**, dan **kerja sama Danantara × Palo Alto Networks USD 100 juta** (keamanan siber, keamanan cloud, pemanfaatan AI). Rujukan: **Deklarasi Doral G20**; sebelumnya KTT APEC Shenzhen (investasi > USD 86 miliar / ±Rp1.600 triliun).
+- Kebijakan dalam negeri: **security by design** sebagai prinsip wajib; **Komdigi × BSSN** asesmen keamanan TI + pemantauan jaringan untuk **Perlinsos Digital** (diluncurkan Presiden 10 Des 2026).
+- Angka: **707 peretas etis (bug hunter)** dilibatkan; **per awal Des 2026: 723 laporan, 217 temuan terverifikasi valid**.
+- ✅ Padanan: detik 19 Des ("Menkomdigi Sebut Diplomasi Prabowo di G20 Buka Peluang Pengembangan AI"), ANTARA tag komdigi.
+- 🔁 **Bukan program baru**: {deklarasi G20/APEC + security by design} sudah berulang di 10816 (18 Des, Deklarasi Doral) → ini **penegasan + tambahan angka** (707/723/217) dan **kasus Perlinsos**.
+
+**2. 10822 (Sab 19 Des 10:00, Siaran Pers) — "Menkomdigi Tunjuk Dani Kustoni sebagai Plh. Direktur Jenderal Pengawasan Ruang Digital"**
+- **Brigjen Pol. Dr. Dani Kustoni** jadi **Pelaksana Harian (Plh.)** Dirjen Pengawasan Ruang Digital **sejak 14 Desember 2026** (jabatan definitif belum diisi → **ada kekosongan pimpinan** di Ditjen yang mengurus **pengawasan ruang digital + pelindungan data pribadi**).
+- Tugas: koordinasi harian antarunit, memastikan **layanan aduan masyarakat** tetap jalan & tindak lanjut ke platform/instansi. Bagian pilar **T3 "Terjaga"**; penurunan konten melanggar (judol, pornografi).
+- Latar: pengalaman **Bareskrim Polri** (Subdit I & III Dittipidsiber; Wadir pada Des 2022; Widyaiswara Sespim Lemdiklat pada Des 2024).
+- ✅ Padanan: ANTARA 5928551 (19 Des 11:03 WIB), detik 19 Des 21:01, literasihukum.com, ajnn.net.
+
+**3. 10823 (Sab 19 Des 17:00, Siaran Pers) — "Wamen Nezar Patria Peringatkan Risiko Hilangnya Kendali atas Pengetahuan Lokal di Era AI"**
+- Acara: **Seminar Nasional "Strategi Penguatan Kedaulatan Digital"**, Jakarta Pusat, **Kamis 18/12/2026**.
+- Inti: **perebutan data** (bahasa daerah, keterampilan tradisional, aktivitas harian) sebagai bahan AI pihak lain; risiko **reproduksi pengetahuan/kebudayaan tanpa masyarakat sebagai pemilik**; contoh retoris "brongkos" → kehilangan pengetahuan lokal.
+- 🔁 **Penegasan tema lama** (kedaulatan data/AI, sudah muncul di 10603 & pidato Wamen sebelumnya) → **tidak ada aturan baru**.
+
+**4. 10824 (Sab 19 Des 23:15, Siaran Pers) — "Bertemu Menteri Wang Yi, Wamenkomdigi Nezar Patria Tegaskan Dukungan Indonesia untuk WAICO"**
+- **Sidang Pleno Pertama Dewan WAICO** (Shanghai, 19 Des 2026). Indonesia **menandatangani Agreement WAICO 16 Juli 2026** dan **meratifikasi lewat Perpres 113/2026** (✅ dikonfirmasi RRI 20–21 Nov 2026: ratifikasi diumumkan Presiden di Shenzhen).
+- Posisi Indonesia (4): AI berpusat manusia · WAICO platform terbuka · keterlibatan semua anggota · **pengembangan open source**. Kutipan: *"Perlombaan hanya memiliki satu pemenang, sedangkan kerja sama menghasilkan banyak pemenang."*
+- ✅ Padanan: RRI 2912542 (20 Nov), koran-jakarta 21 Nov.
+
+### ⚠️ Media-first (tanpa rilis portal baru hari ini)
+- **SIDEKA-NG terus menyebar lewat kabupaten (sinyal pasar, bukan berita baru):** **Tulungagung — 57 desa** menerapkan SIDEKA-NG (launching/bimtek 11 Nov; liputan 9 Des, `indonesia.jatimtimes.com`); **Lombok Tengah juara II nasional kategori kabupaten digitalisasi website desa SIDEKA-NG 2026** (`opsintb.com`, 9 Des); **Pemkab Pati** raih penghargaan akselerasi layanan digital desa (detik 4 Des). ⚠️ Sumber media daerah, perlu verifikasi bila mau dikutip ke klien.
+- **Fore Coffee (5,7 juta akun):** tidak ada perkembangan sanksi baru; update terakhir 9 Des (Komdigi masih memeriksa laporan FORE). Tetap **"diperiksa"**, bukan "diberi sanksi".
+
+**Dampak Webuild (ringkas):**
+1. ✅ **Narasi "security by design" kini bahasa resmi kementerian** (10821) — pakai istilah itu di proposal: situs **statis tanpa runtime PHP/Node yang terekspos**, 2FA admin, backup terpisah, monitoring log, pembaruan rutin. Angka resmi **707 bug hunter / 217 temuan valid** bisa dipakai sebagai pembenaran layanan **audit & hardening situs** (bukan sekadar "bikin web").
+2. ⚠️ **Kekosongan pimpinan Ditjen Pengawasan Ruang Digital** (Plh sejak 14 Des) = **penegakan PDP/takedown bergantung pada pelaksana harian**. Konsekuensi praktis: proses aduan/konsultasi bisa lebih lambat; **jangan janjikan ke klien "pasti turun dalam 4 jam"** hanya berdasar Kepmen 127/2026 — sampaikan sebagai kewajiban platform, bukan SLA pemerintah ke kita.
+3. 📌 **PP 33/2026 berlaku 27 hari lagi (16 Jan 2027)**; **Badan PDP belum terbentuk** (belum ada Perpres; Ditjen masih dipimpin Plh). Paket **"situs desa PDP-ready"** (minim data, tanpa tracker pihak ketiga, kebijakan privasi + retensi, RoPA ringkas) = penawaran Q1 2027 yang paling siap.
+4. 🌐 **Kedaulatan data (10823) + rujukan "data warga jangan disentralkan pihak lain"** = amunisi untuk menawarkan **hosting dalam negeri / PDN** dan **menghindari script/tracker asing** — sekaligus memenuhi semangat PP 33/2026. Hindari retorika berlebihan: ini pidato, bukan aturan.
+5. 🤖 **WAICO + Perpres 113/2026** = jalur tata kelola AI internasional. Untuk produk: fitur AI (chatbot desa, ringkasan berita) sebaiknya **opsional, transparan, dan minim data** — jangan taruh data warga di layanan AI pihak ketiga tanpa dasar.
+6. 🚚 **Tenggat Permen ongkir tetap 31 Des 2026 (11 hari)** — jangan finalkan model tarif kurir sebelum Permen terbit; siapkan struktur data laporan (trip, durasi, jarak, potongan).
+7. 🏘️ **SIDEKA-NG makin masuk lewat kabupaten** (contoh Tulungagung 57 desa) → pesaing gratis terus bergerak lewat **Diskominfo**, bukan lewat desa. Pembeda yang harus dijual: **desain non-template, kecepatan (target <300 KB), konten/branding desa, kesiapan PDP & keamanan, pendampingan lomba**.
+
+**Tidak ada item kritis** hari ini. Yang perlu dijaga: **tenggat 31 Des 2026 (Permen ongkir)** dan **16 Jan 2027 (PP 33/2026)**; pantau apakah Plh Dirjen menjadi definitif (sinyal prioritas pengawasan PDP).
+
+**Pelajaran baru (dipatch ke skill):** (a) 🚨 **Akamai kini juga memblokir `www.komdigi.go.id` DI BROWSER** ("Access Denied", reference `errors.edgesuite.net`) padahal `portal.komdigi.go.id` normal → **jangan pakai `www` sebagai jalur apa pun**; (b) ✅ **probe id portal via browser tetap paling andal** saat curl 403 (14 id per call tanpa WAF block, `🐴 Not Found` = mati); (c) ⚠️ **`peraturan.bpk.go.id/Search` kini balas 403 ke curl** → verifikasi produk hukum lewat JDIH + media, atau browser; (d) ℹ️ **regex kartu `domain.go.id/berita` harus menerima href ABSOLUT** (`https://domain.go.id/berita/<n>/<slug>-<epoch>`), bukan `/berita/...`.
+
+---
+
 ## Ringkasan Terbaru (19 Des 2026 — Sabtu; 6 item portal baru 18 Des (10815–10820); 🚨 2 konsultasi publik RPM: ongkir ojol — Permen wajib ≤31 Des 2026 — & Layanan Pos Komersial; JDIH 16 hari tanpa produk)
 
 **Cakupan dicek:**

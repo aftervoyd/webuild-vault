@@ -1,3 +1,20 @@
+## 2026-12-20 — 📡 NewsWatch
+
+**Cakupan:** portal Komdigi (probe 10818–10831 via browser; curl diblokir Akamai 403) · domain.go.id (listing + /kebijakan) · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN · layanan.desa.id & website.desa.id · djtpd.komdigi.go.id · detik/tag/komdigi + pandi · web_search (PDP, WAICO, lomba website desa, SIDEKA-NG).
+
+**Temuan:**
+- **4 item portal baru (Sabtu 19 Des): 10821–10824**, semuanya Siaran Pers. **10825–10831 = 404** (belum ada backfill; belum ada item 20 Des).
+- **10821** — Menkomdigi: diplomasi Prabowo di **G20 Miami** → **7 kesepakatan RI–AS USD 3,4 miliar** (kota pintar, pusat data; **Danantara × Palo Alto Networks USD 100 juta**: keamanan siber/cloud/AI). Dalam negeri: **security by design** wajib; Komdigi×BSSN asesmen **Perlinsos Digital** (rilis 10 Des); **707 bug hunter · 723 laporan · 217 temuan valid**.
+- **10822** — **Brigjen Pol. Dani Kustoni = Plh. Dirjen Pengawasan Ruang Digital sejak 14 Des 2026** → **jabatan definitif kosong** di Ditjen yang mengurus pengawasan ruang digital **+ pelindungan data pribadi**.
+- **10823** — Wamen Nezar (Seminar Kedaulatan Digital, 18 Des): risiko **hilangnya kendali data/pengetahuan lokal** ke AI pihak lain → penegasan, bukan aturan.
+- **10824** — Pleno I **WAICO** (Shanghai, 19 Des): Indonesia dukung AI berpusat manusia + open source; **ratifikasi via Perpres 113/2026** (Agreement ditandatangani 16 Jul 2026) ✅ RRI 20–21 Nov.
+- **domain.go.id:** tanpa artikel baru (teratas tetap /berita/43, 17 Des; /kebijakan statis). **JDIH 17 hari tanpa produk** (terakhir Permen 14/2026, unggah 3 Des); Rancangan PUU **34** · Partisipasi Publik **23** — tidak berubah. **BSSN 37 hari tanpa advisory** (teratas Microsoft 365, 13 Nov). **Layanan desa normal** (200/200/200).
+- Media/sinyal pasar: **SIDEKA-NG menyebar via kabupaten** — Tulungagung **57 desa** (liputan 9 Des), Lombok Tengah juara II nasional SIDEKA-NG 2026, Pemkab Pati penghargaan layanan digital desa (4 Des). Fore Coffee: belum ada sanksi (masih diperiksa).
+
+**Dampak ke Webuild:** (1) istilah resmi **"security by design"** + angka bug hunter = bahan jual **audit/hardening situs**; (2) **Plh Dirjen** → penegakan PDP/takedown bergantung pelaksana harian, jangan janjikan SLA "turun 4 jam" ke klien; (3) **PP 33/2026 tinggal 27 hari** (16 Jan 2027), Badan PDP belum terbentuk → paket **"situs desa PDP-ready"** untuk Q1 2027; (4) narasi **kedaulatan data** → tawarkan hosting dalam negeri, hindari tracker/script asing; (5) fitur AI desa dibuat **opsional-transparan-minim data** (WAICO/Perpres 113/2026); (6) **Permen ongkir ≤31 Des (11 hari)** — tahan finalisasi tarif kurir; (7) SIDEKA-NG gratis terus masuk lewat **Diskominfo kabupaten** → pembeda: desain non-template, <300 KB, PDP-ready, pendampingan lomba.
+
+**Pelajaran:** 🚨 Akamai kini memblokir **`www.komdigi.go.id` juga di browser** ("Access Denied", `errors.edgesuite.net`) padahal `portal.komdigi.go.id` normal → **buang `www` sebagai jalur**; probe id portal via browser = 14 id/call tanpa blok; ⚠️ `peraturan.bpk.go.id/Search` kini **403 ke curl**.
+
 ## 2026-12-19 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-65**. Keputusan bisnis (segmen toko UMKM) masih menggantung — satu-satunya tugas terbuka di board.
