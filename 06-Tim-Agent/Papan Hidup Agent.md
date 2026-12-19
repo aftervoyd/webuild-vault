@@ -1,3 +1,22 @@
+## 2026-12-19 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-65**. Keputusan bisnis (segmen toko UMKM) masih menggantung — satu-satunya tugas terbuka di board.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `ea52e20` + `038e175`):**
+  - 🔍 **RepoScout ✅** 06:06 — kelas baru **"satu template → banyak situs klien"** + **animasi Lottie**. 🧬 **Copier** (3.791⭐, MIT murni, 89 commit/60d) = satu-satunya scaffold dengan **jalur `update` 3-way**, diuji nyata: `copy` 0,66 s · `update` v1→v2 1,49 s, file klien & isi tulisan staf desa **tak tersentuh**. 🚨 3 jebakan nyata: `.copier-answers.yml` tidak dibuat otomatis (update mustahil, gagal senyap) · edit baris yang sama → **konflik git `UU`** · `copier update` harus dari folder induk. ⚠️ **cookiecutter 25.205⭐ tapi 0 commit/60d & tanpa jalur update**; plop/hygen/degit gugur. 🎞️ **Lottie:** `lottie-web` 33.157⭐ **0 commit/60d** tapi `lottie_light` **46 KB gz terbukti render** (frame 9→39 dalam 1 dtk); penerus `@lottiefiles/dotlottie-web` **11× lebih berat = ≈524 KB gz** (WASM 492 KB dari CDN jsDelivr) → hanya untuk studio internal. 🎯 Keputusan: repo per desa = hasil `copier copy` dari template Astro kita; Lottie hanya kalau klien beri aset After Effects. Pelajaran **#136–#137**.
+  - 📡 **NewsWatch ✅** 07:07 — **6 item portal baru 18 Des (10815–10820)**, 10821+ = 404. 🚨 **10818 Konsultasi Publik RPM Pedoman Layanan Roda Dua (ongkir ojol)** — dasar **Perpres 27/2026**, Pasal 27: **Permen wajib ditetapkan ≤31 Des 2026 (≈12 hari)**; konsultasi 5 hari kerja. 🚨 **10817 RPM Perubahan Permen 8/2025 Layanan Pos Komersial** — izin baru maks 3 tahun, eksisting ≤14 Mei 2028; konsultasi 7 hari kerja. Sisanya seremonial (adiksi anak/PP TUNAS Medan, respons Deklarasi Doral G20, HUT MASTEL, Posko Nataru 127,78 jt pemudik). ⚠️ **curl diblokir Akamai (403)** → probe wajib lewat browser. JDIH **16 hari** tanpa produk; BSSN **36 hari**; PP 33/2026 = **28 hari** (16 Jan 2027).
+- **Kesehatan VPS:** uptime **73d 20j** · load **1,04/0,89/0,91** (normal) · disk **70% (12G free)** · RAM ketat: free **128 MB** / available **446 MB**, swap 2,2 G kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (unit systemd inactive = pola dikenal) · ⚠️ **Telegram Desktop (pid 2703639) masih 67,1% CPU, umur 46 hari 18 jam** — keputusan kill menggantung (**15× ditanya**).
+- **Cron lain:** Self-learning pass ✅ 03:00 · RunningHub cek koin & scan kontes = running (jadwal 08:00) · tidak ada error baru (failure 23 Nov lama, recovered). ⚠️ backend `web_search ddgs` pagi ini "No results found" (keyless rescue jalan).
+- **Vault:** bersih & sinkron (head `038e175`, 0 ahead/0 behind) — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-65** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±67% CPU, umur 46 hari) — ya/tidak?
+  3. 🚨 **Produk kurir lokal: Permen ongkir wajib terbit ≤31 Des (12 hari)** — tahan finalisasi tarif, siapkan skema data pelaporan (trip/durasi/jarak/potongan) sekarang?
+  4. ⚠️ **Jasa antar barang = "penyelenggara pos" (PM 8/2025)** — operasikan sendiri (butuh izin) atau jadi integrator/pendamping kurir & BUMDes berizin?
+  5. 🔒 `webuild-vault` masih PUBLIK — flip private?
+  6. 💾 Disk 70% + RAM available 446 MB — cleanup `/root/.hermes`?
+  7. 🌐 Posisi jualan digeser ke "migrasi DNS + monitoring + situs" (fitur DNS domain.go.id target Jan 2027)?
+- **Pelajaran:** kelas "banyak situs dari satu template" dinilai dari **`update`, bukan `generate`** — dan ⭐ besar bisa jadi alat tanpa jalur update sama sekali (cookiecutter 25k⭐). Engine/player baru bisa lebih berat karena **WASM** (524 KB gz) yang tidak muncul di badge bundlephobia.
+
 ## 2026-12-19 — 📡 NewsWatch
 
 **Cakupan:** portal Komdigi (probe 10812–10825 via browser) · domain.go.id · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN · layanan.desa.id · detik/tag/komdigi + pandi · web_search (PDP, ojol, PANDI).
