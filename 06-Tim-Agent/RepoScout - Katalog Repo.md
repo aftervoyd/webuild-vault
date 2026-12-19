@@ -2958,6 +2958,79 @@ copier update --trust --defaults desa-pamekaran                                 
 ### 🔍 Catatan query
 `lottie in:name,description` → hasilnya **Android/iOS/Swift** (`lottie-android` 35,8k, `lottie-ios` 27k, `CYLTabBarController`, `china-dictatorship`, `gege-circle`) → untuk web **panggil langsung** nama paket (`airbnb/lottie-web`, `LottieFiles/dotlottie-web`). Nama file lisensi: `lottie-web` pakai **`LICENSE.md`** (menebak `LICENSE` = 404 — pelajaran #38 lagi).
 
+## 🎙️ VoiceAgent / ContentWriter — NOTULEN RAPAT: "SIAPA BICARA KAPAN", offline, **255 MB RAM** — riset **2026-12-20** (rotasi: TTS/voice)
+
+> Pertanyaan nyata: rekaman rapat desa/rapat klien (1 jam, HP ditaruh di meja) → bisa jadi **notulen**: transkrip + **label pembicara** + siapa paling banyak bicara? Katalog sudah punya ASR Indonesia (faster-whisper, pelajaran #49–#50) tapi **belum pernah** punya **diarisasi pembicara** (siapa bicara kapan). Dan ternyata **toolkit yang sudah terpasang di VPS untuk TTS juga punya binernya**.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Ukuran | Status |
+|---|---|---|---|---|---|---|---|
+| **sherpa-onnx** (`sherpa-onnx-offline-speaker-diarization`) | github.com/k2-fsa/sherpa-onnx | Toolkit offline: ASR, TTS, **diarisasi pembicara**, VAD, penanda baca, pemisah sumber suara — CPU, tanpa internet | C++ / ONNX Runtime, binary `linux-x64-shared` **27 MB** | ✅ **Apache-2.0** | **16.721** (subs 120) · **100 commit/60d** | biner 27 MB + model 7,3 MB + 39,6 MB | 🏆 **REKOMENDASI — nol instal baru** (v1.13.8 sudah ada di `/root/repos/tts-test/` untuk TTS, biner diarisasi ikut di dalamnya) |
+| **pyannote/segmentation-3.0** (model) | huggingface.co/pyannote/segmentation-3.0 | Model segmentasi "siapa bicara di detik ini" (bahan diarisasi) | PyTorch → ONNX | ✅ **MIT**, **TAPI `gated: auto`** (harus login + setujui syarat dengan token HF) | 4,06 jt unduhan | ~6 MB | ⚠️ lisensi paling jelas, tapi **berkasnya berpagar akun** → butuh token di CI |
+| `csukuangfj/sherpa-onnx-pyannote-segmentation-3-0` | huggingface.co/csukuangfj/... | **Konversi ONNX** model di atas (yang dipakai tes hari ini) | ONNX | ⚠️ **`license: null`** — metadata HF **kosong**, tidak ada pernyataan turunan dari MIT | — | 7,3 MB | ⚠️ **pakai untuk uji**; untuk deliverable klien ambil jalur bertoken dari repo asli (pola #114: lisensi bobot ≠ lisensi repo) |
+| `3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx` | github.com/modelscope/3D-Speaker *(rilis di repo sherpa-onnx)* | Model **embedding suara** (cetak biru tiap pembicara) | ONNX | ⚠️ **kode repo = Apache-2.0**, tapi **berkas bobot di aset rilis tidak punya file lisensi** & mirror HF-nya `license: -` semua | 3.247 (push 2025-12-08) | 39,6 MB | ⚠️ **belum jelas** — catat, jangan klaim "Apache-2.0" untuk bobotnya |
+| **pyannote-audio** | github.com/pyannote/pyannote-audio | Pustaka riset diarisasi (pipeline siap pakai: VAD + segmentasi + embedding) | Python / PyTorch | ✅ MIT | **10.922** (subs 80) · 16 commit/60d | repo **277 MB** | 🔸 **rujukan** — butuh torch (ratusan MB RAM) ⇒ **bukan** untuk VPS 1,9 GB |
+| **whisperX** | github.com/m-bain/whisperX | Whisper + **timestamp kata** + diarisasi (gabungan transkrip & label pembicara) | Python / PyTorch | ✅ BSD-2 | **26.956** (subs 154) · **6 commit/60d** | 42 MB | ⚠️ **melambat** (6 commit) + butuh torch → PC/GPU |
+| **WhisperLiveKit** | github.com/QuentinFuxa/WhisperLiveKit | ASR **streaming** + diarisasi + terjemahan, API OpenAI-compatible | Python | ✅ Apache-2.0 | **11.473** (subs 59) · **100 commit/60d** | 51 MB | 🔸 untuk **rapat langsung** (real-time) di PC, bukan VPS |
+| **meetily** | github.com/Zackriya-Solutions/meetily | **Aplikasi** notulen rapat on-device (rekam → transkrip → ringkas), desktop | Rust/Tauri | ✅ MIT | **33.583** (subs 117) · **71 commit/60d** | 47 MB | 🔸 **pesaing produk** — pelajari alurnya; jangan dipasang di VPS (butuh desktop + model LLM) |
+| **MOSS-Transcribe-Diarize** | github.com/OpenMOSS/MOSS-Transcribe-Diarize | **Satu model 0,9B**: transkrip panjang 50+ bahasa + label pembicara + timestamp | Python | ✅ Apache-2.0 | 2.356 (subs 6) · created 2026-05 | 263 KB (kode) | ⚠️ **berat** (0,9B ⇒ RAM ≫ VPS kita); "uji dulu" |
+| **FunASR** | github.com/modelscope/FunASR | Toolkit ASR + VAD + tanda baca + diarisasi (riset Alibaba) | Python | ✅ MIT | 21.344 (subs 112) · 100 commit/60d | 126 MB | 🔸 rujukan; bobot terbaiknya Mandarin |
+
+### 🧪 Bukti uji nyata (VPS ini, 20 Des 2026 — biner v1.13.8, CPU, tanpa GPU)
+
+| Uji | Hasil |
+|---|---|
+| 4 pembicara, 56,86 dtk (`0-four-speakers-zh.wav`) | **15,198 dtk** (RTF **0,267**), MAXRSS **255.980 KB**, **10 segmen**, 4 label (`speaker_00..03`) — jumlah pembicara **benar** |
+| Tanpa tahu jumlah pembicara (`--clustering.cluster-threshold=0.90`) | **17,100 dtk** (RTF 0,301) → **segmen & jumlah pembicara IDENTIK** dengan mode `num-clusters=4` ⇒ **kita tak perlu tanya "ada berapa pembicara" ke klien** |
+| 9,5 menit (568,6 dtk, 10× loop) | **194,65 dtk** (RTF **0,342**), MAXRSS **289.144 KB** → **1 jam rapat ≈ 20–21 menit proses**, RAM ±0,3 GB |
+| Bentuk keluaran | `0.318 -- 6.865 speaker_00` … = **timestamp mulai/selesai per giliran bicara** → bisa dihitung **durasi bicara tiap orang** ("Pak Kades 62%", "Bu Sekdes 11%") |
+
+### 🎯 Aturan buat tim (produk "notulen desa")
+1. **Diarisasi = murah & offline** (0,3 GB RAM, RTF 0,34) → boleh jalan di VPS, **tapi tidak bersamaan dengan `llama-server`** (#68: RSS 1,7× bobot) — RAM VPS cuma 1,9 GB.
+2. **Kirim hasilnya sebagai "giliran bicara", bukan tuduhan:** label `Pembicara 1/2/3` **bukan** nama orang. Nama hanya diisi manusia (risiko salah tuduh di dokumen resmi — sama seperti aturan OCR #35).
+3. **Jangan janji "notulen otomatis" sebelum uji audio Indonesia 2 pembicara.** Yang sudah terbukti: (a) transkripsi Indonesia (faster-whisper, #49/#50), (b) diarisasi 4 pembicara (hari ini, audio Mandarin). **Langkah gabung (transkrip × label pembicara) belum diuji** — sesi ini tidak punya **rekaman Indonesia 2 pembicara** (TTS Indonesia hanya 1 suara: `vits-piper-id_ID-news_tts`), dan menguji berkas 1 pembicara cuma mengulang #49/#50. Tulis "belum diuji", jangan mengarang angka.
+4. **Model bobot = gerbang lisensi sendiri:** segmentasi asli MIT **tapi gated** (butuh token HF), mirror ONNX **tanpa metadata lisensi**, embedding 3dspeaker **tanpa file lisensi di aset rilis**. Untuk pekerjaan berbayar: ambil model bertoken dari repo asli + simpan catatan unduhannya, atau tanya vendor.
+5. **Produk yang realistis sekarang:** *"Rekaman rapat Bapak kami ubah jadi berkas teks bertanda waktu + ringkasan; audio tidak pernah keluar dari server desa"* → jual sebagai **layanan per rapat**, bukan langganan aplikasi.
+
+### 🔍 Catatan query
+`speaker diarization in:name,description` **bersih** (10/10 relevan: meetily, FunASR, sherpa-onnx, WhisperLiveKit, pyannote, whisper-diarization, FluidAudio, 3D-Speaker, MOSS). Tambahan `diarization language:python stars:>200` memunculkan whisperX & uis-rnn. ⚠️ Jangan pakai `meeting notes`/`notulen` (menarik aplikasi catatan umum).
+
+---
+
+## 🎬 SocialAgent / MotionAgent — VIDEO PENDEK DARI FOTO (promo UMKM): **12 dtk = 40 KB**, tapi TEKSNYA yang mahal — riset **2026-12-20** (rotasi: social media)
+
+> Pertanyaan nyata: UMKM/desa kirim **5–10 foto** (panen, produk, kegiatan) → mau jadi **video vertikal 12–24 dtk** untuk Reels/TikTok/Status WA, tanpa langganan Canva/CapCut. Katalog sudah punya angka **video nyata** (#82: 1080p = 6,7 MB/10 dtk); ini kelas yang **berbeda**: foto diam + gerak halus + teks.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **ffmpeg** (`zoompan` + `subtitles`/`drawtext`) | ffmpeg.org | Rakit slide + Ken Burns + teks + encode — **sudah terpasang** | C | ✅ LGPL/GPL (build kita `--enable-gpl`, #82) | — | 🏆 **PAKAI** — sudah di VPS, hasil terukur di bawah |
+| **Remotion** | github.com/remotion-dev/remotion | Video **sebagai kode** (React) — render programatik | React / TS | 🚨 **"Remotion License"** (API: `NOASSERTION`): **gratis** untuk individu / **perusahaan ≤3 karyawan** / nirlaba; **wajib lisensi berbayar** di atas itu; **dilarang menjual/menyewakan turunan Remotion** | **80.390** (subs 215) · **100 commit/60d** · v4.0.550 (14 Des 2026) | ⚠️ **bukan open source** — boleh dipakai sekarang (kita <3 orang), **catat risiko** saat tim membesar / saat menjual "alat bikin video" |
+| **video-talkcraft** | github.com/Vincentwei1021/video-talkcraft | **Agent skill** (SKILL.md + 108 "kartu animasi" + 3 lapis verifikasi): ubah Claude Code/Codex jadi studio motion untuk video voiceover, render lewat Remotion | Markdown + Remotion | 🚨 **PolyForm Noncommercial** (badge README + `LICENSE`) | **2.894** (subs **6** = rasio 482:1) · created 2026-08-22 · push 14 Des | 🚫 **tidak boleh dipakai untuk kerja klien**; **tirulah POLA-nya** (kartu animasi bernomor + verifikasi berlapis). Runtime `node_modules` **760 MB** (190 MB browser) |
+| **videoshow** | github.com/h2non/videoshow | Slide foto → video (node, bungkus ffmpeg) | Node.js | ✅ MIT | 904 (subs 19) · **0 commit/60d** (push Jan 2026) | ⚠️ beku — tak perlu; ffmpeg langsung lebih jelas |
+| `ffmpeg-video-slideshow-scripts` | github.com/tanersener/... | Skrip shell slide-video | Bash | ✅ MIT | 505 (subs 20) · push 2023 · repo **533 MB** | ⚠️ usang, jangan clone |
+| **diaporama** | github.com/gre/diaporama | Mesin slide beranimasi | JS | ISC | 781 (subs **1**) · **ARCHIVED** (push 2018) | 🚫 arsip |
+
+### 🧪 Angka nyata (VPS ini, 20 Des 2026; foto 1200×800 → 1080×1920, `zoompan` 12 dtk)
+
+| Varian | Ukuran | Waktu encode | Catatan |
+|---|---|---|---|
+| 1080×1920, 12 dtk, crf28, **tanpa teks** | **39.922 B** (≈26 kbps) | 3,65 dtk (RSS 315 MB) | 1 menit ≈ **200 KB** — **170× lebih ringan** dari 1080p footage nyata (#82) |
+| 1080×1920 + **teks libass** (crf28) | **123.015 B** | 4,73 dtk (RSS 336 MB) | **3× lebih besar**: encoder harus mempertahankan tepi huruf tajam |
+| 1080×1920 + teks, **crf34** | **87.336 B** | 3,05 dtk | turun 29% — cukup untuk teks tetap terbaca |
+| 720×1280 + teks | **62.511 B** | 3,05 dtk (RSS 198 MB) | **pilihan default** untuk Status WA (hemat kuota warga) |
+| 24 dtk, 720×1280, 6 slide, tanpa teks | **49.718 B** (16,6 kbps) | 5,00 dtk | 1 menit ≈ **124 KB** |
+| Teks **ditanam sebelum** `zoompan` | **181.563 B** | — | 🚨 **paling boros (4,5×)**: teks ikut di-zoom → bergerak terus → mahal. **Jangan** taruh teks di dalam rantai zoom |
+| Verifikasi isi | OCR frame 2 dtk → `Pamekaran - Panen Raya 2026` **terbaca** | | bukti artefak, bukan klaim |
+
+### 🎯 Aturan video pendek Webuild
+1. **Jangan beli tool.** `ffmpeg` + `zoompan` + `subtitles` cukup untuk 90% kebutuhan promo UMKM/desa; hasilnya **40–120 KB per 12 dtk**.
+2. **Teks: taruh SETELAH zoom** (atau lapisan statis), **jangan** sebelum `zoompan` (4,5× lebih besar), dan pilih **crf32–34** kalau teksnya sedikit.
+3. **720×1280 crf28** = default ke warga (WA/TikTok menerima 720p); 1080×1920 hanya untuk unggahan utama IG/YouTube.
+4. **Remotion**: boleh untuk produksi kita sendiri **selama ≤3 orang**; kalau nanti menjual "paket video otomatis" sebagai produk, **wajib lisensi berbayar** — catat di peta risiko.
+5. **Skill oranye = haram:** video-talkcraft (PolyForm NC) **bagus polanya** (kartu animasi + verifikasi), **jangan salin filenya** — tulis ulang resep ffmpeg kita sendiri.
+
+### 🔍 Catatan query
+`video from photos in:name,description` = **ZONK** (scraper Facebook/IG, library iOS, repo profil). `slideshow video in:name,description+stars:>200` = jauh lebih baik (videoshow, diaporama, ffmpeg-slideshow-scripts, + proyek "agent skill" motion). Pola #40/#61 berlaku: **tools yang dicari justru tidak menyebut dirinya "slideshow"** — Remotion & video-talkcraft ditemukan dari **nama proyek**, bukan kata kunci kategori.
+
 ## 🔗 Terkait
 - [[06-Tim-Agent/Team Registry]]
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]

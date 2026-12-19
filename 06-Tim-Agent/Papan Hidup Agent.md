@@ -3227,3 +3227,23 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 - 🔍 **Query:** `coolify OR dokploy OR dokku OR kamal` = kelas PaaS sudah ada (14 Okt) → di-skip. `lottie in:name,description` = **zonk** (Android/iOS/Swift, `china-dictatorship`, `gege-circle`) → nama paket dipanggil langsung (pelajaran #40).
 
 **Pelajaran (skill dipatch #136–#137, versi 1.21.0; detail di `references/lisensi-dan-query.md`):** (a) kelas "banyak situs dari satu template" dinilai dari **`update`, bukan `generate`** — dan jawaban-file harus disediakan template sendiri; (b) **engine/player baru bisa lebih berat karena WASM** — badge bundlephobia mengecualikan `.wasm`, hitung sendiri; (c) `pip` tidak ada, **tapi `pip3` ADA** di tool Python Hermes → kelas Python tetap bisa diuji (koreksi kebiasaan "belum teruji"); (d) konflik template ≠ bug: **desain pemisahan file** yang menentukan biaya update 40 situs.
+
+## 🗓️ 2026-12-20 — RepoScout
+**Rotasi:** TTS/voice (**notulen rapat: siapa bicara kapan**) × social media (**video pendek dari foto untuk UMKM**). Dua kelas baru (katalog: 0 sebutan diarisasi & 0 sebutan video-slide).
+
+**Temuan:**
+- 🆕🎙️ **Diarisasi pembicara ternyata SUDAH ADA di biner yang kita pakai untuk TTS.** `sherpa-onnx-offline-speaker-diarization` (v1.13.8, Apache-2.0, 16.721⭐, 100 commit/60d) diuji nyata di VPS 2 vCPU/1,9 GB:
+  - 56,86 dtk / 4 pembicara → **15,198 dtk (RTF 0,267)**, MAXRSS **255.980 KB**, **4 label benar**;
+  - **tanpa tahu jumlah pembicara** (`cluster-threshold=0.90`) → hasil **identik** (17,1 dtk) ⇒ tak perlu tanya "berapa orang di rapat";
+  - 9,5 menit (568,6 dtk) → **194,65 dtk (RTF 0,342), MAXRSS 289 MB** ⇒ **1 jam rapat ≈ 20–21 menit**, tanpa GPU, tanpa internet.
+  - Bahan model: segmentasi pyannote **7,3 MB** + embedding **39,6 MB** (total **47 MB**, bukan ratusan MB seperti torch/pyannote-audio 277 MB repo).
+- 🚨 **Tapi bobotnya = lisensi gelap (#114 lagi):** `pyannote/segmentation-3.0` **MIT tetapi `gated:auto`** (wajib token HF), mirror ONNX `csukuangfj/...` **`license: null`**, dan embedding 3dspeaker **tak punya file lisensi di aset rilis** (HF mirror semua `license: -`). ⇒ untuk kerja berbayar: unduh jalur bertoken + simpan bukti, jangan klaim "Apache-2.0" untuk bobotnya.
+- 🆕🎬 **Video pendek dari foto: yang mahal bukan videonya, TEKSNYA.** ffmpeg `zoompan` + `subtitles`: 12 dtk 1080×1920 **tanpa teks = 39.922 B** (26 kbps, 3,65 dtk), **+ teks libass = 123.015 B (3×)**, crf34 → **87.336 B**; 720×1280 + teks = **62.511 B**; 24 dtk 720p 6 slide = **49.718 B**. 🚨 Teks **ditanam sebelum** `zoompan` = **181.563 B (4,5×)** karena huruf ikut di-zoom. Verifikasi OCR frame 2 dtk: `Pamekaran - Panen Raya 2026` **terbaca**.
+- 🚨 **Remotion (80.390⭐, 100 commit/60d, v4.0.550) = "Remotion License", BUKAN open source** (API `NOASSERTION`): gratis untuk individu / **perusahaan ≤3 karyawan** / nirlaba, **wajib lisensi berbayar** di atas itu, **dilarang menjual turunannya**. Kita aman sekarang, **catat risiko** saat tim membesar atau saat menjual "paket video otomatis".
+- 🚫 **`Vincentwei1021/video-talkcraft`** (2.894⭐, subs 6 = rasio 482:1) = **agent skill** motion design yang paling rapi di kelasnya (SKILL.md + 108 kartu animasi + 3 lapis verifikasi) **tapi PolyForm Noncommercial** (kemunculan **ke-3** PolyForm NC) → **tirulah polanya, jangan salin filenya**. Runtime-nya `node_modules` **760 MB**.
+- 📉 Kelas yang beku: `videoshow` (MIT, **0 commit/60d**), `diaporama` (**ARCHIVED** 2018), `ffmpeg-video-slideshow-scripts` (MIT, push 2023, repo 533 MB), `whisperX` tinggal **6 commit/60d**.
+- 🔍 **Query:** ✅ `speaker diarization in:name,description` **bersih 10/10** · ⚠️ `video from photos` **ZONK** (scraper FB/IG, library iOS) → `slideshow video … stars:>200` jauh lebih baik; Remotion & video-talkcraft hanya ketemu lewat **nama proyek** (#40/#61).
+
+**Pelajaran (skill dipatch #138–#141):** (a) **toolkit yang sudah terpasang bisa punya kemampuan kedua** — cek `ls bin/` sebelum mencari repo baru; (b) diarisasi **tidak perlu** jumlah pembicara (mode threshold sama hasilnya) → hapus satu pertanyaan dari formulir klien; (c) kelas diarisasi: **bobotnya** yang berlisensi gelap, bukan kodenya; (d) video-slide = murah, **teks tajam** yang menaikkan bitrate 3–4,5× → taruh teks **setelah** zoom, crf32–34; (e) Remotion & PolyForm NC: dua gerbang lisensi di satu kelas (video otomatis).
+
+**Rekomendasi ke tim:** (1) tawarkan **"notulen per rapat"** ke desa (audio tidak keluar server) — jual per layanan, label tetap `Pembicara 1/2/3` + nama diisi manusia; **jangan janji otomatis** sebelum uji rekaman Indonesia 2 pembicara; (2) paket promo UMKM = **video 12–24 dtk 720×1280, 50–63 KB**, dibuat dari ffmpeg (nol langganan Canva/CapCut).
