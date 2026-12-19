@@ -978,3 +978,26 @@ Saldo: `rh_coin_check.py` → **0 RH Coins**, wallet $0, tugas jalan 0, Δ +0 vs
 1. Login web RH → klaim ±100 koin harian (hangus 24 jam).
 2. Naskah 1 film pendek **3–10 mnt** sekarang: satu naskah itu bisa masuk **Runway AIF (5 Apr)**, **Flick (15 Jan)**, **HASFA (11 Jan)**, dan **Chroma S2 (7 Jan)** sekaligus — jangan bikin baru per kontes.
 3. ⚠️ TIDAK ADA jam gratis. Qwen-Edit ±49–52 koin/gambar; motion ±16,4 (MiniMax H3) – 26,3 koin/dtk (AI App otz) ⇒ 16 dtk ≈ 431 koin. Hitung koin sebelum render.
+
+## 40. SCAN 19 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-45 kosong) + Dobogó $30K & EU-China gratis
+
+### Saldo (tools/rh_coin_check.py)
+`0 RH Coins · Δ +0 · wallet $0.0000 · tugas jalan 0` — hari ke-45 kosong. Tidak ada perubahan; akun tidak dipakai render.
+
+### Kontes yang BELUM tercatat di §38/§39 (verifikasi aifc.news, list updated Dec 17 2026)
+| Kontes | Hadiah | Deadline | Fee | Layak? |
+|---|---|---|---|---|
+| **Dobogó AI Series Awards 2027** (baru, added 17 Des) | **$30.000 cash** | **30 Des 2026** | Gratis | ⚠️ Hadiah besar & gratis, tapi butuh **pilot episode + sinopsis series**; sisa 11 hari dan koin 0 → hanya layak kalau ada footage lama |
+| **EU–China Film Festival: AI Cinema & Future Storytelling** (added 12 Des) | 18 × €1.000 (total €18.000) | 15 Mar 2027 | **Gratis** | ✅ **PALING COCOK** — AI Short <40 mnt (20 mnt disarankan), microdrama 3–5 episode; 18 kursi juara (9 kategori × China/internasional) |
+| **AIFFNZ — AI Film Festival New Zealand** (ed.1) | NZ$5.000 Grand Prize | 21 Mar 2027 (extended 31 Mar) | NZ$20 early bird (s/d 31 Des) | ⚠️ bayar; tanpa premiere requirement |
+| **AICINEO AI Film Festival** | $25.000 paket | 31 Jul 2027 | $29 | ✗ min. runtime **20 menit** — di luar kapasitas |
+| **ADC 106th AI Filmmaking (CapCut)** | $34.000 cash | 5 Mar 2027 | Gratis | ⚠️ wajib CapCut Video Studio (bukan RunningHub) |
+| **OMNI International AI Film Festival TOKYO 2027** | $3.000 | 1 Jan 2027 | Gratis | ⚠️ 3 hari lagi, skip |
+| NEXMUSE AI Music Video Contest | $15.000 | 28 Des 2026 | belum jelas | ⚠️ 9 hari, skip |
+
+Sudah tercatat & tetap berlaku: Runway AIF 2027 ($140K pool, gratis, 5 Apr 2027) = target utama; HKUST ed.3 (28 Feb 2027, free, pool HKD 30.000+); Flick (15 Jan); Chroma S2 (7 Jan).
+
+### Aksi 19 Des (prioritas)
+1. **Klaim koin harian** (hangus 24 jam) — saldo 0, tidak bisa render apa pun sebelum klaim.
+2. **Tulis 1 naskah 3–10 mnt** (sudah jadi target sejak 18 Des) → dipakai ulang ke **Runway AIF** + **EU–China AI Short** + **Flick**. Naskah = 0 koin.
+3. Jangan render sebelum hitung: gambar Qwen-Edit ±50 koin/gambar, motion ±26 koin/dtk (16 dtk ≈ 431 koin). **Tidak ada jam gratis** — biaya berlaku 24 jam.
