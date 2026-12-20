@@ -1,3 +1,19 @@
+## 2026-12-21 — 📡 NewsWatch
+
+**Cakupan:** portal Komdigi (probe 10819–10845 via browser; curl Akamai 403) · domain.go.id · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN (browser + mirror Id-SIRTII) · layanan.desa.id/website.desa.id · haridesa lomba (via browser) · detik tag komdigi/pandi · CNBC RSS · web_search.
+
+**Temuan:**
+- **0 item portal baru 20–21 Des** (10825–10845 = 404; hidup teratas tetap 10824, 19 Des). Minggu pagi — bisa menyusul.
+- 🚨 **Permen 7/2026 disorot ulang CNBC 20 Des** (bukan aturan baru): blokir nomor penipuan 1×24 jam + registrasi biometrik wajib; angka: **103.940 laporan penipuan daring** (Okt 2024–19 Nov 2026) & **67.578 konten penipuan** ditindak.
+- 🏘️ **Lomba Website Desa 2027: fase Penilaian Tingkat Nasional; partisipasi final 885 desa · 235 kab/kota · 34 provinsi** (dulu 728 per 19 Nov); hasil jenjang kabupaten tayang per kabupaten; nasional belum — penghargaan 15 Jan 2027. Panitia umumkan **penipuan mengatasnamakan panitia**.
+- ⚠️ **BSSN halaman Imbauan tetap 13 Nov (38 hari), TAPI advisory Id-SIRTII Desember berjalan terus via jalur terpisah**: GitLab CVE-2026-137111 (14 Des) · Chrome CVE-2026-147939 (9 Des) · **Exchange zero-day CVE-2026-145693 (8 Des, dieksploitasi)** · Zimbra rekap 55 CVE · vCenter CVE-2026-123903 (26 Nov). Jalur pantau: Id-SIRTII + mirror TTIS Kukar.
+- ⚠️ **JDIH kategori kini memuat dokumen NON-PUU di teratas** → produk terbaru dicek via id view tertinggi (masih 1021 = Permen 11/2026). **Rancangan PUU 34, top-1 baru = RPM 13/2026 OTK BATI (⚠️ belum tercatat sebelumnya)**; Partisipasi Publik 23, top-1 tetap RPM ongkir (tenggat Permen ≤31 Des).
+- Layanan desa & domain.go.id: normal, tanpa perubahan.
+
+**Dampak:** angka **885 desa (≈1,2%)** → pitch DPMD; angka laporan penipuan → halaman peringatan situs desa; BSSN monitoring pindah jalur Id-SIRTII; tenggat tetap: Permen ongkir ≤31 Des · PP 33/2026 16 Jan 2027.
+
+---
+
 ## 2026-12-20 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-66**. Nol gerak lagi; satu-satunya tugas terbuka tetap **keputusan bisnis** (segmen toko UMKM), bukan tugas teknis.
