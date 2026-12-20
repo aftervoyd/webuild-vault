@@ -1001,3 +1001,38 @@ Sudah tercatat & tetap berlaku: Runway AIF 2027 ($140K pool, gratis, 5 Apr 2027)
 1. **Klaim koin harian** (hangus 24 jam) — saldo 0, tidak bisa render apa pun sebelum klaim.
 2. **Tulis 1 naskah 3–10 mnt** (sudah jadi target sejak 18 Des) → dipakai ulang ke **Runway AIF** + **EU–China AI Short** + **Flick**. Naskah = 0 koin.
 3. Jangan render sebelum hitung: gambar Qwen-Edit ±50 koin/gambar, motion ±26 koin/dtk (16 dtk ≈ 431 koin). **Tidak ada jam gratis** — biaya berlaku 24 jam.
+
+## 41. SCAN 20 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-46 kosong) + 🔴 KOREKSI BESAR: Cascade Greenlight MASIH BUKA s/d 19 Jan 2027
+
+### Saldo (tools/rh_coin_check.py)
+`0 RH Coins · Δ +0 · wallet $0.0000 · tugas jalan 0` — hari ke-46 kosong, akun tidak dipakai render.
+
+### 🔴 KOREKSI PALING PENTING — "Cascade Greenlight tutup 15 Des" itu SALAH/BASI
+Diverifikasi langsung dari halaman resmi (`cascadestudio.ai/competition` + `/rules`, 20 Des 2026):
+| Item | Fakta resmi |
+|---|---|
+| Deadline | **19 Januari 2027, 23:59 GST (UTC+4)** — bukan 15 Des |
+| Fee | **GRATIS** (no paid subscription required) |
+| Hadiah | **$100.000 total**: 1st $30.000 + 1,5 jt kredit · 2nd $20.000 + 1 jt · 3rd $10.000 + 500 rb · Fan Favourite $5.000 + 500 rb |
+| Format | Teaser/trailer/pilot **1–5 menit**; SEMUA video wajib digenerate **di dalam Cascade** (aset luar boleh: footage referensi, gambar, musik; edit boleh di luar) |
+| Bahan bakar | **5.000 kredit gratis** dikirim lewat email setelah registrasi (unlock **Seedance 2.5**); top-up berikutnya diskon 50% lalu 20% s/d penutupan |
+| Syarat daftar | Nama, email, **profil LinkedIn**, negara domisili — **Indonesia ADA di daftar negara**; approval manual, prioritas yang punya contoh karya |
+| Submit | Posting publik di IG/TikTok/YouTube/X/LinkedIn + ident Greenlight di awal & akhir + #CascadeGreenlight, lalu isi form (email terdaftar, link post, nama project, sinopsis ±250 karakter, thumbnail) |
+Catatan: playbook §35/§36/§37/§38 menyatakan ini "lewat 15 Des" — itu keliru, entri kami belum pernah dikirim dan pintunya masih terbuka 30 hari lagi.
+
+### Kontes BARU yang belum tercatat
+| Kontes | Hadiah | Deadline | Fee | Syarat kunci | Putusan |
+|---|---|---|---|---|---|
+| **Santa Auditions (Magnific × Kling)** — added 4 Des, `magnific.com/santa-auditions` | **$50.000 cash** ($25K/$15K/$10K) | **25 Des 2026** (5 hari) | Gratis | 15–60 dtk, **wajib Kling 4.0 di dalam Magnific** | ⚠️ hadiah besar tapi tool-locked + kredit Magnific berbayar; realistis hanya kalau mau bayar |
+| Sapporo International AI Film Festival 2027 (ed.1) | **tanpa cash** (trofi + laurel) | 28 Feb 2027 23:59 PT | **$10/film** | 3–15 mnt, 16:9, subtitle Jepang wajib | ✗ bayar & tanpa cash |
+| AZ8 "The Unexpected Gift" | $5.000 cash + kredit Kling | **22 Des 2026** | gratis (kredit AZ8) | wajib produksi di AZ8/Kling, registrasi tutup **10 Des** | ✗ registrasi sudah lewat |
+| Hapeel Greenlight Challenge — added 15 Des | Top 10 dipitch ke distributor (non-cash) | 31 Jan 2027 | **berbayar** | reel ≥60 dtk | ✗ |
+| AIU Kuwait IFF — kategori AI short | tidak dipublikasi | 5 Jan 2027 | cek | via FilmFreeway | 👀 |
+
+Sudah tercatat & tetap berlaku: **Runway AIF 2027** ($50K Grand Prix, gratis, 5 Apr 2027), **Chroma S2** ($450K+, gratis, 7 Jan), **Flick** ($28K, gratis, 15 Jan), **EU–China AI Cinema** (18×€1.000, gratis, 15 Mar), **HKUST ed.3** (HKD 30.000+, gratis, 28 Feb), **Dobogó** ($30K, 30 Des — butuh pilot + sinopsis series), **MetaMorph × TapNow Winter** (£500 + 20.000 Tapies, 30 Des, gratis), **ReelFlix** ($105K, 31 Des, gratis tapi butuh 40+ episode 90 dtk).
+
+### Aksi 20 Des (prioritas)
+1. **Registrasi Cascade Greenlight hari ini** (gratis, LinkedIn + portfolio) → tunggu email **5.000 kredit gratis**. Ini satu-satunya bahan bakar render nyata yang tersisa: RH 0 koin, Cascade membagi kredit.
+2. Klaim **koin harian RH ±100** (hangus 24 jam) — tetap lakukan walau kecil.
+3. Naskah 1 film pendek 3–10 mnt = aset yang dipakai ulang ke **Runway AIF (5 Apr)**, **EU–China (15 Mar)**, **Flick (15 Jan)**, **Chroma S2 (7 Jan)**; teaser 1–5 mnt versi Cascade untuk Greenlight bisa dipotong dari naskah yang sama.
+4. ⚠️ **TIDAK ADA jam gratis.** Semua render RH kena koin 24 jam: Qwen-Edit ±50 koin/gambar, motion ±16,4–26,3 koin/dtk (16 dtk ≈ 431 koin). Hitung dulu sebelum render.
