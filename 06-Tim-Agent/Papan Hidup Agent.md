@@ -3286,3 +3286,17 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 **Pelajaran (skill dipatch #138–#141):** (a) **toolkit yang sudah terpasang bisa punya kemampuan kedua** — cek `ls bin/` sebelum mencari repo baru; (b) diarisasi **tidak perlu** jumlah pembicara (mode threshold sama hasilnya) → hapus satu pertanyaan dari formulir klien; (c) kelas diarisasi: **bobotnya** yang berlisensi gelap, bukan kodenya; (d) video-slide = murah, **teks tajam** yang menaikkan bitrate 3–4,5× → taruh teks **setelah** zoom, crf32–34; (e) Remotion & PolyForm NC: dua gerbang lisensi di satu kelas (video otomatis).
 
 **Rekomendasi ke tim:** (1) tawarkan **"notulen per rapat"** ke desa (audio tidak keluar server) — jual per layanan, label tetap `Pembicara 1/2/3` + nama diisi manusia; **jangan janji otomatis** sebelum uji rekaman Indonesia 2 pembicara; (2) paket promo UMKM = **video 12–24 dtk 720×1280, 50–63 KB**, dibuat dari ffmpeg (nol langganan Canva/CapCut).
+
+## 🗓️ 2026-12-21 — RepoScout
+**Rotasi:** design/UI (**design token dari situs nyata**) × agentic AI (browser agen — semua butuh Chrome → PC user, tak ada kandidat VPS baru). Dua kelas: pelengkap #87 (pipeline token) dan audit alat video-agent.
+
+**Temuan:**
+- 🆕🎨 **`Manavarya09/design-extract` (npm: `designlang`, v7.0.0)** — 5.372⭐, **MIT murni dibaca** dari file LICENSE, **100 commit/60d** (created Apr 2026). Diuji nyata di VPS: `npx designlang install-browser` (Chrome Headless Shell 161, **131,6 MB** ke `~/.cache/ms-playwright`, root OK) → `npx designlang layanan.desa.id -o dl-layanan` = **5,7 dtk → 38 berkas**: DTCG `design-tokens.json` (valid `$value`/`$type`), `figma-variables.json`, `tailwind-v4.css`+config, `variables.css`, motion tokens (framer/gsap/waapi), `AGENT.md` + MCP json, brand html. ⇒ **1 perintah, tanpa API key** untuk menarik design system situs referensi → langsung masuk pipeline token Style Dictionary (#87).
+- ⚠️ Heuristiknya kasar di tempat yang penting: 3 font self-hosted ketemu, tapi **A11y score 0% (1 pasangan)** — audit sungguhan tetap axe (#91). README penuh banner sponsor/proxy berbayar — alatnya lokal, abaikan.
+- 🚨 **`browser-use/video-use`** (32.587⭐, subs 136, **MIT dibaca**) = edit video via coding agent (potong filler, color grade, subtitle) — polanya menarik (SKILL.md + folder `helpers/` + ffmpeg, arsitektur sama dgn skill kita) **tapi 0 commit/60d sejak lahir (push 8 Okt) + tanpa rilis** → pola #94 "beku saat lahir". **Jangan pasang**; nilai ulang kalau commit >0/60d.
+- 📉 Kelas token lain: `figmagic` (861⭐, MIT) tinggal 1 commit/60d, butuh token Figma API; `lukasoppermann/design-tokens` (1.132⭐) 0/60d. DTCG + Style Dictionary (#87) sudah menutup kebutuhan.
+- 🔍 **Query:** ✅ `design+tokens+figma+in:name,description` bersih; `agentic browser …` semua kandidat butuh Chrome → PC user (#79/#119), skip.
+
+**Pelajaran (skill dipatch #142):** (a) alat ekstraktor "dari situs nyata" = sumber hulu token yang paling murah — uji **dengan situs sendiri** (layanan.desa.id), bukan demo vendor; (b) alat browser-based perlu **gerbang install-browser** terpisah — cek beratnya sebelum janji "npx langsung"; (c) skor a11y bawaan ekstraktor ≠ audit (tetap axe); (d) repo 32k⭐ baru bisa **beku sejak hari pertama** — commit-60d tetap gerbang pertama walau MIT.
+
+**Rekomendasi ke tim:** pakai `designlang` (pin versi 7.0.0) saat riset desain situs referensi klien → token → satu sumber untuk situs + email + kartu sosmed. Untuk video-agent, tetap ffmpeg kita (#141) sampai video-use hidup lagi.

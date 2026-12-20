@@ -3036,3 +3036,29 @@ copier update --trust --defaults desa-pamekaran                                 
 - [[03-Proyek/04-Virtual-Office-Visualisasi/README|Proyek 04 — Virtual Office]]
 
 #reposcout #github #katalog
+
+## 🎨 DesignerBot — DESIGN TOKEN dari situs nyata (designlang): CLI 1 perintah + sekali uji — riset **2026-12-21** (rotasi: design/UI + agentic AI)
+
+> Pelengkap jalur token #87 (hulu `designlang`/Dembrandt disebut di sana). Kini diuji nyata: `npx designlang stripe.com` menarik design system situs apa pun → DTCG tokens + Tailwind + Figma variables.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **design-extract (`designlang`)** | github.com/Manavarya09/design-extract | Ekstrak design system situs: DTCG token, Tailwind config, Figma variables, brand book | JS/Node | ✅ **MIT** (dibaca file-nya) | **5.372** (subs 16) · created Apr 2026 · **100 commit/60d** · push 9 Des | 🏆 **PAKAI** — uji nyata di bawah |
+| **figmagic** | github.com/mikaelvesavuori/figmagic | Figma → token + aset, aliran DevOps | TS | ✅ MIT | 861 (subs 11) · 1 commit/60d · push 18 Des | ⚠️ hidup tipis — butuh token Figma API; pakai bila sumbernya Figma, bukan situs |
+| lukasoppermann/design-tokens | github.com/lukasoppermann/design-tokens | Plugin Figma → JSON Style Dictionary | TS | ✅ MIT | 1.132 · **0 commit/60d** (push Feb 2026) | ⚠️ beku; Format DTCG + Style Dictionary (#87) sudah cukup |
+| **video-use** | github.com/browser-use/video-use | Edit video via coding agent (potong filler, color grade, subtitle terbakar) | Python + ffmpeg, SKILL.md | ✅ **MIT** (dibaca) | **32.587** (subs 136) · push 8 Okt · **0 commit/60d** + tanpa rilis | 🚨 **beku saat lahir** — push Oct 2026 lalu senyap; ambil SKILL.md-nya sebagai referensi, jangan pasang |
+
+### 🧪 Uji nyata designlang v7.0.0 (VPS ini, 21 Des 2026 — situs nyata `layanan.desa.id`)
+- Butuh browser: `npx designlang install-browser` unduh **Chrome Headless Shell 161 (131,6 MB)** ke `~/.cache/ms-playwright` → jalan di VPS ini (root OK, shell headless Playwright).
+- `npx designlang layanan.desa.id -o dl-layanan` → **5,7 dtk**, 38 berkas: `design-tokens.json` (**DTCG valid**, `$value`/`$type`, brand #2489cc/#34495e), `figma-variables.json`, `tailwind-v4.css` + `tailwind.config.js`, `variables.css`, motion tokens (framer/gsap/waapi), `AGENT.md` + `MCP` json, brand html.
+- Kualitas heuristik: menemukan 3 font self-hosted + 1 pola gaya, tapi **A11y score 0% (1 pasangan gagal)** — angka a11y-nya kasar, audit sungguhan tetap axe (#91).
+- ⚠️ **README penuh banner sponsor/proxy berbayar** — abaikan; alatnya lokal, tanpa kirim data keluar.
+- ⚠️ output default `-o design-extract-output`; versi npm (v7.0.0) bisa beda dari HEAD repo (100 commit/60d) → **pin versi** di produksi.
+
+### 🎯 Aturan
+1. **Riset desain situs referensi** = 1 perintah: hasil token → masuk pipeline token Webuild (#87) → CSS vars + `@theme` + kartu sosmed satu sumber.
+2. **video-use: jangan pasang** (0 commit/60d sejak lahir = pola #94 satu-gelombang); tapi **polanya bernilai**: SKILL.md + folder `helpers/` + ffmpeg — arsitektur yang sama dengan skill kita sendiri. Kalau nanti hidup lagi (commit >0/60d), nilai ulang.
+3. figmagic hanya bila sumber desain = file Figma (kuota MCP Figma #92 tetap berlaku).
+
+### 🔍 Catatan query
+`design+tokens+figma+in:name,description` = cukup bersih (3 hasil, semua relevan). `agentic browser` = disaring, semua butuh Chrome → PC user (#79/#119), tak ada kandidat VPS baru.
