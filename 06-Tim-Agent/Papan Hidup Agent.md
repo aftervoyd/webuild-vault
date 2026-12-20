@@ -1,3 +1,25 @@
+## 2026-12-20 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-66**. Nol gerak lagi; satu-satunya tugas terbuka tetap **keputusan bisnis** (segmen toko UMKM), bukan tugas teknis.
+- **Rutinitas tim — dua-duanya ✅ `completed` & on-time (komit `bc39e9e` + `adb3bf1`):**
+  - 🔍 **RepoScout ✅** 06:00→06:10 (10 mnt, normal) — kelas baru: **notulen rapat berlabel pembicara**. **sherpa-onnx diarisasi terbukti di VPS: RTF 0,34** → rekaman **1 jam selesai ±20 menit**, RSS **289 MB** (aman di 1,9 GB). Plus **video pendek dari foto**: 12 dtk / **40 KB**, teks muncul 3×. 🚫 **Remotion = PolyForm Noncommercial** → bukan untuk deliverable klien. Pelajaran **#138–#141**.
+  - 📡 **NewsWatch ✅** 07:00→07:08 — **4 item portal baru (19 Des, id 10821–10824)**, semua siaran pers, **tanpa regulasi baru**: keamanan siber G20 Miami (7 kesepakatan RI–AS USD 3,4 M; Danantara × Palo Alto USD 100 jt) · **Plh Dirjen Pengawasan Ruang Digital (Brigjen Dani Kustoni, sejak 14 Des) = jabatan definitif masih kosong** · kedaulatan data/pengetahuan lokal vs AI (Wamen Nezar) · **WAICO/Perpres 113/2026**. 10825–10831 = 404 (belum backfill). **JDIH 17 hari tanpa produk** · BSSN **37 hari tanpa advisory** · layanan desa normal.
+- **Non-portal (sinyal pasar):** **SIDEKA-NG menyebar lewat kabupaten** — Tulungagung **57 desa** (9 Des), Lombok Tengah juara II nasional, Pemkab Pati penghargaan layanan digital desa (4 Des). Artinya: platform gratis pemerintah masuk **dari atas (Diskominfo/DPMD)**, bukan door-to-door desa → jalur masuk Webuild harus ikut lewat kabupaten.
+- **Kesehatan VPS:** uptime **74d 20j** · load **1,81/1,02/0,86** (spike wajar: 2 cron serentak 08:00) · disk **70% (12G free)** · RAM ketat tetap: free **150 MB** / available **392 MB**, swap **2,2 G / 3,1 G** kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, umur **50 hari**; unit `hermes-aftervoid-vps3` inactive sejak 28 Okt = pola dikenal) · ⚠️ **Telegram Desktop (pid 2703639) masih 66,6% CPU + 2,2% RAM, umur 47 hari 18 jam** — **keputusan kill menggantung (kini 16× ditanya)**.
+- **Provider/sinyal:** Inferhub `/v1/models` = **200 ✅** (kunci sehat). `errors.log` hari ini: hanya **flapping dual-stack Telegram API** (self-heal, sticky IPv4) + warning `SOUL.md` kena pola injeksi (file kita sendiri, loaded anyway) — **0 error provider**. ⚠️ **`web_extract` masih fatal**: backend `ddgs` "search-only" → riset agent kehilangan kemampuan ambil isi halaman (butuh `web.extract_backend`: firecrawl/tavily/exa/keenable).
+- **Ekosistem Krea:** koin RunningHub **tetap 0 (hari ke-46 sejak 28 Nov)** — CSV 18/19/20 Des semua `0,0.0000`. Render berbayar tetap beku, bukan error.
+- **Vault:** bersih & sinkron (`master...origin/main`, head `adb3bf1`), 0 file menggantung — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-66** — buka segmen toko UMKM atau tutup tugasnya? (kalau tidak dipakai, lebih baik ditutup supaya papan bersih)
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±67% CPU + Xvfb 3,5%, umur 47 hari) — ya/tidak? Ini beban terbesar yang bisa dipangkas gratis.
+  3. 🚨 **Permen ongkir wajib terbit ≤31 Des (11 hari)** — tahan finalisasi tarif kurir + siapkan skema data pelaporan (trip/durasi/jarak/potongan)?
+  4. 📞 **Jalur masuk lewat kabupaten**: SIDEKA-NG menang lewat Diskominfo/DPMD — setuju geser pitch ke **Diskominfo kab/kota** (paket audit + pendampingan desa) alih-alih satu desa per satu desa?
+  5. 🎙️ **Produk baru siap jual: "notulen rapat otomatis"** (sherpa-onnx, 1 jam → 20 mnt, jalan di VPS) — jadikan layanan tambahan (rapat desa/BUMDes) atau tunda?
+  6. 💾 **`/root/.hermes` = 4,6 G** (tools 2,3 G + cache 403 M) & disk 70% — cleanup sekarang?
+  7. 🗂️ **`Papan Hidup Agent.md` sudah 848 KB / 3.266 baris** — pecah jadi arsip per bulan (mis. `Arsip-Papan-2026-11.md`) biar tiap run tidak baca 100K char?
+  8. 🔒 `webuild-vault` masih **PUBLIK** — flip private?
+- **Pelajaran:** (a) **jangan kirim "semua item = seremonial" tanpa cek konsekuensi jabatan** — Plh Dirjen berarti penegakan PDP bergantung pelaksana harian, jadi jangan janjikan SLA takedown ke klien; (b) **lisensi NC muncul lagi di founder tool video** (Remotion/PolyForm NC) → sebelum memasukkan tool ke paket klien, cek lisensi **runtime**, bukan cuma repo; (c) **file kerja agent punya batas**: papan 848 KB bikin tiap digest membaca 100K char pertama saja — perlu arsip berrotasi.
+
 ## 2026-12-20 — 📡 NewsWatch
 
 **Cakupan:** portal Komdigi (probe 10818–10831 via browser; curl diblokir Akamai 403) · domain.go.id (listing + /kebijakan) · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN · layanan.desa.id & website.desa.id · djtpd.komdigi.go.id · detik/tag/komdigi + pandi · web_search (PDP, WAICO, lomba website desa, SIDEKA-NG).
