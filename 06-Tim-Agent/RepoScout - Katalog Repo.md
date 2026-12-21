@@ -3062,3 +3062,76 @@ copier update --trust --defaults desa-pamekaran                                 
 
 ### 🔍 Catatan query
 `design+tokens+figma+in:name,description` = cukup bersih (3 hasil, semua relevan). `agentic browser` = disaring, semua butuh Chrome → PC user (#79/#119), tak ada kandidat VPS baru.
+
+
+## 🧠 RepoScout/Proyek 2 — "Agen yang menguji dirinya sendiri" (hermes-agent-self-evolution) — riset **2026-12-22** (rotasi: agentic AI)
+
+> Kelas baru: **harness evaluasi skill/prompt** — bukan untuk membangun agen, tapi untuk **membuktikan sebuah perubahan skill tidak menghilangkan pelajaran lama**. Ini menutup celah terbesar kita: 100+ pelajaran RepoScout yang dipatch tanpa uji regresi.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **hermes-agent-self-evolution** | github.com/NousResearch/hermes-agent-self-evolution | Toolkit riset RESMI Nous: evolusi skill/tool-description/system-prompt Hermes + gerbang regresi (DSPy + GEPA), audit dataset, lesson probes, paired permutation test p<0,05 | Python 3.10+ (`dspy[optuna]>=3.5,<4`) | ✅ **MIT** (dibaca: `MIT License / Copyright (c) 2026 Nous Research`) | **6.043** (subs **47**) · created 2026-03-09 · **100 commit/60d** · push **kemarin** · tanpa rilis · repo 1,9 MB | 🏆 **PAKAI (offline terbukti)** — lihat angka di bawah |
+| promptfoo | github.com/promptfoo/promptfoo | Uji prompt/agent/RAG + red-team | TS/Node | ✅ MIT | 28.700 (subs 84) · push kemarin | ⚠️ repo **866 MB** — jangan clone; pakai `npx` kalau perlu |
+| openai/evals | github.com/openai/evals | Framework + registry benchmark LLM | Python | ✅ MIT | 19.977 | ⚠️ umum/benchmark publik, bukan skill kita |
+| future-agi/future-agi | github.com/future-agi/future-agi | Platform eval + observasi agen | Python | (belum dibaca) | 3.734 | ⚠️ platform penuh (berat), belum diuji |
+| openlit | github.com/openlit/openlit | Observability OTel untuk LLM/agen | TS/Python | (belum dibaca) | 3.175 | ⚠️ kelas observability — butuh stack, belum diuji |
+
+### 🧪 Uji nyata di VPS ini (22 Des 2026, Python 3.14.7, venv 4,3 MB → `dspy 3.5.1` terpasang tanpa error)
+| Yang dijalankan | Hasil |
+|---|---|
+| `python -m evolution.core.dataset_builder audit examples/golden-datasets/demo-skill` | **2 train / 1 val / 6 holdout**, entropy kategori 0,8097, 0 near-duplicate, `leakage: []` |
+| `python -m evolution.verification patch-union examples/patch-union/regression.json` | **exit 1**, `hold: true`, `lost: [["reply","size"]]` → dua perbaikan bagus yang digabung tetap bisa **merusak** (balasan melewati batas ukuran) |
+| …`preserved.json` | **exit 0**, `hold: false`, `lost: []` |
+| `python -m evolution.skills.evolve_skill --skill <skill kita> --dry-run` | **Size OK: 99.014/99.014 chars** (batas = ukuran baseline, **bukan** 15.000 mutlak) · `skill_structure` OK · **“No SKILL.probes.jsonl: 4 lesson-like passage(s) are unguarded”** |
+| **Probe tanpa model** (`extractive_responder`, skill RepoScout NYATA) | kandidat **utuh** → `pass`, 4/6 calls · kandidat **lesi** (paragraf anchor dibuang) → **`regression`**, `missing ['rembg'] 2/2 samples`, 6/6 calls ✅ |
+| `python -m pytest -q` (suite repo) | **1081 passed, 16 skipped, 120,3 dtk** di Python 3.14.7 — repo sehat, bukan proyek rapuh |
+
+### 🎯 Aturan & batasan (jujur)
+1. **Probe bisa jalan tanpa model** → gerbang regresi skill **gratis**; ini yang langsung kita pakai. Live GEPA (yang benar-benar *memperbaiki* skill) butuh model: `--eval-model`, `--optimizer-model`, `--api-base http://127.0.0.1:8000/v1` → cocok dengan `llama-server` lokal (#68), **belum diuji** (0,6B bukan kandidat untuk tugas menilai, lihat #68).
+2. **Anchor probe ≤2.000 char dan harus substring verbatim**; `run_probes` menolak jalan tanpa `max_model_calls` (preflight budget).
+3. ⚠️ **Paragraf SKILL.md kita terlalu gemuk**: paragraf yang memuat pelajaran #32–#38 = **5.940 char** dalam SATU blok → lesi satu anchor menghapus 7 pelajaran sekaligus, jadi daya uji gerbang kasar. Kalau mau probes serius: **satu pelajaran = satu paragraf** (baris kosong antar pelajaran).
+4. `--apply` menimpa SKILL.md lokal, **tidak** commit/PR/deploy; default sumber tak disentuh. Untuk skill kita: jalankan di **salinan** dulu, bandingkan `skill.diff` + `metrics.json`.
+5. **Data boundary**: live run mengirim isi contoh ke provider; jangan pakai transkrip klien/NIK sebagai dataset.
+
+### 🔍 Catatan query
+`llm eval in:name,description` = benchmark/framework umum (openai/evals, evalscope) — **tidak** menemukan toolkit yang mengevaluasi *skill agen*. `prompt testing in:name,description` = jailbreak pack & LangGPT (berisik). Yang tepat: **cari nama proyek** (`hermes-agent-self-evolution`) setelah tahu dari ekosistem — pola #40/#72 (ekosistem Hermes = kelas repo sendiri).
+
+## 📤 OpsAgent/WebBuilder — "Klien kirim file besar + arsip dokumen" (copyparty) — riset **2026-12-22** (rotasi: web dev/ops)
+
+> Masalah nyata: foto/video klien dikirim lewat WA → dikompres, pecah, hilang di chat. Butuh **satu halaman upload** di server kita dengan tautan, tanpa langganan WeTransfer/Drive.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **copyparty** (`copyparty-sfx.py`) | github.com/9001/copyparty | File server portabel: upload **resumable** (up2k), dedup, thumbnail, pencarian, share-link sementara, WebDAV/SFTP/FTP/TFTP/SMB, OPDS/RSS | **1 file Python**, nol dep wajib | ✅ **MIT** (dibaca) | **47.706** (subs 133) · created 2019 · **13 commit/60d** · **v1.20.29 (4 Des 2026)** · repo 9,9 MB · sfx **1,2 MB** | 🏆 **PAKAI** — uji nyata di bawah |
+| **dufs** | github.com/sigoden/dufs | File server 1 binary Rust: upload, WebDAV, auth | Rust | ✅ Apache-2.0 | 11.349 (subs 57) · **36 commit/60d** · v0.48.0-rc2 (21 Des) · repo 1,5 MB | ⚠️ **belum diuji** — alternatif paling ringan |
+| **miniserve** | github.com/svenstaro/miniserve | File server 1 binary + upload | Rust | ✅ MIT | 8.263 (subs 46) · 12 commit/60d · rilis **8 Apr 2026** | ⚠️ hidup tipis, belum diuji |
+| **Erugo** | github.com/ErugoOSS/Erugo | File sharing ber-UI (Laravel+Vue): tautan, kedaluwarsa, kuota | PHP/Laravel | ✅ MIT | 1.221 (subs 12) · **100 commit/60d** · v0.5.2 (20 Des) · repo 48 MB | ⚠️ butuh PHP+DB — hanya kalau perlu UI kaya |
+| **timvisee/send** | github.com/timvisee/send | Fork `mozilla/send`: enkripsi di browser, tautan sekali-unduh | Node + Redis + S3 | ✅ MPL-2.0 | 5.988 (subs 30) · **fork: true** (`parent: mozilla/send`) · 20 commit/60d | ⚠️ stack 3 layanan — bukan untuk VPS 1,9 GB |
+| 🚫 **mozilla/send** | github.com/mozilla/send | (aslinya) Firefox Send | — | MPL-2.0 | **13.224** tapi **ARCHIVED** (push 2021-05-21, subs 7) | 🚫 arsip — jangan ikut tutorial lama |
+| 🚫 **filebrowser/filebrowser** | github.com/filebrowser/filebrowser | File manager web 1 binary | Go | ✅ Apache-2.0 | **35.796** (subs 340) tapi **ARCHIVED** (push 31 Jul 2026) | 🚫 arsip — ⭐ besar ≠ hidup (#131 lagi) |
+| 🚫 **stonith404/pingvin-share** | github.com/stonith404/pingvin-share | File sharing "ringan & cantik" | TS | ✅ BSD-2 | 4.637 tapi **ARCHIVED** (push 18 Mei 2026) | 🚫 arsip → penerus fork **smp46/pingvin-share-x** (639⭐, 57 commit/60d, v2.4.0-beta 15 Des) |
+| 🚫 **transfer.zip-web** | github.com/robinkarlberg/transfer.zip-web | Transfer P2P antar browser | JS | 🚫 **AGPL-3.0** | 1.514 (subs 9) · 100 commit/60d | 🚫 lisensi — jangan untuk situs klien |
+| 🚫 YouTransfer | github.com/YouTransfer/YouTransfer | Transfer file self-host | JS | Apache-2.0 | 2.017 · push **2023** | 🚫 beku |
+
+### 🧪 Angka nyata (VPS 2 vCPU/1,9 GB, 22 Des 2026, copyparty v1.20.29)
+| Uji | Hasil |
+|---|---|
+| Unduh `copyparty-sfx.py` (rilis terbaru) | **1.208.903 B** (1,2 MB), jalan di **Python 3.14.7** tanpa pip/dep |
+| Boot → `GET /` 200 | **1,0 dtk** |
+| RAM (RSS) | worker **73–74 MB** + parent 5,4 MB → **±79 MB** |
+| Upload 8 MB (multipart `act=bput`, basic auth) | **HTTP 201**, **27 ms**, ~306 MB/s (loopback) |
+| Round-trip 300 KB | unduh **6 ms**, **sha256 identik** (`4cf4f949fc0091…`) |
+| Upload ganda file sama | dibuat file baru `uji.bin-<ts>-<rand>.bin` → **dedup TIDAK default** (pakai `--dedup`) |
+| **Izin** `-v dir::r:w,admin` | anon upload **403** ✅ · anon baca **200** ✅ · admin upload **201** ✅ |
+| **Izin salah** `-v dir::A` (atau tanpa argumen) | anon upload **201** 🚨 — **semua orang admin** |
+| `POST act=delete` oleh anon | **HTTP 200** tapi file **tetap ada** (9 file sebelum = 9 sesudah) → **kode status bukan bukti aksi** |
+
+### 🎯 Aturan pakai
+1. **Resep intake klien**: `python3 copyparty-sfx.py -p 3923 -a admin:<pass> -v /srv/intake::r:w,admin --no-thumb` → halaman upload + tautan per folder; WebDAV untuk backup dari PC. Sintaks izin = **4 field**: `SRC:DST:PERM_UMUM:user:PERM` (bukan `r,admin:w` — itu **gagal senyap** dan jadi “semua orang boleh upload”).
+2. **Jangan pernah** menjalankan tanpa `-v`/dengan `::A` di server publik — default-nya **anonim bisa menulis**.
+3. **Uji izin dengan efek, bukan status**: cek `ls` folder setelah `POST` (delete anonim balas 200 tanpa menghapus).
+4. Batasi ukuran & tipe di level volume (`--shr`, upload rules) + taruh di belakang TLS; share-link sementara lewat UI (belum diuji otomatis).
+5. Arsip dokumen desa = **copyparty sebagai backend**, bukan filebrowser (arsip) / pingvin (arsip).
+
+### 🔍 Catatan query
+`file transfer self-hosted in:name,description` = 5/10 hasil nyambung (YouTransfer, transfer.zip, Erugo) tapi **yang terbaik tidak muncul** — `copyparty` hanya ketemu setelah **memanggil nama proyek** (#40). `p2p file sharing in:name,description` = zonk (WebRTC demo, config OpenWrt, `china-dictatorship`-style noise). ⇒ kelas ini pakai **nama proyek** (`copyparty`, `dufs`, `miniserve`, `filebrowser`, `pingvin`).
