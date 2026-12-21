@@ -1,4 +1,57 @@
-## Ringkasan Terbaru (21 Des 2026 — Minggu; NOL item portal baru 20–21 Des (10825+ tetap 404); 1 regulasi diefektifkan (Permen 7/2026 blokir nomor 1×24 jam — aturan LAMA, baru disorot ulang); lomba website desa: fase Penilaian Tingkat Nasional, partisipasi final 885 desa)
+## Ringkasan Terbaru (22 Des 2026 — Selasa; 2 item portal baru Senin 21 Des (10825–10826: Nataru & Jaga Layar) · NOL produk hukum baru (19 hari) · halaman Imbauan BSSN 39 hari tapi 2 advisory Id-SIRTII BARU (FortiWeb CVSS 9.8 + Cisco ASA/FTD) · JADWAL lomba desa BERGESER: verifikasi lapangan 4–11 Jan 2027)
+
+**Cakupan dicek:**
+- **Portal:** ❌ curl tetap diblokir Akamai (semua id 403/424 B) → ✅ **browser probe 10819–10840**: hidup **10819–10826**, **10827–10840 = `🐴 Not Found`**. **2 item BARU = 10825 & 10826 (Senin 21 Des, Siaran Pers)**; 10819–10824 sudah dicatat run 20–21 Des. Re-probe akhir run: 10827+ tetap 404 (belum ada backfill).
+- **domain.go.id:** ✅ tidak ada artikel baru — 8 kartu listing tetap /43 (17 Des) → /42 (1 Des) → /41 (18 Nov) → /40 (10 Nov) → /39 (6 Nov) → /38 (3 Nov) → /37 (27 Okt) → /35 (3 Sep). ⚠️ **epoch `/berita/41` berubah ke `1797821476` = 21 Des 09:51 WIB** (dari 18 Des 02:44) — **isi artikel IDENTIK** (9.333.267 konten judol s/d 16 Nov, 80–85% di dalam website) → **konfirmasi ke-3: epoch = re-upload halaman, BUKAN artikel baru**. `domain.go.id/kebijakan` tidak berubah (PM 5/2025 · Kep Dirjen APD 5/2025 · Pemberitahuan 22 Apr 2025).
+- **JDIH:** `produk_hukum/kategori` 200 / 98 KB / 15× "Diunggah pada" — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis), unggah Kamis 3 Des 2026** → **19 hari tanpa produk baru**. ⚠️ **`produk_hukum/view/id/<n>` tanpa slug kini 404** (1019/1020/1021/1024/1025 semua 404, 4.591 B) → detail **wajib** pakai `/produk_hukum/view/id/<n>/t/<slug>` (href diambil dari halaman kategori: 1014…1021 = Kepmen 228/117/103/242/275 & Permen 12/10/11/2026). **Rancangan PUU: 34 dokumen** — ⚠️ **top-1 BERGESER**: #1 *RPM Komdigi 14/2026 Kamus Kompetensi Teknis*, #2 *RPM 13/2026 OTK BATI*, #3 *RPM 9/2026 pelaksanaan PP 17/2025 (TUNAS)*. **Partisipasi Publik: 23** — ⚠️ **top-1 BERGESER** ke *Uji Publik RPM Manajemen Aset TIK SPBE & Pedoman Manajemen Layanan SPBE* (sebelumnya RPM ongkir transportasi roda dua).
+- **BSSN:** halaman `imbauan-keamanan` teratas **tetap Microsoft 365 Global Outage (13 Nov 2026) → 39 hari**. 🚨 **TAPI jalur Id-SIRTII/CC memuat 2 advisory BARU yang tidak ada di halaman itu** (lihat temuan 4).
+- **Layanan desa:** `layanan.desa.id` 200 (halaman aplikasi) · `website.desa.id` **200** → **normal**, tanpa teks penonaktifan.
+- **Media:** `detik.com/tag/komdigi` terbaru **Senin 21 Des 18:08** (belum ada item 22 Des pagi); `detik.com/tag/pandi` terbaru **18 Des 18:14** (aksara Nusantara) → tidak ada berita domain baru.
+
+### 📌 TEMUAN
+
+**1. 🚨 10825 (Senin 21 Des 13:00, Siaran Pers) — "Antisipasi Lonjakan Mobilitas Nataru, Kemkomdigi Perkuat Kesiapan Jaringan Telekomunikasi"**
+- Apel Posko Nataru di **Stasiun Pasar Senen** (21/12); **periode Nataru 18 Des 2026 – 6 Jan 2027**. Angka operasional: **1.750 titik prioritas** penguatan jaringan · **156 unit mobile BTS** · **35 Balmon SFR ID** (pengawasan frekuensi, termasuk keselamatan kereta & penerbangan) · operator diminta siapkan **listrik cadangan** + titik penguatan di wilayah rawan bencana.
+- 🆕 **Target baru: penyelesaian aduan gangguan telekomunikasi maksimal 1 jam** (tahun sebelumnya **3 jam**).
+- ✅ Padanan media: detik 21 Des 13:19 (156 BTS mobile) · 16:15 (listrik cadangan) · 16:46. 🔁 **Lanjutan 10820** ("Buka Posko Nasional", 18–19 Des) → **penegasan + angka operasional**, bukan kebijakan baru.
+
+**2. 10826 (Senin 21 Des 16:45, Siaran Pers) — "Cegah Risiko Kejahatan Digital, Menkomdigi Ajak Keluarga Jaga Layar Anak"**
+- **Monitoring ruang digital 24 jam** selama Nataru (aduan masyarakat + temuan mandiri); kampanye **Jaga Layar**; peran orang tua (waktu layar + konten).
+- Kutipan Meutya ke anak-anak: *"Jangan main sosmed ya … di-stop dulu sampai usia 16 tahun"* → ⚠️ **pernyataan lisan dalam interaksi, BUKAN aturan/regulasi** (jangan dikutip sebagai kebijakan).
+- 🔁 Penegasan tema perlindungan anak (sudah berulang; PP 17/2025 + RPM 9/2026 jadi payungnya).
+
+**3. 💰 Media-first — angka kerugian scam terbaru: >Rp13 triliun & ±500 ribu nomor (ATSI, mengacu OJK)**
+- detik 21 Des 18:08 (*Scam Makin Mengerikan Saat Nataru…*): Menkomdigi minta pengawasan **penipuan, spam, fake BTS**; koordinasi Polri via **Plh Dirjen Pengawasan Ruang Digital Dani Kustoni**.
+- **Direktur Eksekutif ATSI Marwan O. Baasir: kerugian scam >Rp13 triliun, ±500 ribu nomor telepon terlibat** (basis data **OJK**, bukan capaian Komdigi). ⚠️ Periode tidak dirinci di artikel → kutip sebagai **angka asosiasi/lembaga lain**, jangan "kerugian 2026 versi Komdigi".
+- detik 21 Des 12:34: Komdigi minta **platform aktif patroli konten** (kasus pelajar menyerang teman sambil live) — imbauan, bukan aturan baru.
+
+**4. 🚨 KEAMANAN: 2 advisory Id-SIRTII/CC BARU (di luar halaman Imbauan BSSN)**
+- **FortiWeb `CVE-2026-142383`** — *path traversal* di FortiWeb 8.0.2–8.0.5 / 7.6.5–7.6.9, **CVSS 9,8**, patch **8.0.6 (rilis 9 Des 2026)**, **masuk CISA KEV 16 Des 2026 = sudah dieksploitasi**.
+- **Cisco Secure Firewall ASA & FTD `CVE-2026-131524`** — **RCE di VPN web server**, severity maksimum, **dieksploitasi di lapangan**; Cisco menyatakan sudah diperbaiki di rilis *hardening* **September 2026** (publikasi CVE 16 Des).
+- Sumber: `idsirtii.bssn.go.id/publications/advisories/security-advisory-kerentanan-pada-fortiweb-cve-2026-142383` & `…-pada-cisco-cve-2026-131524` (**halaman ADA/200**, tapi **body tidak terender** — SPA, 685 char, cookie gate) + padanan **CVE.org · CISA KEV · cert-europa (2026-028) · CISA/ACSC** → ⚠️ dokumen Id-SIRTII asli belum terbaca penuh, keberadaan & isi teknis dikonfirmasi dari ≥2 sumber independen.
+- Relevansi: **bukan stack Webuild** (kita statis/Astro), tapi **WAF & firewall instansi klien** sering FortiWeb/Cisco → bahan audit & upsell. Mirror TTIS Kukar (`ttis.kukarkab.go.id/berita`) **belum memuat keduanya** (teratas masih GitLab 16 Des).
+
+**5. 🏘️ Lomba Website Desa 2027 — JADWAL DI PORTAL RESMI BERGESER; partisipasi tetap 885 desa**
+- Portal (`haridesa.kemendesa.go.id/lombawebsitedesa`, browser-only): **fase "Penilaian Tingkat Nasional"** · **885 desa · 235 kab/kota · 34 provinsi** (tetap, sama dgn 21 Des) · ⚠️ **Jadwal terbaru: registrasi 2–18 Nov · kab/kota 23–27 Nov · provinsi 30 Nov–4 Des · penilaian nasional 7–11 Des 2026 · VERIFIKASI LAPANGAN 4–11 JANUARI 2027 · penghargaan 15 Jan 2027 (Mojokerto)**.
+- 🚨 **KOREKSI catatan lama:** skill & note sebelumnya menolak jadwal *"verifikasi lapangan 4–11 Jan 2027"* dari `kominfo.ngawikab.go.id` sebagai **salah** (dianggap Juknis = 14–23 Des). **Portal resmi lomba kini menulis 4–11 Jan 2027** → yang benar adalah **jadwal bergeser**; catatan lama perlu dikoreksi (bukan situs kabupaten yang salah).
+- Hasil: `/lombawebsitedesa/hasil` baru memuat jenjang **Kabupaten** (mis. Kab. Bogor: Ciomas Rahayu 92,00 lolos); tab **Provinsi & Nasional belum ada hasil**.
+- ⚠️ Panitia masih mencantumkan peringatan **penipuan mengatasnamakan panitia** di berita lomba.
+
+### Dampak Webuild (ringkas):
+1. 💰 **Angka Rp13 triliun + 500 ribu nomor (ATSI/OJK)** = amunisi paling konkret untuk modul **"Halaman Peringatan Penipuan"** di situs desa (daftar kanal resmi, nomor terverifikasi, imbauan fake BTS) — dan alasan desa butuh **domain & kontak resmi yang jelas** (pembeda dari situs tiruan).
+2. 🚨 **Advisory FortiWeb 9,8 + Cisco ASA/FTD RCE** → tawarkan **audit infrastruktur klien instansi** (WAF/firewall VPN versi & patch) sebagai layanan tambahan; sekaligus pengingat internal: **jangan sewa VPS tanpa maintenance patch** (klaim lama "statis > dinamis" makin kuat).
+3. 🏘️ **Verifikasi lapangan 4–11 Jan 2027** (bukan Des) → jendela pendampingan finalis bergeser ke **Des–Jan**; paket "kesiapan verifikasi lapangan" (bukti dokumen SK tim, konten terbaru, aksesibilitas, kecepatan) masih bisa dijual sepanjang libur Nataru.
+4. ⏱️ **SLA aduan telekomunikasi 1 jam** (10825) = ekspektasi layanan publik makin cepat → situs desa wajib punya **kanal kontak/aduan jelas + jam layanan**.
+5. 📋 **Uji Publik RPM Manajemen Aset TIK SPBE & Manajemen Layanan SPBE** muncul di Partisipasi Publik (top-1) → pantau; ini persis area **SLA & inventaris aset** yang kita tawarkan ke instansi.
+6. 📌 **Tenggat tetap:** Permen ongkir **≤31 Des 2026 (9 hari)** · **PP 33/2026 berlaku 16 Jan 2027 (25 hari)**.
+
+**Tidak ada item kritis baru.** Buat Orchestrator: (a) **jadwal lomba desa bergeser → verifikasi lapangan 4–11 Jan 2027** (ubah rencana pitch Desember); (b) **2 advisory Id-SIRTII baru (FortiWeb CVSS 9,8 · Cisco ASA/FTD RCE)** untuk paket audit klien instansi; (c) **Uji Publik RPM Manajemen Aset/Layanan SPBE** = peluang masukan proposal SLA.
+
+**Pelajaran baru (dipatch ke skill):** (a) 🚨 **`idsirtii.bssn.go.id/publications/advisories/<slug>` = jalur resmi advisory Id-SIRTII, halaman 200 tapi BODY TIDAK TERENDER (SPA/cookie, ±685 char) bahkan di browser** → pastikan keberadaan lewat URL + padanan **CVE.org / CISA KEV / cert-europa**, jangan tulis "tidak ada advisory" hanya karena isi tak terbaca; mirror TTIS Kukar bisa tertinggal beberapa hari. (b) ⚠️ **JDIH `produk_hukum/view/id/<n>` tanpa slug sekarang 404 (4.591 B)** — detail wajib `/produk_hukum/view/id/<n>/t/<slug>`; ambil href dari halaman kategori karena **id tertinggi tidak bisa diprobe langsung**. (c) ⚠️ **Jadwal lomba website desa di portal resmi BISA BERBEDA dari Juknis dan berubah** (verifikasi lapangan kini **4–11 Jan 2027** vs Juknis 14–23 Des) → baca ulang halaman Jadwal tiap run & **koreksi** catatan lama yang menyebut situs kabupaten "salah". (d) ℹ️ **Rancangan PUU (34) & Partisipasi Publik (23) bisa berganti top-1 tanpa perubahan jumlah** → catat top-1 tiap run, bukan hanya N.
+
+---
+
+## Ringkasan Terbaru (21 Des 2026 — Senin; NOL item portal baru 20 Des; 1 regulasi diefektifkan (Permen 7/2026 blokir nomor 1×24 jam — aturan LAMA, baru disorot ulang); lomba website desa: fase Penilaian Tingkat Nasional, partisipasi final 885 desa)
 
 **Cakupan dicek:**
 - **Portal:** curl diblokir Akamai (403/424 B semua id) → ✅ **browser probe 10819–10845**: hidup **10819–10824** (18–19 Des, sudah dicatat run kemarin), **10825–10845 = `🐴 Not Found`** → **0 item baru 20–21 Des** (akhir pekan; Minggu 20 Des belum punya item — bisa menyusul, jangan tutup buku final).

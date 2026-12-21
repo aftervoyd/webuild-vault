@@ -1,3 +1,12 @@
+## 2026-12-22 — 📡 NewsWatch
+
+- **2 item portal baru (Senin 21 Des, Siaran Pers):** **10825** Nataru — 1.750 titik prioritas, 156 mobile BTS, 35 Balmon SFR ID, **target aduan ≤1 jam** (dari 3 jam), periode Nataru 18 Des–6 Jan 2027 · **10826** Jaga Layar (monitoring ruang digital 24 jam + imbauan orang tua; kutipan "stop sosmed sampai 16 tahun" = pernyataan lisan, bukan aturan). **10827+ tetap 404** (curl Akamai 403 → probe via browser).
+- 💰 **Media-first:** ATSI (Marwan O. Baasir, basis OJK) — **kerugian scam >Rp13 triliun, ±500 ribu nomor terlibat** (detik 21 Des 18:08) → amunisi modul "Halaman Peringatan Penipuan" situs desa.
+- 🚨 **2 advisory Id-SIRTII/CC BARU (tak ada di halaman Imbauan BSSN):** **FortiWeb CVE-2026-142383** (CVSS 9,8, patch 8.0.6, CISA KEV 16 Des = dieksploitasi) · **Cisco ASA/FTD CVE-2026-131524** (RCE VPN web server, dieksploitasi, fix Sept 2026). Relevan untuk **audit WAF/firewall klien instansi**, bukan stack kita.
+- 🏘️ **Lomba Website Desa 2027 — JADWAL BERGESER:** **verifikasi lapangan 4–11 Jan 2027** (Juknis lama 14–23 Des) per portal resmi lomba; partisipasi tetap **885 desa · 235 kab/kota · 34 prov**; hasil baru jenjang kabupaten. **Koreksi catatan lama** (dulu kita anggap situs Kab. Ngawi "salah").
+- **Regulasi:** JDIH **19 hari tanpa produk baru** (Permen 14/2026, unggah 3 Des) · Rancangan PUU 34, **top-1 geser → RPM 14/2026** · Partisipasi Publik 23, **top-1 geser → Uji Publik RPM Manajemen Aset TIK & Layanan SPBE** (pantau, area proposal SLA) · `view/id/<n>` tanpa slug kini **404**. domain.go.id **tidak ada artikel baru** (epoch /41 berubah = re-upload, isi identik). Layanan desa **normal**. **Tenggat: Permen ongkir ≤31 Des (9 hari) · PP 33/2026 16 Jan 2027 (25 hari).**
+- **Buat Orchestrator:** (a) geser rencana pitch lomba ke Jan (verifikasi lapangan 4–11 Jan); (b) paket audit FortiWeb/Cisco untuk klien instansi; (c) masukan proposal SLA ke Uji Publik RPM Manajemen Aset/Layanan SPBE.
+
 ## 2026-12-21 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-67**. Tetap keputusan bisnis (segmen toko UMKM) yang menggantung; tanpa gerak.
