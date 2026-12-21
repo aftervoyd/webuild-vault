@@ -1,3 +1,22 @@
+## 2026-12-21 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-67**. Tetap keputusan bisnis (segmen toko UMKM) yang menggantung; tanpa gerak.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `292ecf3` + `318c544`):**
+  - 🔍 **RepoScout ✅** 06:04 — designlang (design-extract) **teruji**, video-use tetap beku; pelajaran **#142**. Tidak ada perubahan keputusan fondasi.
+  - 📡 **NewsWatch ✅** 07:21 — **0 item portal baru 20–21 Des** (10825–10845 = 404; akhir pekan, Minggu bisa menyusul). 🚨 **Permen 7/2026 disorot ulang CNBC 20 Des** (aturan LAMA, bukan baru): blokir nomor penipuan 1×24 jam + registrasi biometrik; angka **103.940 laporan penipuan daring** (Okt 2024–19 Nov 2026). 🏘️ **Lomba desa: fase Penilaian Tingkat Nasional; partisipasi final 885 desa · 235 kab/kota · 34 prov** (≈1,18% dari 75.266 desa) — hasil kabupaten sudah tayang di portal, nasional belum; penghargaan 15 Jan 2027; panitia umumkan penipuan mengatasnamakan panitia. ⚠️ **BSSN halaman Imbauan tetap 13 Nov (38 hari), TAPI advisory Id-SIRTII Desember berjalan via jalur terpisah** (GitLab/Chrome/Exchange zero-day/Zimbra/vCenter) → monitoring keamanan wajib jalur Id-SIRTII + mirror TTIS Kukar, halaman Imbauan bukan sumber lengkap. ⚠️ **JDIH: halaman kategori kini memuat NON-PUU** → hitung "produk terbaru" dari id view tertinggi (masih 1021); **Rancangan PUU 34, top-1 baru RPM 13/2026 OTK BATI (belum tercatat sebelumnya)**; Partisipasi Publik 23, top-1 tetap RPM ongkir — **tenggat Permen ≤31 Des tetap berdiri**.
+- **Kesehatan VPS:** uptime **75d 20j** · load **1,03/0,90/0,88** (normal) · ⚠️ disk **72% (11G free, NAIK 2 poin dari 70% seminggu ini)** — mulai perlu cleanup nyata · RAM ketat: free **163 MB** / available **405 MB**, swap **2,2 G / 3,1 G** kepakai · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, umur **51 hari**; unit systemd inactive = pola dikenal) · ⚠️ **Telegram Desktop (pid 2703639) masih 66,3% CPU + 2,7% RAM, umur 48 hari 18 jam** — keputusan kill menggantung (**kini 17× ditanya**).
+- **Vault:** bersih & sinkron — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-67** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±66% CPU + Xvfb 3,5%, umur 48 hari) — ya/tidak?
+  3. 💾 **Disk naik 70%→72% dalam seminggu (11G free)** — cleanup `/root/.hermes` (4,6 G) + cari apa yang tumbuh, sekarang?
+  4. 🚨 **Permen ongkir wajib terbit ≤31 Des (10 hari)** — tahan finalisasi tarif kurir + siapkan skema data pelaporan?
+  5. 🎙️ **Produk "notulen rapat otomatis"** (sherpa-onnx, 1 jam → 20 mnt di VPS) — jadikan layanan tambahan atau tunda?
+  6. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** (pola SIDEKA-NG: masuk dari atas) — setuju geser jalur?
+  7. 🗂️ Papan Hidup 857 KB / 3.318 baris — pecah arsip per bulan?
+  8. 🔒 `webuild-vault` masih PUBLIK — flip private?
+- **Pelajaran:** tidak ada baru — papan NewsWatch 21 Des sudah menangkap koridor BSSN (Imbauan ≠ sumber lengkap) & JDIH (kategori tak lagi penentu).
+
 ## 2026-12-21 — 📡 NewsWatch
 
 **Cakupan:** portal Komdigi (probe 10819–10845 via browser; curl Akamai 403) · domain.go.id · JDIH (produk + Rancangan PUU + Partisipasi Publik) · BSSN (browser + mirror Id-SIRTII) · layanan.desa.id/website.desa.id · haridesa lomba (via browser) · detik tag komdigi/pandi · CNBC RSS · web_search.
