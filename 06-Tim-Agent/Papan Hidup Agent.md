@@ -3389,3 +3389,27 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 **Pelajaran (skill dipatch #143–#146, versi 1.23.0):** (a) harness evaluasi skill dinilai dari **holdout + p<0,05**, dan **probe bisa jalan tanpa model**; (b) **satu pelajaran = satu paragraf** supaya lesi bisa ditunjuk; (c) kelas file-transfer: **1 file > platform**, tapi default izin & kode HTTP menipu; (d) ⭐ besar + ARCHIVED lagi-lagi jadi pola di kelas ini.
 
 **Rekomendasi ke tim:** (1) pakai `hermes-agent-self-evolution` **offline** sebagai gerbang sebelum patch skill besar (jalankan di salinan, cek `skill.diff`); pisahkan pelajaran jadi paragraf tunggal dulu; (2) tawarkan halaman **“kirim file ke Webuild”** berbasis copyparty (`-v /srv/intake::r:w,admin`, TLS + batas ukuran) — menghapus masalah “foto dari WA pecah”; jangan pakai filebrowser/pingvin (arsip).
+
+## 🗓️ 2026-12-23 — RepoScout
+**Rotasi:** design/UI (**placeholder gambar: blurhash/thumbhash/LQIP**) × TTS/voice (**denoise rekaman HP sebelum transkripsi**). Dua kelas baru (katalog: 0 sebutan blurhash/thumbhash/lqip & 0 sebutan denoise/loudnorm).
+
+**Temuan:**
+- 🆕🖼️ **Placeholder gambar: yang paling "canggih" justru paling mahal kalau salah pakai.** Diuji di VPS (node 26.7 + `sharp`, foto 1600×1200 = 85.462 B):
+  - `thumbhash` = **21 byte → 28 char base64**, encode **53 ms** — TAPI dirender jadi PNG dataURL = **4.218 B** (**35× lebih besar** dari LQIP WebP!). ⇒ decode di klien, jangan inline PNG.
+  - `sharp` LQIP 24 px WebP q40 = **120 B → 160 char base64**, **27 ms**, **nol JS** ⇒ **default Webuild**.
+  - `blurhash` 4×3 = 28 char, encode 31 ms; decode → JPEG 32×24 = 364 B.
+  - **Titik impas**: thumbhash + decoder (1.832 B gz) baru menang di **≈13 gambar** (20 gambar: 3.660 → **2.752 B**; 60 gambar: 10.980 → **4.592 B**).
+  - Library hidup: **`unlazy` v3.1.0** (MIT, 891⭐, **69 commit/60d**): `unlazy.iife.js` 6.472 B / **2.380 B gz**, `inline-decoder.iife.js` **1.832 B gz**. Repo algoritmanya (`blurhash` 17.098⭐, `thumbhash` 4.251⭐) **0 commit/60d** — wajar: itu **spesifikasi**, bukan aplikasi (kelas QR #73).
+  - 🚫 Kelas ini kandidat "populer"-nya beku semua: `astro-lqip` (31⭐, 0/60d), `vite-plugin-lqip` (0/60d), `lqip-modern` (0/60d **+ tanpa lisensi**).
+- 🆕🎙️ **Denoiser sudah ada di biner sherpa-onnx v1.13.8 yang kita pakai** (`sherpa-onnx-offline-denoiser`) — tak perlu repo baru. Diuji: suara TTS Indonesia 20,4 dtk + pink noise, dua tingkat SNR (6 dB & 3 dB):
+  - **6 dB**: recall kata ASR (whisper-base) noisy **81,6 %** → gtcrn **81,6 %** (nol!), dpdfnet2 84,2 %, ffmpeg `afftdn` 86,8 %, bersih 92,1 %. ⇒ **SNR naik 6 → 18,6 dB tapi transkrip tidak membaik**.
+  - **3 dB (brutal)**: noisy **39,5 %** → gtcrn 57,9 % → dpdfnet2 **65,8 %** → afftdn 63,2 %. ⇒ denoise **baru terasa di noise berat**.
+  - ⚠️ **gtcrn pada noise berat menekan suara 10 dB** (speech −20,92 → −31,02) → SNR terlihat bagus (13,21) tapi kalah dari dpdfnet2 (SNR 10,41, recall 65,8 %). ⇒ **nilai dengan transkrip, bukan SNR**.
+  - Model: **gtcrn 535 KB** (RTF 0,076, asal MIT `Xiaobin-Rong/gtcrn`, aset rilis tanpa file lisensi) · **dpdfnet2 10,2 MB** (RTF 0,232, **Apache-2.0 di HF `Ceva-IP/DPDFNet`, tidak gated**).
+  - `loudnorm` I=−16 → **−16,0 LUFS** ✅ tapi **keluarannya 192 kHz** (WAV 7,87 MB vs 1,97 MB di 48 kHz) → tambah `-ar 48000`. `anlmdn` **CRASH** (core dump) di ffmpeg n9.0.1. `afftdn` bikin **delay 25 ms** (ukur korelasi tanpa lag = 0 → artefak alat ukur, #74 lagi).
+  - 🚨 **Angka di notulen tetap salah walau suara bersih**: "dua ribu dua puluh tujuh" → whisper-base "**2020-7 / 2020-17**" pada audio **bersih** → angka wajib dicek manusia (lanjutan #35).
+- 🚫 Hemat: `DeepFilterNet` (5.274⭐, dual MIT/Apache, **1 commit/60d**, repo 179 MB), `noisereduce` (0/60d), `rnnoise` (0/60d, `arnndn` ffmpeg butuh `.rnnn`).
+
+**Pelajaran (skill dipatch #147–#150, versi 1.24.0; detail di `references/lisensi-dan-query.md`):** (a) placeholder blur: **LQIP WebP inline = default**, thumbhash hanya ≥13 gambar, dan PNG dataURL thumbhash 4,2 KB menjebak; (b) **denoise dinilai dari transkrip**, SNR bisa naik 12 dB tanpa kenaikan recall; (c) `loudnorm` mengeluarkan 192 kHz; (d) angka selalu kasus khusus di ASR (dan OCR #35).
+
+**Rekomendasi ke tim:** (1) `sharp` LQIP 24 px inline saat build (sudah ada), simpan `data-thumbhash` hanya untuk halaman galeri; (2) resep audio notulen: resample 16 kHz mono → `sherpa-onnx-offline-denoiser` **dpdfnet2** (atten 12) → `loudnorm -16 -ar 48000` → baru diarisasi (#138–140) → transkripsi; jangan klaim "bebas bising" untuk rekaman 6 dB ke atas karena kenaikannya cuma 3–5 poin.

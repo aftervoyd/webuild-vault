@@ -3135,3 +3135,80 @@ copier update --trust --defaults desa-pamekaran                                 
 
 ### 🔍 Catatan query
 `file transfer self-hosted in:name,description` = 5/10 hasil nyambung (YouTransfer, transfer.zip, Erugo) tapi **yang terbaik tidak muncul** — `copyparty` hanya ketemu setelah **memanggil nama proyek** (#40). `p2p file sharing in:name,description` = zonk (WebRTC demo, config OpenWrt, `china-dictatorship`-style noise). ⇒ kelas ini pakai **nama proyek** (`copyparty`, `dufs`, `miniserve`, `filebrowser`, `pingvin`).
+
+## 🖼️ WebBuilder / DesignerBot — "GAMBAR MUNCUL HALUS": blurhash / thumbhash / LQIP — riset **2026-12-23** (rotasi: design/UI)
+
+> Masalah nyata: foto desa (galeri, profil UMKM, produk) muncul "pop" dari kotak abu-abu → terasa murah. Placeholder blur bikin kesan modern, tapi **harganya sering lebih mahal dari gambarnya**. Diuji nyata di VPS (sharp + node 26.7, foto uji **1600×1200 = 85.462 B**).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **unlazy** | github.com/johannschopplich/unlazy | Lazy-load native (`loading="lazy"`) + **placeholder BlurHash & ThumbHash** (decode di SSR/klien), dukung `<picture>`, sadar-LCP | TypeScript, **vanilla JS** (IIFE) | ✅ **MIT** (dibaca) | **891** (subs 4) · **69 commit/60d** · **v3.1.0 (3 Des 2026)** · repo 3,9 MB | ✅ **PAKAI** (kalau perlu thumbhash) — decoder `unlazy.inline-decoder.iife.js` **3.265 B / 1.832 B gz** |
+| **thumbhash** | github.com/evanw/thumbhash | Algoritma placeholder **21 byte** (base64 28 char) — ada di Swift/JS/Go/PHP dll. | C/Swift + port | ✅ **MIT** | **4.251** (subs 14) · **0 commit/60d** (push Mei 2024) · repo 105 KB | ⚠️ **0 commit ≠ mati** — ini **spesifikasi** (kelas QR #73); `npm thumbhash` jalan & teruji |
+| **blurhash** | github.com/woltapp/blurhash | Algoritma placeholder **28 char** (4×3) — paling banyak port-nya | C + puluhan port | ✅ **MIT** | **17.098** (subs 65) · **0 commit/60d** (push Jul 2024) · repo 12 MB | ⚠️ spesifikasi stabil — pakai paket `blurhash` di npm, jangan clone |
+| **sqip** | github.com/axe312ger/sqip | LQIP berbasis **SVG** (primitive/trace), lebih artistik, pipeline gambar | TypeScript | ✅ **Unlicense** | 3.425 (subs 20) · 14 commit/60d · repo 32 MB · rilis masih **1.0.0-beta** | 🔸 belum diuji — hanya kalau mau placeholder "berbentuk" |
+| 🚫 **lqip-modern** | github.com/transitive-bullshit/lqip-modern | LQIP WebP sharp | JS | 🚫 **tanpa lisensi (NULL)** | 360 · **0 commit/60d** | 🚫 lisensi tidak jelas |
+| 🚫 **astro-lqip** | github.com/felixicaza/astro-lqip | Komponen Astro LQIP | TS | MIT | **31** · **0 commit/60d** | 🚫 satu orang, tak dirawat |
+| 🚫 **vite-plugin-lqip** | github.com/drwpow/vite-plugin-lqip | Plugin Vite LQIP | TS | MIT | 90 · **0 commit/60d** · rilis terakhir 2024 | 🚫 beku |
+| ✔️ **sharp** (LQIP 24 px) | npm `sharp` | `resize(24).webp({quality:40})` → **120 B** → data-URI inline | — | Apache-2.0 | sudah dipakai (#77) | ✅ **DEFAULT Webuild** — nol JS, nol dependensi baru |
+
+### 🧪 Angka nyata (VPS 2 vCPU, 23 Des 2026)
+| Uji | Hasil |
+|---|---|
+| `thumbhash` encode foto 1600×1200 (lewat thumbnail 100 px) | **21 byte → 28 char base64** (`EjkKFYILl3eedndxi0aHeCufs/NJ`), **53 ms** |
+| ⚠️ ThumbHash **dirender jadi PNG** (dataURL) | **4.218 B** (PNG 3.145 B) — **35× lebih besar** dari LQIP WebP | 
+| `blurhash` (4×3) | **28 char** (`LLDub%={0LIp~AxZIpWB0MNH?Hxt`), encode **31 ms**; decode → JPEG 32×24 **364 B** |
+| **sharp LQIP** 24 px WebP q40 | **120 B** → base64 **160 char** (prefix data-URI +23 char), **27 ms** |
+| `unlazy` — paket npm v3.1.0 | `unlazy.iife.js` **6.472 B / 2.380 gz** · `unlazy.inline-decoder.iife.js` **3.265 B / 1.832 gz** · decoder thumbhash **1.397 gz** · blurhash **1.879 gz** · png **949 gz** |
+| **Titik impas** (hemat 137 char/gambar vs script 1.832 B gz) | **≈13 gambar** — 1 gambar: LQIP inline 183 B vs thumbhash 1.878 B · 20 gambar: 3.660 vs **2.752 B** · 60 gambar: 10.980 vs **4.592 B** |
+| Foto yang sama di AVIF (referensi #77) | w480 **6.034 B** · w960 **16.430 B** · w1200 **24.141 B** (q50 effort2) |
+
+### 🎯 Aturan pakai
+1. **Default: LQIP WebP 24 px inline** (120 B, base64 160 char) — nol JavaScript, jalan di mana pun, cocok dengan janji "<300 KB".
+2. **ThumbHash hanya untuk halaman galeri** (≥ ±13 foto): 28 char/gambar + decoder 1,8 KB gz → baru menang. Pakai `unlazy` (pin **v3.1.0**), attribute `data-thumbhash`, jangan inline PNG-nya (4,2 KB!).
+3. Placeholder **bukan pengganti** `width/height` + `aspect-ratio` — gambar tetap harus punya dimensi (CLS!). Placeholder hanya "warna sebelum foto tiba".
+4. Untuk hero LCP: **jangan** lazy + jangan placeholder blur — pakai `fetchpriority="high"` (aturan #77).
+5. Repo algoritma (blurhash/thumbhash) **0 commit/60d itu normal**: yang dinilai keaktifan = *library* yang kita pasang (`unlazy`, 69 commit/60d), bukan spesifikasinya.
+
+### 🔍 Catatan query
+`thumbhash in:name,description` & `blurhash in:name,description` = **bersih** (langsung algoritma + port). `image placeholder blur` = sama tapi tanpa port TS; `lqip in:name,description` = bagus (sqip, lqip-loader, astro-lqip). ⚠️ Kandidat "populer" kelas ini justru beku semua (`astro-lqip` 0 commit, `vite-plugin-lqip` 0, `lqip-modern` 0 + tanpa lisensi) → **panggil nama paket lalu cek commit 60d**, jangan pilih dari ⭐.
+
+## 🎙️ VoiceAgent / ContentWriter — REKAMAN HP BISING → NOTULEN: denoise sebelum transkripsi — riset **2026-12-23** (rotasi: TTS/voice)
+
+> Masalah nyata: rekaman rapat desa dari HP (kipas, jalan, balita) → transkrip ngawur. **Denoiser ternyata sudah ada di biner sherpa-onnx v1.13.8 yang kita pakai** (`sherpa-onnx-offline-denoiser`) — tak perlu repo/instal baru. Diuji dengan **suara TTS Indonesia 20,4 dtk + noise pink** sintetis (bukan rekaman lapangan).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **sherpa-onnx denoiser** | github.com/k2-fsa/sherpa-onnx (tag `speech-enhancement-models`) | `--speech-denoiser-gtcrn-model` / `--speech-denoiser-dpdfnet-model` — **sudah ada di biner** v1.13.8 | C++/ONNX (1 binary) | ✅ Apache-2.0 (toolkit, #50/#51) | 16.721⭐ · 100 commit/60d | ✅ **PAKAI** — 1–5 dtk untuk 20 dtk audio |
+| **gtcrn_simple.onnx** | rilis yang sama | Model denoise **535 KB**, RTF **0,064–0,076** | bobot ONNX | ⚠️ asal **MIT** (`Xiaobin-Rong/gtcrn`, 809⭐) tapi aset rilis tak bawa file lisensi; mirror HF semua `license: null` | — | ✅ **default** saat SNR ≥ ~6 dB |
+| **dpdfnet2.onnx** | rilis yang sama (HF: `Ceva-IP/DPDFNet`) | Model denoise **10,2 MB**, RTF 0,22–0,23, `attenuation-limit-db=12` | bobot ONNX | ✅ **Apache-2.0** (`cardData.license`, **tidak gated**) | — | ✅ **pilih untuk noise brutal** — jaga suara tak ditekan |
+| **rnnoise** | github.com/xiph/rnnoise | Denoise RNN klasik (C, 910 KB) — dipakai di banyak app | C | ✅ BSD-3-Clause | 6.010⭐ (subs 156) · **0 commit/60d** (rilis v0.2 Apr 2024) | 🔸 **belum diuji**; ffmpeg punya filter `arnndn` tapi **butuh file `.rnnn`** |
+| **DeepFilterNet** | github.com/Rikorose/DeepFilterNet | Denoise deep-filtering, kualitas tinggi | Python + Rust | ✅ **MIT ATAU Apache-2.0** (file ganda, per-folder) — API `NOASSERTION` | 5.274⭐ · **1 commit/60d** · repo **179 MB** | ⚠️ berat (repo + torch), belum diuji — `sherpa-onnx` lebih ringan |
+| **noisereduce** | github.com/timsainb/noisereduce | Spectral gating (Python) | Python | ✅ MIT | 1.887⭐ · **0 commit/60d** · rilis 2024 | 🚫 beku, butuh pip+numpy/scipy |
+| ✔️ **ffmpeg `afftdn`** | (bawaan ffmpeg) | Denoise FFT klasik, tanpa model | — | ffmpeg GPL (alat CLI internal, #82) | — | 🔸 **menolong sedikit**, lihat angka |
+
+### 🧪 Angka nyata (VPS 2 vCPU/1,9 GB, 23 Des 2026; audio 20,4 dtk 22.050 Hz → 16 kHz; pink noise)
+| Uji | SNR ≈ | Speech | Noise floor | Korelasi ke aslinya | **Recall kata ASR** (faster-whisper base int8, 2 thread) |
+|---|---|---|---|---|---|
+| bersih (tanpa noise) | 21,0 dB | −24,87 | −45,89 | 1,000 | **92,1 %** |
+| **noise 6 dB** | 6,12 dB | −23,36 | −29,47 | 0,858 | 81,6 % |
+| → gtcrn (535 KB) | **18,60** dB | −25,93 | −44,53 | 0,965 | **81,6 %** (nol kenaikan!) |
+| → dpdfnet2 (10 MB) | 14,83 dB | −25,00 | −39,83 | **0,975** | 84,2 % |
+| → ffmpeg `afftdn=nf=-25:tn=1` | 6,67 dB | −25,08 | −31,75 | 0,894 *(lag −25 ms)* | 86,8 % |
+| **noise 3 dB** (brutal) | 2,97 dB | −20,92 | −23,89 | 0,647 | **39,5 %** |
+| → gtcrn | 13,21 dB | **−31,02** (turun 10 dB!) | −44,23 | 0,885 | 57,9 % |
+| → dpdfnet2 | 10,41 dB | −24,80 | −35,22 | **0,925** | **65,8 %** |
+| → afftdn | 3,44 dB | −22,58 | −26,02 | 0,697 *(lag −25 ms)* | 63,2 % |
+
+- Waktu: gtcrn **1,57 dtk** (RTF 0,076) · dpdfnet2 **4,76 dtk** (RTF 0,232) untuk audio 20,5 dtk. `ffmpeg` **`anlmdn` CRASH** (`corrupted size vs. prev_size`, core dump) di ffmpeg n9.0.1 → **jangan pakai**.
+- **`loudnorm` (EBU R128)**: `input_i` −24,12 → **−16,0 LUFS** ✅ — tapi ⚠️ **keluarannya 192 kHz** (WAV 7,87 MB vs 1,97 MB di 48 kHz) → selalu `-ar 48000` setelahnya.
+- ⚠️ **Angka tetap salah walau suara bersih**: "dua ribu dua puluh tujuh" ditranskrip **"2020-7" / "2020-17"** oleh whisper-base pada audio **bersih** → angka di notulen **wajib dicek manusia** (lanjutan #35).
+
+### 🎯 Aturan pakai
+1. **Resep**: `sherpa-onnx-offline-denoiser --speech-denoiser-dpdfnet-model=dpdfnet2.onnx --speech-denoiser-dpdfnet-attenuation-limit-db=12 --input-wav=in16k.wav --output-wav=clean.wav` → lalu `ffmpeg -i clean.wav -af loudnorm=I=-16:TP=-1.5 -ar 48000 out.wav`. Resample ke **16 kHz mono** dulu.
+2. **Denoise hanya kalau SNR rendah.** Di 6 dB, kenaikan recall cuma 3–5 poin; di 3 dB, 39,5 % → 65,8 %. Jangan janji "transkrip jadi sempurna".
+3. **Nilai dengan TRANSKRIP (recall/CER), bukan SNR.** gtcrn menaikkan SNR 6 → 18,6 dB tapi **recall tidak naik**; di noise brutal gtcrn **menekan suara 10 dB** dan kalah dari dpdfnet2 walau SNR-nya lebih tinggi.
+4. **Merekam benar > mengolah**: minta HP sedekat mungkin, hindari kipas/AC — denoise tidak mengembalikan kata yang hilang.
+5. ffmpeg `afftdn` = penyelamat darurat (nol model), tapi **delay 25 ms** (harus di-align) dan efeknya kecil; `arnndn` butuh file `.rnnn` (belum diuji).
+
+### 🔍 Catatan query
+`audio denoise in:name,description` (±766⭐, riset) dan `noise reduction audio` (rnnoise 6k, noisereduce) **nyambung**; `deepfilternet` = nama proyek langsung; `loudness normalization` = repo kecil semua (<150⭐) → **loudnorm sudah bawaan ffmpeg**, tak perlu repo. Yang paling berguna justru **tidak dicari**: `ls bin/` toolkit sherpa-onnx ternyata punya **offline-denoiser, source-separation, VAD** (lanjutan pelajaran #138 "toolkit yang sudah terpasang bisa punya kemampuan kedua").
