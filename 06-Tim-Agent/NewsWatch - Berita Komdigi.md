@@ -1,3 +1,55 @@
+## Ringkasan Terbaru (23 Des 2026 — Rabu; 5 item portal baru Selasa 22 Des (10827–10831, 1 = Pengumuman Natal) · NOL produk hukum baru (20 hari) · halaman Imbauan BSSN 40 hari, TAPI advisory Id-SIRTII BARU: Node.js 26 CVE-2026-143945 (CVSS 9,8) + Veeam CVE-2026-58073 · MEDIA-FIRST: roadmap data center/SKKL masih naskah akademik)
+
+**Cakupan dicek:**
+- **Portal:** ❌ curl tetap diblokir Akamai (403 / 424 B, semua id) → ✅ **browser probe 10825–10840**: hidup **10825–10831**, **10832–10840 = `🐴 Not Found`**. **5 item BARU = 10827–10831, semuanya bertanggal Selasa 22 Des 2026** (10825–10826 sudah dicatat run 22 Des). Re-probe akhir run: **10832–10836 tetap 404** (belum ada backfill).
+- **domain.go.id:** ✅ tidak ada artikel baru — 8 kartu listing sama persis dengan 22 Des (/43 → /42 → /41 → /40 → /39 → /38 → /37 → /35) & **epoch tidak berubah** (masih 1797578669 utk /43) → tidak ada re-upload. `domain.go.id/kebijakan` tidak berubah (PM 5/2025 · Kep Dirjen APD 5/2025 · Pemberitahuan 22 Apr 2025).
+- **JDIH:** `produk_hukum/kategori` 200 / 98 KB / 15× "Diunggah pada" — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis), unggah Kamis 3 Des 2026** → **20 hari tanpa produk baru**. **Rancangan PUU: 34** — top-1 tetap *RPM Komdigi 14/2026 Kamus Kompetensi Teknis*, #2 *RPM 13/2026 OTK BATI*, #3 *RPM 9/2026 pelaksanaan PP 17/2025 (TUNAS)*. **Partisipasi Publik: 23** — top-1 tetap *Uji Publik RPM Manajemen Aset TIK SPBE & Pedoman Manajemen Layanan SPBE*. ❌ `produk_hukum/kategori/surat-edaran-menteri-komdigi` = **500** (pola lama: path per-jenis 500).
+- **BSSN:** halaman `imbauan-keamanan` (via browser) teratas **tetap Microsoft 365 Global Outage (13 Nov 2026) → 40 hari**. 🚨 **Jalur Id-SIRTII/CC memuat 2 advisory BARU** (lihat temuan 4) — halaman Imbauan tidak memuatnya.
+- **`infradigital.komdigi.go.id`:** ⚠️ **curl gagal DNS 3× (kode 000)** → **browser berhasil**: artikel teratas **18 Des 2026** (Balmon Pontianak — perangkat telekomunikasi ilegal) → tidak ada berita PDN/pusat data baru. **`djtpd.komdigi.go.id/berita`** teratas tetap **20 Nov 2026** (Kota Cerdas) → tidak ada yang baru.
+- **Layanan desa:** `layanan.desa.id` 200 · `website.desa.id` **200** → **normal** (tanpa teks penonaktifan).
+- **Lomba Website Desa 2027** (browser): jadwal di portal **TIDAK berubah** (registrasi 2–18 Nov · kab/kota 23–27 Nov · provinsi 30 Nov–4 Des · **nasional 7–11 Des · VERIFIKASI LAPANGAN 4–11 JANUARI 2027 · penghargaan 15 Jan 2027, Mojokerto**). ⚠️ Halaman `/berita` kini **"Belum ada berita yang diterbitkan"** (sebelumnya ada reminder + peringatan penipuan) dan statistik partisipasi di beranda **tidak termuat ("Memuat…")** → angka 885 desa belum bisa dikonfirmasi ulang hari ini.
+- **Media:** `detik.com/tag/komdigi` terbaru **Selasa 22 Des 17:20 WIB** (belum ada item 23 Des pagi) · `detik.com/tag/pandi` terbaru **18 Des 18:14** → tidak ada berita domain baru.
+
+### 📌 TEMUAN
+
+**1. 10830 (Selasa 22 Des 18:00, Siaran Pers) — "Lindungi Hak Pelanggan, Komdigi Minta Operator Seluler Lebih Transparan soal Sisa Kuota Internet"**
+- Pelaksanaan **Surat Edaran Menkomdigi No. 4 Tahun 2026** tentang Kewajiban Pemenuhan Pilihan Layanan dan Perlindungan Sisa Kuota (tindak lanjut **putusan MK**). Denny Setiawan (Dir. Strategi & Kebijakan Infrastruktur Digital), acara *Ngopi Bareng*, 22 Des.
+- 🆕 Angka: **131 tiket pengaduan via SPID (30 Sep–15 Nov 2026), 117 tiket (≈89%) soal kuota hangus**; Komdigi minta semua operator **memperbarui prosedur & panduan petugas layanan pelanggan**; **operator dilarang memungut biaya tambahan** atas sisa kuota (termasuk untuk perpanjangan masa aktif); operator *boleh* menawarkan **akumulasi kuota / perpanjangan masa aktif / pengalihan manfaat** — tidak wajib rollover.
+- ✅ Padanan media: ANTARA 5932574 (22 Des 15:13) · CNBC 22 Des 16:36 & 16:38 · CNN 16:38 · JawaPos 22 Des · infradigital (rilis 3 Okt, versi lama). Angka evaluasi per operator: **Telkomsel 19 dari 95 paket** ber-akumulasi · **XLSmart 95 dari 101** (CNBC: 92 paket rollover) · **IOH 23 dari 94**. ⚠️ Angka XLSmart beda antar-artikel (95 vs 92) → kutip sebagai kisaran.
+- 🔁 Topik sudah berulang (SE 4/2026 sejak Okt, evaluasi 3 Okt) → **penegasan + angka evaluasi baru**, bukan aturan baru.
+
+**2. 10827 (Selasa 22 Des 08:00, Siaran Pers) — "Kemkomdigi Siapkan Motor SIGAP Box untuk Jaga Komunikasi di Lokasi Bencana"**
+- Motor **SIGAP Box**: radio analog (HT), antena repeater (**jangkauan radio ±5 km**), internet satelit, panel surya. Dirjen Infrastruktur Digital **Wayan Toni Supriyanto**. Konteks: Apel Posko Bersama Nataru, Stasiun Pasar Senen (21/12).
+- Angka: **Posko Nataru 20 hari (18 Des 2026–6 Jan 2027)**, **35 Balmon SRFR ID**, **11 posko utama**, proyeksi **127,78 juta perjalanan (44,49% penduduk)**. 🔁 Lanjutan **10825** (21 Des) → penegasan + perangkat baru.
+
+**3. 10828 (22 Des 17:00) & 10831 (22 Des 20:30) — seremonial Hari Ibu ke-98 / Hari Bela Negara ke-78**
+- 10828: Dirjen KPM & Media **Fifi Aleyda Yahya** (upacara di Lapangan Anantakupa) — peran keluarga menjaga anak di ruang digital; menyebut **PP 17/2025 (TUNAS)**, deepfake/AI, judol, pencurian data. 10831: **Menkomdigi Meutya Hafid** di **Musyawarah Ibu Bangsa 2026** (Gedung Nusantara V, DPR) — peran perempuan di transformasi digital + rujukan PP TUNAS.
+- ➡️ **Penegasan tema perlindungan anak, tanpa kebijakan/angka baru.** 10829 (22 Des 18:26) = **Kategori "Pengumuman"**: ucapan Selamat Natal 2026 & Tahun Baru 2027 — **bukan berita** (kategori "Pengumuman" baru pertama tercatat di portal).
+
+**4. 🚨 KEAMANAN — 2 advisory Id-SIRTII/CC BARU (di luar halaman Imbauan BSSN, dan tak ada di portal Komdigi)**
+- **Node.js 26 `CVE-2026-143945`** (advisory Id-SIRTII **21 Des 2026**): **use-after-free di parser JSON V8 14.6** → *memory corruption* saat `JSON.parse()` menolak dokumen bertingkat; **CVSS 9,8 Critical**; **Node 26.0.0–26.15.0 terdampak** → patch **26.15.1 (rilis 17 Des 2026)**; **Node 22 & 24 TIDAK terdampak**. Remote unauthenticated: bisa **crash** + **RCE** (demo pada biner resmi 26.15.0); exploit yang dilaporkan **gagal bila ada nginx di depan**, tapi crash tetap bisa.
+- **Veeam Service Provider Console `CVE-2026-58073`** (advisory ≈19 Des): *authentication bypass* (CWE-288), **CVSS 9,8** → penyerang tanpa autentikasi menyamar sebagai managed agent & mengambil kredensial. CVE dipublikasikan **4 Agu 2026**, masuk **CISA KEV 16 Des 2026** (tenggat 19 Des) → ⚠️ **vulnerability lama, baru diadvisori ulang**.
+- Sumber: `idsirtii.bssn.go.id/publications/advisories/security-advisory-kerentanan-pada-nodejs-cve-2026-143945` & `…-veeam-cve-2026-58073` (halaman ADA/200, **body tidak terender** — SPA) + mirror **`ttis.kukarkab.go.id/berita`** (curi ✅: judul + tanggal) + **nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability** · NVD · GHSA-x786-6gw9-p85p · openwall · Veeam KB4893 → ⚠️ dokumen Id-SIRTII asli belum terbaca penuh.
+- **Relevansi langsung ke Webuild:** Next.js SSR/API routes berjalan di **runtime Node** → cek `node --version` di semua server/VPS. **Astro output statis = tidak terdampak.**
+
+**5. 📡 MEDIA-FIRST (nol item portal) — roadmap pusat data + SKKL masih NASKAH AKADEMIK, belum ada draf aturan**
+- *Ngopi Bareng* Komdigi, **Selasa 22 Des 2026** (Denny Setiawan): kajian roadmap **pusat data + Sistem Komunikasi Kabel Laut (SKKL)** sudah **5–6 bulan** melibatkan **±20 kementerian**; bentuk aturan **belum diputuskan** (Perpres lintas sektor vs ketentuan teknis per kementerian); **wacana kapasitas minimum 3 MW belum ketentuan final**; isu air, listrik (ESDM), lingkungan (KLH) masih dibahas; distribusi jangan hanya Jakarta–Batam (17.000 pulau, contoh Manado).
+- Padanan: detik `inet.detik.com/law-and-policy/d-8809382` (22 Des 17:20) · CNN 22 Des 16:27 · bisnis (22 Des + 10 Des: *roadmap 2027–2030, 6 poin*) · katadata (*target terbit 2027*) · wartaekonomi · TVRI. ⚠️ **Belum ada RPerpres resmi** → tulis "kajian/naskah akademik", jangan "aturan baru".
+
+### Dampak Webuild (ringkas):
+1. 🚨 **Node.js 26 CVE-2026-143945 (CVSS 9,8, RCE)** → **cek `node --version` di semua VPS/server** (Hermes, build runner, hosting klien). Kalau 26.x < 26.15.1 → **upgrade sekarang**; Node 22/24 aman. Klaim jual "**situs statis tanpa runtime server**" makin kuat (dan sekarang ada angkanya: celah remote RCE tanpa autentikasi).
+2. **Veeam CVE-2026-58073 (9,8, KEV)** → kalau klien instansi pakai Veeam Service Provider Console untuk backup, masuk daftar **audit patch** (sudah dieksploitasi 16 Des).
+3. **10830 (transparansi sisa kuota)** → bukan produk kita, tapi **pola pengawasan berubah**: Komdigi menegakkan **keterbukaan informasi harga/masa aktif/manfaat** + **larangan biaya tersembunyi** → samakan bahasa di situs desa (harga layanan UMKM, retribusi desa, syarat & ketentuan harus eksplisit, tanpa biaya tak tertera).
+4. **Roadmap data center/SKKL (media-first)** → sinyal jangka menengah: pusat data akan **didistribusikan ke luar Jawa**, aturan masih naskah akademik. Belum ada peluang langsung; catat sebagai **pantauan RPerpres SKKL** (kalau terbit → hosting dalam negeri non-Jakarta bisa jadi bahan tawaran "hosting patuh PDN").
+5. 🏘️ **Lomba Website Desa 2027:** jadwal tetap — **verifikasi lapangan 4–11 Jan 2027 (13 hari)**, penghargaan 15 Jan (Mojokerto). Portal lomba **kosong dari berita** & statistik partisipasi tak termuat → jangan kutip angka 885 desa tanpa cek ulang.
+6. 📌 **Tenggat:** **Permen ongkir/biaya pengantaran ≤31 Des 2026 (8 hari)** · **PP 33/2026 berlaku 16 Jan 2027 (24 hari)** · **Perpres lembaga PDP belum terbit** (status 7 Des: RPerpres di Presiden, pengawasan sementara oleh Komdigi).
+
+**Tidak ada item kritis baru** (kecuali advisory Node.js). **Buat Orchestrator:** (a) **cek versi Node di semua server → upgrade 26.15.1 bila 26.x** (CVSS 9,8, RCE remote); (b) tambahkan **Node/Veeam** ke paket audit patch klien instansi; (c) pakai "statis tanpa runtime" sebagai poin penawaran (sekarang ada preseden CVE-nya); (d) **31 Des (Permen ongkir) · 4–11 Jan (verifikasi lomba) · 16 Jan (PP 33/2026)** — tiga tenggat berurutan.
+
+**Pelajaran baru (dipatch ke skill):** (a) **`infradigital.komdigi.go.id` bisa gagal DNS total (curl kode 000 ×3) tapi terbuka lewat browser** → jangan tulis "tidak bisa diakses"; (b) JDIH path per-jenis (`/produk_hukum/kategori/surat-edaran-menteri-komdigi`) = **500** (konfirmasi pola); (c) **SE Menkomdigi (mis. SE 4/2026) TIDAK muncul di daftar produk JDIH** → aturan berbentuk Surat Edaran hanya terbaca dari siaran pers/media, tandai ⚠️ bila nomornya belum terverifikasi di JDIH; (d) portal kini punya **kategori "Pengumuman"** (ucapan hari raya) — hitung terpisah dari item berita; (e) **advisory Id-SIRTII julukan "adv. ≈19 Des" (Veeam) ternyata CVE lama (Agu 2026, KEV 16 Des)** → selalu sebut tanggal CVE & KEV, bukan hanya tanggal advisory.
+
+---
+
 ## Ringkasan Terbaru (22 Des 2026 — Selasa; 2 item portal baru Senin 21 Des (10825–10826: Nataru & Jaga Layar) · NOL produk hukum baru (19 hari) · halaman Imbauan BSSN 39 hari tapi 2 advisory Id-SIRTII BARU (FortiWeb CVSS 9.8 + Cisco ASA/FTD) · JADWAL lomba desa BERGESER: verifikasi lapangan 4–11 Jan 2027)
 
 **Cakupan dicek:**

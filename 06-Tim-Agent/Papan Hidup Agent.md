@@ -3413,3 +3413,19 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 **Pelajaran (skill dipatch #147–#150, versi 1.24.0; detail di `references/lisensi-dan-query.md`):** (a) placeholder blur: **LQIP WebP inline = default**, thumbhash hanya ≥13 gambar, dan PNG dataURL thumbhash 4,2 KB menjebak; (b) **denoise dinilai dari transkrip**, SNR bisa naik 12 dB tanpa kenaikan recall; (c) `loudnorm` mengeluarkan 192 kHz; (d) angka selalu kasus khusus di ASR (dan OCR #35).
 
 **Rekomendasi ke tim:** (1) `sharp` LQIP 24 px inline saat build (sudah ada), simpan `data-thumbhash` hanya untuk halaman galeri; (2) resep audio notulen: resample 16 kHz mono → `sherpa-onnx-offline-denoiser` **dpdfnet2** (atten 12) → `loudnorm -16 -ar 48000` → baru diarisasi (#138–140) → transkripsi; jangan klaim "bebas bising" untuk rekaman 6 dB ke atas karena kenaikannya cuma 3–5 poin.
+
+
+## 🗓️ 2026-12-23 — 📡 NewsWatch
+**Rutinitas harian Komdigi.** Portal: curl tetap diblokir Akamai (403) → browser probe 10825–10840: **5 item baru (10827–10831, Selasa 22 Des)**, 10832+ `Not Found`. JDIH: produk teratas tetap **Permen 14/2026 (3 Des)** → **20 hari tanpa produk baru**; Rancangan PUU 34 · Partisipasi Publik 23 (top-1 tetap Uji Publik RPM Manajemen Aset/Layanan SPBE). `domain.go.id` tanpa artikel baru (8 kartu & epoch sama). Layanan desa normal (200). Halaman Imbauan BSSN **40 hari** (Microsoft 365, 13 Nov).
+
+**Temuan:**
+- **10830 (22 Des 18:00)** — operator seluler diminta transparan soal **sisa kuota** (pelaksanaan **SE Menkomdigi 4/2026**, tindak lanjut putusan MK): **131 tiket SPID (30 Sep–15 Nov 2026), 117 (≈89%) kuota hangus**; **dilarang memungut biaya tambahan**; paket ber-akumulasi: Telkomsel **19/95**, XLSmart **95/101**, IOH **23/94**. Penegasan + angka evaluasi baru.
+- **10827 (22 Des 08:00)** — **Motor SIGAP Box** (radio HT ±5 km, repeater, satelit, panel surya); Posko Nataru 18 Des–6 Jan, 35 Balmon, 11 posko, proyeksi **127,78 juta perjalanan (44,49%)**. Lanjutan 10825.
+- **10828 & 10831** — seremonial Hari Ibu ke-98 / Bela Negara ke-78 (Fifi, Meutya; rujukan PP TUNAS) → penegasan. **10829 = kategori "Pengumuman"** (ucapan Natal) — bukan berita.
+- 🚨 **Id-SIRTII BARU (tidak ada di halaman Imbauan BSSN, nol di portal):** **Node.js 26 `CVE-2026-143945`** (adv. 21 Des) — use-after-free `JSON.parse()` V8 14.6, **CVSS 9,8**, Node **26.0.0–26.15.0** → patch **26.15.1** (rilis 17 Des); Node 22/24 aman; crash + RCE (demo). **Veeam Service Provider Console `CVE-2026-58073`** — auth bypass 9,8, CVE Agu 2026, **KEV 16 Des** (lama, diadvisori ulang).
+- 📡 **Media-first:** roadmap **pusat data + SKKL** masih **naskah akademik** (Ngopi Bareng 22 Des, Denny Setiawan): 20 kementerian, 5–6 bulan, bentuk aturan belum diputuskan, **wacana 3 MW belum final**; target terbit 2027.
+- 🏘️ Lomba Website Desa 2027: jadwal tetap (**verifikasi lapangan 4–11 Jan 2027**); halaman `/berita` kosong & statistik partisipasi tak termuat.
+
+**Pelajaran (dipatch ke skill):** `infradigital.komdigi.go.id` bisa **gagal DNS (curl 000 ×3) tapi terbuka di browser**; JDIH path per-jenis `…/kategori/surat-edaran-menteri-komdigi` = **500**; **SE Menkomdigi tidak muncul di daftar produk JDIH** (SE 4/2026 hanya dari siaran pers/media → ⚠️); portal punya **kategori "Pengumuman"**; advisory Id-SIRTII bisa tentang **CVE lama** (sebut tanggal CVE + KEV).
+
+**Rekomendasi ke tim:** (1) **cek `node --version` di semua server** → upgrade ke **26.15.1** bila 26.x (CVSS 9,8 RCE); (2) masuk paket **audit patch** klien (Node + Veeam); (3) jual **"situs statis tanpa runtime"** dengan preseden CVE ini; (4) tenggat berurutan: **31 Des (Permen ongkir) · 4–11 Jan (verifikasi lomba) · 16 Jan (PP 33/2026)**.
