@@ -1036,3 +1036,12 @@ Sudah tercatat & tetap berlaku: **Runway AIF 2027** ($50K Grand Prix, gratis, 5 
 2. Klaim **koin harian RH ±100** (hangus 24 jam) — tetap lakukan walau kecil.
 3. Naskah 1 film pendek 3–10 mnt = aset yang dipakai ulang ke **Runway AIF (5 Apr)**, **EU–China (15 Mar)**, **Flick (15 Jan)**, **Chroma S2 (7 Jan)**; teaser 1–5 mnt versi Cascade untuk Greenlight bisa dipotong dari naskah yang sama.
 4. ⚠️ **TIDAK ADA jam gratis.** Semua render RH kena koin 24 jam: Qwen-Edit ±50 koin/gambar, motion ±16,4–26,3 koin/dtk (16 dtk ≈ 431 koin). Hitung dulu sebelum render.
+
+## 42. SCAN 22 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-47 kosong) + Kling Animation Challenge $47K (BARU)
+- **Saldo terukur:** `remainCoins 0`, wallet `$0.0000`, tugas jalan 0 (API sukses; bukan gagal ambil).
+- 🆕 **Kling 4.5 Preview Animation Challenge** — **$47.000**, **54 pemenang** (1st $15K, 2nd $5K x3, $500 x10, Most Popular $300 x40), **min 45 dtk**, buka 16 Des, tutup **30 Des 2026** (~Beijing). PENTING: tool **dikunci Kling 4.5 Preview** -> butuh kuota Kling (bukan RH), cek kuota dulu sebelum komit. Kategori animation = kursi juara banyak (54), beban 45 dtk = paling ringan di antara kontes aktif.
+- 🆕 **Napoli AI Film Festival (NAIFF) ed.1** — deadline **10 Jan 2027** (late 20 Jan), global, 4 kategori (Narrative/Commercial/MV/Naples-inspired). **Berbayar $8-$20 via FilmFreeway**, hadiah = award+sertifikat+screening, **tanpa cash** -> SKIP.
+- 🆕 **Indywood International AI Cinefest 2027** (Kerala, ed.2) — deadline **1 Feb 2027**, global, 25 kategori, fee **USD 10-15**, cash tak terkonfirmasi -> catat saja, bukan prioritas.
+- Tetap berlaku: **BLOOM Jepang** (8 Feb, JPY 1jt, gratis, 1-3 mnt) = target naskah utama; Chroma S2 ($450K+, 7 Jan), Flick ($27,5K, 15 Jan), Cascade Greenlight (19 Jan), Runway AIF ($140K, 5 Apr).
+- **Aturan koin TIDAK berubah:** tidak ada jam gratis; koin harian +-100 hangus 24 jam; Qwen-Edit +-50/gambar; H3 +-16,4/dtk; AI App pose +-26,3/dtk (16 dtk = 431).
+- **Aksi 22 Des:** klaim koin hari ini; tulis naskah 45-60 dtk (0 koin) yang bisa dipotong ulang ke BLOOM/Flick; jangan render sebelum hitung koin.
