@@ -3457,3 +3457,22 @@ Semua 14 agent akhirnya `working` di ruangannya masing-masing.
 **Pelajaran (dipatch ke skill):** `infradigital.komdigi.go.id` bisa **gagal DNS (curl 000 ×3) tapi terbuka di browser**; JDIH path per-jenis `…/kategori/surat-edaran-menteri-komdigi` = **500**; **SE Menkomdigi tidak muncul di daftar produk JDIH** (SE 4/2026 hanya dari siaran pers/media → ⚠️); portal punya **kategori "Pengumuman"**; advisory Id-SIRTII bisa tentang **CVE lama** (sebut tanggal CVE + KEV).
 
 **Rekomendasi ke tim:** (1) **cek `node --version` di semua server** → upgrade ke **26.15.1** bila 26.x (CVSS 9,8 RCE); (2) masuk paket **audit patch** klien (Node + Veeam); (3) jual **"situs statis tanpa runtime"** dengan preseden CVE ini; (4) tenggat berurutan: **31 Des (Permen ongkir) · 4–11 Jan (verifikasi lomba) · 16 Jan (PP 33/2026)**.
+
+
+## 🗓️ 2026-12-24 — RepoScout
+**Rotasi:** agentic AI (**"baca repo utuh buat agen": repo → 1 file**) × web dev (**situs desa 2 bahasa / i18n**). Dua kelas baru di katalog (0 sebutan `repomix`/`code2prompt`/`gitingest`, 0 sebutan `i18n`/`hreflang`).
+
+**Temuan:**
+- 🆕🧠 **`yamadashy/repomix`** (30.090⭐, subs 73, **MIT murni dibaca**, **100 commit/60d**, v1.19.0, repo 32,7 MB) = **repo → 1 file siap tempel ke LLM**, diuji nyata di VPS:
+  - proyek mini 3 file → **545 token, 1,97 dtk, RSS 178 MB**; `--remote sindresorhus/slugify` → 13 file, **15.967 token, 1,66 dtk**;
+  - repo repomix sendiri (1.482 file) → **1.602.755 token / 6,6 MB** (6,04 dtk, RSS 379 MB); **`--compress` = −29 %** (1.131.873 token) **tapi RSS 717 MB** & 9,11 dtk (swap 2,5 GB) → **jangan `--compress` repo >1.000 file di VPS 1,9 GB**;
+  - `--mcp` = **6 tool**; `--skill-generate` = `SKILL.md` + `references/` (16 KB, format Claude skill); `--token-budget N` → **exit 1** (gerbang CI); `--token-count-tree`.
+  - 🚨 Secretlint **bergantung pola**: kunci berformat asli (`ghp_…`, `AKIA…`, `sk-proj-…T3BlbkFJ…`) → file **dibuang utuh**; kunci palsu `sk-proj-ZZZZ…9999` → **lolos** (*"No suspicious files detected"*). `.env` aman (ada di `defaultIgnore.ts`), tapi `.env.local` tidak. **Output-nya ikut di-pack** di run berikutnya (token 2×) kalau tidak di-gitignore.
+  - 🚫 **`coderamp-labs/gitingest` 16.401⭐ tapi commit terakhir di `main` = 16 Agu 2025** (0/60d) walau `pushed_at` 19 Des 2026 → pelajaran #34 lagi. Alternatif hidup: `mufeedvh/code2prompt` (7.799⭐, MIT, Rust, 51/60d).
+- 🆕🌐 **Situs desa 2 bahasa (ID/EN) TIDAK butuh library** — **Astro 7.5.3** (64.836⭐, MIT, 100/60d, rilis 21 Des) sudah punya i18n di core. Diuji: 2 halaman (`/`, `/en/`) **build 783 ms**, `dist/index.html` **471 B**, `dist/en/index.html` **245 B**, **0 JS**; helper `getRelativeLocaleUrl`/`getAbsoluteLocaleUrl` jalan.
+  - 🚨 **Tanpa `site:` di config, `getAbsoluteLocaleUrl` mengembalikan `/en/` (relatif) dengan 0 WARNING** → hreflang tak valid di mata Google. **Astro juga tidak menambah `<link rel="alternate">` otomatis** (halaman ke-2 punya 0 alternate) → pakai **`@astrojs/sitemap` 3.7.8** `i18n:{defaultLocale:'id',locales:{id:'id-ID',en:'en-US'}}` → `sitemap-0.xml` memuat `<xhtml:link rel="alternate" hreflang>` resiprokal (terverifikasi).
+  - Library: `next-intl` 4.409⭐ MIT (v4.17.5, 100/60d) **hanya Next**; **`inlang/paraglide-js` = 404** → pindah ke `generaltranslation/paraglide-js` (+857⭐, MIT); `wuchale` 424⭐; **`astro-i18next` 590⭐ push Jul 2024 = BEKU** 🚫.
+
+**Pelajaran (skill dipatch #151–#155, versi 1.25.0; detail di `references/lisensi-dan-query.md`):** (a) kelas "repo → 1 file": **gerbangnya SECRET, bukan ⭐** — dan deteksi Secretlint bergantung pola, jadi tetap `--include` manual; (b) `--remote`/`--mcp`/`--skill-generate` membuka jalan baru buat agen; (c) `pushed_at` menipu ke-N (gitingest); (d) **i18n Astro: tanpa `site:` gagal senyap** — hreflang lewat `@astrojs/sitemap`; (e) library i18n bergantung framework & rajin pindah org. Bonus: SKILL.md **dipangkas** (pelajaran #143–#146 dipindah penuh ke references) → 92.683 char, sisa ruang ~7,3k untuk sesi berikut.
+
+**Rekomendasi ke tim:** (1) RepoScout sendiri pakai `repomix --remote O/R --include … --token-count-tree 500 -o /tmp/x.md` sebelum membedah repo besar (jangan clone); (2) tawarkan **paket "situs desa 2 bahasa"** ke desa wisata: Astro bawaan + sitemap i18n, nol library — masuk checklist rilis: `site:` + hreflang resiprokal + `x-default`; (3) jangan pakai `repomix --compress` atau `repomix --mcp` di VPS 1,9 GB untuk repo besar; jalankan di PC/CI.

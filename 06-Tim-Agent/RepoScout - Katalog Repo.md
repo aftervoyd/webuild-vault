@@ -3212,3 +3212,81 @@ copier update --trust --defaults desa-pamekaran                                 
 
 ### 🔍 Catatan query
 `audio denoise in:name,description` (±766⭐, riset) dan `noise reduction audio` (rnnoise 6k, noisereduce) **nyambung**; `deepfilternet` = nama proyek langsung; `loudness normalization` = repo kecil semua (<150⭐) → **loudnorm sudah bawaan ffmpeg**, tak perlu repo. Yang paling berguna justru **tidak dicari**: `ls bin/` toolkit sherpa-onnx ternyata punya **offline-denoiser, source-separation, VAD** (lanjutan pelajaran #138 "toolkit yang sudah terpasang bisa punya kemampuan kedua").
+
+
+## 🧠 RepoScout / Proyek 2 — "BACA REPO UTUH BUAT AGEN": repomix (repo → 1 file) — riset **2026-12-24** (rotasi: agentic AI)
+
+> Masalah nyata: agen perlu membaca repo klien/referensi **utuh**, tapi `git clone` repo 500 MB cuma untuk "lihat strukturnya" itu mahal — dan context window tetap terbatas. Kelas ini: **packing repo jadi satu berkas** siap tempel ke LLM. Katalog: **0 sebutan** `repomix`/`code2prompt`/`gitingest` (masih kosong).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **repomix** | github.com/yamadashy/repomix | **Repo → 1 file** (markdown/XML/JSON) untuk LLM: hitung token per file, `--compress` (Tree-sitter), `--remote`, `--mcp` (6 tool), `--skill-generate`, `--token-budget` (exit 1 di CI), Secretlint, `--watch` | TypeScript · Node 26 OK · npm `repomix` **v1.19.0** (rilis 8 Nov) | ✅ **MIT murni** (`LICENSE` dibaca, © 2024 Kazuki Yamada) | **30.090** (subs 73) · **100 commit/60d** · repo 32,7 MB · 1.724 fork | ✅ **PAKAI** — 1 perintah, sudah diuji di VPS ini |
+| **code2prompt** | github.com/mufeedvh/code2prompt | Alternatif **1 binary Rust**: source tree + prompt template + hitung token | Rust | ✅ MIT | 7.799 (subs 43) · 51 commit/60d · v4.2.0 (Des 2025) | ✅ CADANGAN — belum diuji |
+| **gitingest** | github.com/coderamp-labs/gitingest | Ganti `hub`→`ingest` di URL GitHub → teks siap prompt | Python | ✅ MIT | **16.401** (subs 57) · ⚠️ **0 commit/60d** — commit terakhir di `main` **16 Agu 2025** (padahal `pushed_at` 19 Des 2026) | 🚫 **jangan jadikan fondasi** (#34 lagi) |
+
+### 🧪 Angka nyata (VPS 2 vCPU/1,9 GB, 24 Des 2026 — repomix v1.19.0)
+
+| Uji | Hasil |
+|---|---|
+| Proyek mini uji (3 file bersih + 1 file berisi kunci) | **545 token** (setelah file berkunci dibuang), 2.362 char, **1,97 dtk**, MAXRSS 178 MB |
+| Repo repomix sendiri (`--depth 1`, **1.482 file**) | **1.602.755 token** / 6.061.084 char / **out 6,6 MB** — 6,04 dtk, RSS 379 MB |
+| ↳ `--compress` | **1.131.873 token (−29 %)** — 9,11 dtk, RSS **717 MB** (swap naik ke 2,5 GB) |
+| `--remote sindresorhus/slugify` | 13 file → **15.967 token**, 1,66 dtk, RSS 177 MB (clone sementara sendiri) |
+| `--token-budget 100` | **exit 1** (output tetap dibuat) — bisa dipakai sebagai gerbang CI |
+| `--mcp` (stdio JSON-RPC) | **6 tool**: `pack_codebase`, `read_repomix_output`, `grep_repomix_output`, `pack_remote_repository`, `generate_skill`, `attach_packed_output` |
+| `--skill-generate desa-demo` | `SKILL.md` + `references/{files.md,project-structure.md,summary.md}` = **16 KB** (format Claude Agent Skills — bisa diadaptasi) |
+| Secretlint (kunci **berformat asli**: `ghp_…36`, `AKIA…`, `sk-proj-…T3BlbkFJ…`) | **file dibuang utuh** → *"1 suspicious file(s) detected and excluded"* |
+| Secretlint (kunci **palsu** `sk-proj-ZZZZZZ9999…`) | **LOLOS** → keluar pesan *"✔ No suspicious files detected"* dan kunci ikut ke output |
+
+### 🚨 4 jebakan (semua kena hari ini)
+
+1. **Deteksi secret bergantung POLA, dan yang dibuang = seluruh file** (bukan disamarkan). Kunci yang tidak cocok pola Secretlint masuk ke output. ⇒ Secretlint = gerbang tambahan, **bukan jaminan**; sebelum kirim ke LLM tetap pakai `--include`/`--ignore` eksplisit.
+2. **`.env` aman** — bahkan setelah `.gitignore` dihapus, `.env` tak ikut karena ada di `src/config/defaultIgnore.ts` (bukan dari `.gitignore`). Tapi `.env.local`/`.env.production` **tidak** ada di daftar itu → jangan andalkan.
+3. **Output-nya ikut di-pack ulang** di run berikutnya (kalau tidak di-gitignore) → token membengkak 2×. Tulis output **di luar repo** atau tambahkan ke `.gitignore`/`--ignore`.
+4. **`--compress` butuh RAM**: 379 → **717 MB** di repo 1.482 file (VPS 1,9 GB → swap). Di repo besar, pakai `--token-count-tree` dulu, jangan langsung `--compress`.
+
+### 🎯 Aturan pakai
+
+- **Rutinitas bedah repo RepoScout**: `repomix --remote O/R --include "README.md,docs/**,src/**" --token-count-tree 500 -o /tmp/x.md` → baca `total tokens` dulu, baru buka file-nya. Repo raksasa (1,6 juta token) **jangan** diumpankan ke LLM — potong dengan `--include` / `--compress`.
+- **Jangan taruh output di dalam repo klien** (jebakan #3) dan **jangan pernah kirim hasil pack repo privat ke layanan luar tanpa membaca daftar file-nya**.
+- Kalau butuh **MCP**: `repomix --mcp` sudah punya 6 tool — tapi Hermes kita sudah punya `browser_exec` + `gh api`; MCP ini berguna kalau agen perlu *grep di output pack* tanpa memuat semuanya.
+- Untuk repo klien yang mau di-audit: pack → `grep_repomix_output` (atau `grep` biasa) → baru minta agen lain baca.
+
+### 🔍 Catatan query
+`repomix in:name,description` → langsung ketemu (30k⭐ + 7 turunan). `code2prompt` & `gitingest` juga ketemu lewat **nama proyek** (#40). Frasa umum (`repo to prompt`, `code context llm`) berisik → **jangan**. Pelajaran #34 sekali lagi: `gitingest` 16.401⭐ `pushed_at` 19 Des 2026, tapi commit terakhir di `main` = **Agu 2025** — **`pushed_at` menipu, selalu cek `commits?per_page=3`**.
+
+## 🌐 WebBuilder — SITUS DESA 2 BAHASA (ID/EN): i18n **sudah bawaan Astro** — yang dicari justru `site:` — riset **2026-12-24** (rotasi: web dev)
+
+> Kebutuhan nyata: desa wisata / UMKM yang mau punya versi Inggris (tamu, diaspora, pembeli luar). Katalog: **0 sebutan** `i18n`/`hreflang`/`paraglide` (baru muncul sebagai kata di deskripsi). Pertanyaan: perlu library, atau cukup bawaan Astro? **Diuji build nyata di VPS.**
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **Astro i18n (core)** | github.com/withastro/astro (`packages/astro/src/i18n/`, 8 modul) | Routing locale + helper `astro:i18n` (`getRelativeLocaleUrl`, `getAbsoluteLocaleUrl`, `getPathByLocale`), `routing.prefixDefaultLocale`, `fallback` | Astro **7.5.3** | ✅ **MIT** (file `LICENSE` dibaca; API tetap `NOASSERTION` — #67) | 64.836⭐ · 100 commit/60d · rilis **21 Des 2026** | ✅ **PAKAI** — nol library, nol JS |
+| **@astrojs/sitemap** | (di monorepo astro, `packages/integrations/sitemap`) | Sitemap + **hreflang resiprokal otomatis** lewat opsi `i18n: { defaultLocale, locales }` | v3.7.8, MIT | ✅ MIT (`package.json` + repo) | — | ✅ **PAKAI** untuk hreflang (terverifikasi) |
+| **next-intl** | github.com/amannn/next-intl | i18n untuk **Next.js** (App Router) | TypeScript | ✅ MIT | 4.409⭐ (subs 9) · 100 commit/60d · **v4.17.5 (23 Des 2026)** · repo 172 MB | 🔸 hanya kalau proyek Next |
+| **paraglide** | github.com/generaltranslation/paraglide-js | i18n **compiler-based** (tree-shakable, klaim −70% bundle) | TypeScript | ✅ MIT | 857⭐ (subs 2) · 100 commit/60d | 🔸 `inlang/paraglide-js` → **404** (pindah org, #11) |
+| **wuchale** | github.com/wuchalejs/wuchale | i18n compile-time, "zero code changes" | TypeScript | ✅ MIT | 424⭐ (subs 3) · push 21 Des | 🔸 belum diuji |
+| ⚠️ **astro-i18next** | github.com/yassinedoghri/astro-i18next | Integrasi i18next untuk Astro (paling populer di kelas ini) | TypeScript | ✅ MIT | 590⭐ · **push Jul 2024** (branch `beta`) | 🚫 **BEKU** — jangan untuk proyek baru |
+
+### 🧪 Uji nyata (VPS ini, 24 Des 2026 — Astro 7.5.3, `npm i` 185 paket 125 dtk / 152 MB)
+
+- Config: `i18n: { defaultLocale:'id', locales:['id','en'], routing:{ prefixDefaultLocale:false } }` → **2 halaman** `/` dan `/en/`, build **783 ms** (wall 3,44 dtk, RSS 226 MB).
+- Hasil: `dist/index.html` **471 B**, `dist/en/index.html` **245 B**, **0 JS** (nol hidrasi).
+- Helper jalan: `getRelativeLocaleUrl('en','/')` → `/en/`; `getAbsoluteLocaleUrl('en','/')` → `https://contoh.desa.id/en/`.
+- `@astrojs/sitemap` + `i18n: { defaultLocale:'id', locales:{ id:'id-ID', en:'en-US' } }` → `sitemap-0.xml` memuat untuk **kedua** URL: `<xhtml:link rel="alternate" hreflang="id-ID" …/>` dan `hreflang="en-US" …/>` (resiprokal ✅).
+
+### 🚨 Jebakan: `site:` hilang = gagal SENYAP
+
+- Tanpa `site:` di `astro.config`, `getAbsoluteLocaleUrl` **tidak error, tidak warning (0 warn)** — dia mengembalikan **path relatif** (`/en/`) → `<link rel="alternate" hreflang="en" href="/en/">` = **hreflang tidak valid** di mata Google.
+- **Astro tidak menambahkan `<link rel="alternate">` otomatis.** Halaman `/en/` yang tidak ditulis sendiri punya **0 alternate** → hreflang harus resiprokal (kedua arah) dan absolut; di situs desa yang punya 20+ halaman ini rawan lupa → pakai **`@astrojs/sitemap`** (satu tempat) daripada tulis tangan per halaman.
+- `<html lang>` juga **tidak** di-set otomatis (tetap tulis manual per locale).
+
+### 🎯 Aturan produk
+
+1. **Situs desa 2 bahasa = Astro bawaan + sitemap i18n.** Nol library, nol JS, tambahan ukuran cuma beberapa byte HTML.
+2. Wajib set `site:` + `hreflang` resiprokal + `x-default` → **masuk checklist rilis** (kalau tidak, situs Inggris desa tak terindeks benar).
+3. Struktur: `src/pages/index.astro` (id) + `src/pages/en/index.astro`; kamus teks di satu file kunci (`t = {...}`) supaya staf desa tinggal minta ubah teks.
+4. Naik ke **next-intl** hanya kalau situsnya Next.js; **jangan** pakai `astro-i18next` (beku Jul 2024).
+
+### 🔍 Catatan query
+`i18n in:name,description+language:typescript` = 10 hasil pertama **didominasi framework/boilerplate** (`SaaS-Boilerplate`, `nestjs-boilerplate`, `angular-example-app`) → yang berguna hanya lewat **nama proyek** (`next-intl`, `paraglide`, `wuchale`) atau **query framework**: `i18n+astro+in:name,description` (kelas kecil, 6 hasil, langsung nyambung). `hreflang in:name,description` = **zonk** (modul PrestaShop/Magento, skill SEO). **Pelajari dulu apa yang sudah ada di produk induk** (#58) sebelum cari library.
