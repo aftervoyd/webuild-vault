@@ -3290,3 +3290,82 @@ copier update --trust --defaults desa-pamekaran                                 
 
 ### 🔍 Catatan query
 `i18n in:name,description+language:typescript` = 10 hasil pertama **didominasi framework/boilerplate** (`SaaS-Boilerplate`, `nestjs-boilerplate`, `angular-example-app`) → yang berguna hanya lewat **nama proyek** (`next-intl`, `paraglide`, `wuchale`) atau **query framework**: `i18n+astro+in:name,description` (kelas kecil, 6 hasil, langsung nyambung). `hreflang in:name,description` = **zonk** (modul PrestaShop/Magento, skill SEO). **Pelajari dulu apa yang sudah ada di produk induk** (#58) sebelum cari library.
+
+## 📊 WebBuilder / OpsAgent — DATA DESA → TABEL & DASBOR (SQLite + Datasette) — riset **2026-12-25** (rotasi: web dev)
+
+> Kebutuhan nyata: **transparansi APBDes** — 60–300 baris anggaran yang harus bisa difilter & diunduh staf desa/warga tanpa menambah Postgres. Katalog: **0 sebutan** `datasette` / `observable` / `evidence`. Pertanyaan: perlu server data, atau cukup statis? **Diuji nyata di VPS.**
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **Datasette** | github.com/simonw/datasette | Jelajah + publikasi data: SQLite → web UI, **JSON API**, CSV, facet, filter URL | Python 3.14, ASGI/uvicorn, SQLite 3.53.1 | ✅ **Apache-2.0** (LICENSE dibaca) | 11.854⭐ (subs 104) · 100 commit/60d · **1.0a49 (16 Des 2026)** · stable **0.65.7 rilis 8 Des 2026** | ✅ **PAKAI — panel internal staf desa** (bukan halaman publik) |
+| **datasette-lite** | github.com/simonw/datasette-lite | Datasette **di browser** (Pyodide/WASM) → bisa jadi situs statis mandiri | JS + Pyodide 314.0.8 | ✅ Apache-2.0 | 426⭐ (subs 3) · push 20 Des · npm `datasette-lite` **0.1.0-alpha.3**, **18,1 MB** (45 file) | ⚠️ UJI DULU — 18 MB, alpha; halaman terpisah saja |
+| **datasette-dashboards** | github.com/rclement/datasette-dashboards | Plugin dashboard (chart + layout) di atas Datasette | Python | ✅ Apache-2.0 | 178⭐ · push 21 Des | 🔸 belum diuji |
+| **datasette-agent** | github.com/datasette/datasette-agent | Agen LLM untuk Datasette (tanya data → SQL) | Python | ✅ Apache-2.0 | 134⭐ (subs 1) · created Nov 2025 · push 23 Des | 🔸 belum diuji (butuh LLM) |
+| ⚠️ **Observable Framework** | github.com/observablehq/framework | SSG untuk data apps / dashboard | TypeScript | ✅ ISC | 3.714⭐ (subs 28) · **0 commit/60d** (commit terakhir **15 Mei 2026**) · rilis 1.13.4 **Mar 2026** | 🚫 **BEKU** — jangan fondasi |
+| **Evidence** | github.com/evidence-dev/evidence | BI-as-code (markdown + SQL → situs) | TypeScript | ✅ MIT | 7.222⭐ (subs 38) · 100 commit/60d · **npm terakhir 40.1.8 (6 Feb 2026)** · repo **322 MB** | ⚠️ uji dulu — jangan clone |
+
+### 🧪 Uji nyata (VPS 2 vCPU/1,9 GB, 25 Des 2026 — DB APBDes sintetis 60 baris + view ringkas, 20 KB)
+
+| Aspek | Hasil |
+|---|---|
+| Install | `pip install datasette` → **0.65.7**; `-U datasette==1.0a49` → venv **61 MB / 44 paket** (Python 3.14.7, `pip` hanya ada di `/root/.hermes/tools/python-3.14.7*/bin/`) |
+| Boot | **0,77 s** (normal) · **0,47 s** dengan `-i` (immutable) · RSS **62 MB** (70 MB sesudah query) |
+| JSON `/apbdes/apbdes.json?_size=10` | 1.825 B · **14 ms** · `Content-Type: application/json` · `Cache-Control: max-age=5` |
+| Facet (`&_facet=bidang`, 60 baris) | 11.464 B · **6,7 ms** |
+| CSV `?_format=csv&_size=max` | 4.778 B · **3,7 ms** |
+| HTML tabel 20 baris | **55.658 B = 8.016 B gzip** · 151 ms · **baris dirender di server** (tanpa JS tetap terbaca, 1 `<table>`) |
+| Aset halaman (12 `<script>` + `app.css`) | **475.637 B mentah = 108.677 B gzip** (`app.css` 44,3 KB gz · `table.js` 23,4 KB gz) → **±117 KB gzip per permukaan** |
+| Gzip respons | ❌ **tidak ada** (`Content-Encoding` kosong) → wajib reverse proxy |
+| Ekspor saat build | `datasette apbdes.sqlite --get "/apbdes/apbdes.json?_size=max"` → **10.137 B** (60 baris) · CSV 4.778 B |
+
+### 🚨 Jebakan API 1.0 (semua kena hari ini)
+
+1. **1.0 = subcommand `serve`** (`datasette serve -i db.sqlite`), walau `datasette db.sqlite` masih jalan sebagai alias.
+2. **`--immutable` sekarang WAJIB argumen**: `--immutable` sendirian → `Error: Option '--immutable' requires an argument.` (rc 2). Yang benar: `-i/--immutable PATH` (path database), bukan flag.
+3. **`.csv` → 404 `Invalid format: csv`** → pakai `?_format=csv`.
+4. **`Accept: application/json` diabaikan** (server balas HTML 55 KB) → JSON hanya lewat ekstensi `.json`.
+5. **1.0 masih ALPHA & rilis mingguan** (a47 2 Des · a48 9 Des · a49 16 Des) → **pin versi**; stable 0.65.7 tetap dirawat (8 Des 2026).
+6. `datasette-lite` = **18,1 MB** (Pyodide 13,9 MB) — jauh di atas janji "halaman <300 KB" ⇒ hanya untuk halaman terpisah "jelajah data".
+
+### 🎯 Aturan produk
+
+1. **Datasette = alat staf desa / panel internal** (1 proses, 62 MB, `-i` read-only, SQLite) — **bukan** halaman publik situs desa (117 KB gz + butuh server).
+2. **Halaman publik tetap statis**: ekspor JSON **saat build** via `--get` (10 KB untuk 60 baris) → tabel + filter 1 file di Astro (pola pelajaran #93: grafik CSS 945 B gz).
+3. Kalau klien wajib punya "penjelajah data": taruh di subdomain internal ber-auth + reverse proxy (gzip), jangan di situs publik.
+4. Jangan pilih **Observable Framework** (0 commit/60d); Evidence tunggu diuji (npm 10 bulan, repo 322 MB).
+
+### 🔍 Catatan query
+`datasette in:name,description` → **bersih** (10 hasil relevan). `observable framework in:name,description` → 5 dari 8 zonk (`gofr-dev/gofr`, `RagaAI-Catalyst`, `evidently`) dan `evidence analytics in:name,description` → hampir semua palsu/zombie (NameSilo, Phasmophobia hack) → **pakai nama repo/proyek** (#40/#126).
+
+## 🗂️ ContentWriter / WebBuilder / SalesAgent — ARSIP & EKSTRAKSI KONTEN SITUS LAMA (monolith + trafilatura) — riset **2026-12-25** (rotasi: content)
+
+> Kebutuhan nyata: (a) **bukti keadaan** situs klien sebelum migrasi/redesign, (b) **triase 885 peserta lomba** (lihat grafik/teks tanpa buka browser), (c) migrasi konten situs lama → Astro. Katalog: **0 sebutan** `monolith` / `trafilatura` / `archivebox`.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **monolith** | github.com/Y2Z/monolith | Simpan halaman (HTML + CSS + gambar + font) → **1 file HTML mandiri** atau **MHTML** | Rust · **1 binary 8,28 MB** (`monolith-cli-linux-x86_64`) | ✅ **0BSD** (LICENSE dibaca: *"Permission to use, copy, modify … with or without fee"* — tanpa atribusi) | 15.691⭐ (subs 63) · 100 commit/60d · **v2.12.0 (2 Nov 2026)** · repo 5,8 MB | ✅ **PAKAI — arsip bukti** |
+| **trafilatura** | github.com/adbar/trafilatura | Ambil **teks utama + metadata** halaman → markdown/txt/JSON; crawler + CLI | Python (pip ke venv) | ✅ Apache-2.0 (LICENSE dibaca) | 7.376⭐ (subs 32) · 100 commit/60d · **v2.4.0 (23 Nov 2026)** · repo 62 MB | ✅ **PAKAI — triase/migrasi** (hasil = bahan, wajib edit manusia) |
+
+### 🧪 Uji nyata (25 Des 2026 · `layanan.desa.id` 57.473 B · `sidoarjokab.go.id` 199.720 B)
+
+| Aspek | layanan.desa.id | sidoarjokab.go.id |
+|---|---|---|
+| monolith default (`-I`) | **0,18 s** → 57.933 B (2 data-URI), RSS 10 MB | **1,33 s** → **14.701.104 B** (82 data-URI), RSS 91,8 MB = **74× bawaan** |
+| monolith `-I -i -F` (tanpa gambar & font) | — | **1.026.603 B · 0,82 s · RSS 20 MB** (**14× lebih kecil**) |
+| MHTML (`-m`) | **0,12 s** → 62.036 B | — |
+| Isolasi | `src="http` = **0**, `href="http` = 115 (link tetap ke luar), 10 `<script>`, `<title>` utuh | (sama) |
+| trafilatura `--markdown --with-metadata` | **0,33 s** · RSS 50,6 MB · 541 B | **1,23 s** · RSS 62,5 MB · 3.658 B |
+
+- Frontmatter trafilatura lengkap: `title · url · hostname · description · sitename · date · language: id · image · fingerprint · filedate` → siap jadi frontmatter Astro.
+- 🚨 **Kualitas teks mentah**: bold patah (`dimulai:**Kamis`), butir daftar kosong (`- \n  `), judul bagian ikut terbawa sebagai list → **jangan tayang tanpa edit manusia**.
+- ⚠️ **Disk VPS 75 % (9,6 G)** → 885 arsip default bisa makan gigabyte; selalu `-i -F` (atau `-j`) dan cek `ls -l` sebelum menyimpan.
+
+### 🎯 Aturan produk
+
+1. **Sebelum menyentuh situs klien** (migrasi/redesign): `monolith -i -F -o arsip/2026-12-25-slug.html URL` = bukti bisa dibuka offline, 1 file, tanpa dependensi.
+2. **Dokumen bukti/hukum** (permohonan, SK, pengumuman): simpan **MHTML** (`-m`) atau PDF (typst) — tahan dibuka bertahun-tahun.
+3. **Migrasi konten**: `trafilatura -u URL --markdown --with-metadata --output-dir out/` → frontmatter siap, teks tetap harus diperiksa staf.
+4. **Hanya untuk situs milik klien sendiri / bukti internal** — bukan menyalin situs orang (hak cipta).
+
+### 🔍 Catatan query
+`monolith web page in:name,description` → tepat (15,7k⭐ + 194⭐ ekstensi WASM-nya). `single-file webpage` = berisik (Obsidian export, tinyML, tugas kuliah) → nama proyek saja. `trafilatura` = langsung. Pembanding yang **belum** diuji: `KosmosisDire/obsidian-webpage-export` (1.378⭐, Markdown + PDF sekaligus), `ArchiveBox`.
