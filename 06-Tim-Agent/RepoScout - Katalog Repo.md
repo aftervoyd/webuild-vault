@@ -3369,3 +3369,52 @@ copier update --trust --defaults desa-pamekaran                                 
 
 ### 🔍 Catatan query
 `monolith web page in:name,description` → tepat (15,7k⭐ + 194⭐ ekstensi WASM-nya). `single-file webpage` = berisik (Obsidian export, tinyML, tugas kuliah) → nama proyek saja. `trafilatura` = langsung. Pembanding yang **belum** diuji: `KosmosisDire/obsidian-webpage-export` (1.378⭐, Markdown + PDF sekaligus), `ArchiveBox`.
+
+
+## 🔗 WebBuilder / SocialAgent — TAUTAN PENDEK: QR, bio IG, broadcast WA (`desa.id/v/<kode>`) — riset **2026-12-26** (rotasi: web dev × social media)
+
+> Kebutuhan nyata: kode pendek untuk **QR** (pelajaran #73 bilang URL 400 byte → 93 modul = 40 mm), **link di bio IG** UMKM, tautan di poster/WA. Katalog: **0 sebutan** `shlink` / `kutt` / `yourls` / `short link`.
+> Diuji NYATA di VPS (2 vCPU · 1,93 GB · Node 26.7.0 · **tanpa docker, tanpa PHP, tanpa cargo**).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **Kutt** | github.com/thedevs-network/kutt | URL shortener: custom slug, expiry, statistik klik, QR (client-side `qrcode.min.js`), API v2, OIDC | Node ≥20 · **SQLite default** (bisa Postgres/MySQL) · 1 proses · repo 5,5 MB | ✅ **MIT murni** (LICENSE dibaca, tak ada klausul tambahan) | 11.255⭐ (subs **78**) · **v3.2.7 (21 Des 2026)** · 2 commit/60d (15 sejak Jun 2026, 2 kontributor aktif → **lambat tapi hidup**) | ✅ **DIPAKAI — bila butuh statistik** (uji nyata di bawah) |
+| **YOURLS** | github.com/YOURLS/YOURLS | **Standar de-facto** shortener PHP, plugin banyak | PHP + **MySQL** · repo **511 MB** (vendor) | ✅ MIT (dibaca) | 12.333⭐ (subs 325) · 25 commit/60d · **v1.10.6 (30 Agu 2026)** · sejak 2012 | 🔸 CADANGAN — **QR hanya via plugin komunitas** (`seandrickson/YOURLS-QRCode-Plugin` **36⭐**); butuh PHP+MySQL (tak ada di VPS → **belum diuji**) |
+| **Shlink** | github.com/getshlink/shlink | Shortener API-first (REST 88-style), custom domain, statistik, **SQLite default di Docker** | PHP (RoadRunner) · docker 93,2 MB | ✅ MIT (dibaca) | 5.498⭐ (subs 18) · 66 commit/60d · **v5.2.1 (19 Des 2026)** · branch `develop` | ⚠️ butuh **`GEOLITE_LICENSE_KEY`** (akun MaxMind) + `IS_HTTPS_ENABLED` — akun eksternal wajib; **belum diuji** |
+| **chhoto-url** | github.com/SinTan1729/chhoto-url | Shortener Rust super-ringan, QR bawaan, expiry, tanpa manajemen user | Rust (Actix) · SQLite · docker `scratch` **5,8 MB** | ✅ MIT (dibaca) | 1.045⭐ (subs 7) · **100 commit/60d** · v7.11.16 (18 Des) | ⚠️ **rilis 0 aset** (docker-only) → **belum diuji** di VPS tanpa docker. Klaim README: <15 MB RAM (belum diverifikasi) |
+| *(alternatif nol-service)* | — | **1 file HTML redirect** di host statis yang sudah ada | HTML | — | **371 B / 239 B gzip** | ✅ **DEFAULT Webuild untuk QR/tautan cetak** |
+
+### 🧪 Uji nyata Kutt v3.2.7 (26 Des 2026 · `npm install --omit=dev` → migrate → `node server/server.js --production`)
+
+| Aspek | Hasil terukur |
+|---|---|
+| 🚨 **Install di Node 26.7.0** | **GAGAL** native build `better-sqlite3@11.8.1`: `error: 'class v8::Object' has no member named 'GetPrototype'` (V8 API berubah, `make` exit 2) → **obat: naikkan ke `better-sqlite3@13.2.0`** (prebuild linux-x64 ada) → install **8,7 dtk**, 213 paket, `node_modules` **218 MB** |
+| Migrasi | `npm run migrate` → **10 file, 0,9 dtk** · DB **106 KB** di `db/data` (**tanpa ekstensi**; `DB_FILENAME` default `db/data`) |
+| Boot | `GET /` → 302 dalam **0,09 dtk** · **RSS 206 MB** (stabil 200–209 MB sesudah beban) |
+| **Redirect tautan anonim** (tanpa hitungan) | **704 req/s** · p50 **1,02 ms** · p90 2,59 · p99 5,24 (500 req keep-alive) |
+| **Redirect tautan BER-hitungan** (2 tulis SQLite/hit, `journal_mode=delete`) | **63 req/s** · p50 **15,61 ms** · p99 26,03 → **11× lebih lambat** |
+| 🚀 **Setelah `PRAGMA journal_mode=WAL`** | **415 req/s** · p50 **1,75 ms** · p99 10,5 → **6,6×** (WAL 4,1 MB; `-shm` 32 KB) |
+| Aset UI shortener | `styles.css` 53,4 KB (**9,5** gz) + `htmx.min.js` 49,2 (15,8 gz) + `qrcode.min.js` 19,9 (7,0 gz) + `main.js` 11,7 (3,2 gz) = 134 KB mentah / **35,4 KB gz** · halaman login 3.795 B · ⚠️ **tanpa gzip** (`Content-Encoding` kosong) → reverse proxy |
+| Header redirect | `302`, **tanpa `Set-Cookie`** (privasi aman), body `text/plain` |
+| Statistik | disimpan **teragregasi**: 1 baris per tautan (`total`, `br_chrome`, `os_android`, `countries` json, `referrers` json) — 3 hit Chrome = 1 baris `total:3` |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **Auth JWT = COOKIE `token`**, bukan header. `passport.js`: `jwtFromRequest: req => req.cookies?.token` → **`Authorization: Bearer <jwt>` diabaikan SENYAP** → request dianggap anonim → `400 "Only users can use this field."` (pesan menyesatkan, seolah kita bukan user). Yang benar: `-H "Cookie: token=<jwt>"` atau **API key** (`POST /api/v2/auth/apikey` → header `X-API-Key`).
+2. **Nama field slug = `customurl`** (bukan `custom`). Field salah **tidak error** → `201` tapi alamat **acak** (`gysZF9`), slug hilang tanpa peringatan. Validasi: 1–64 char, tolak kata terlarang (`login`, `404`, …).
+3. **Tautan anonim tak pernah dihitung**: `if (link.user_id && !isBot)`. Mode publik (`DISALLOW_ANONYMOUS_LINKS=false`) = **statistik selalu 0** — jadi statistik = fitur "akun", bukan fitur shortener.
+4. **`isbot` 5.1.19**: `curl/8.5` = bot ✅, `WhatsApp/2.23.20.0 A` (fetcher preview) = bot ✅, **tapi in-app browser WhatsApp/IG/FB (UA Chrome + token app) = MANUSIA** ✅ → hitungan dari WA tetap masuk. (Pelajaran #83 terulang bentuknya: curl bukan pengguna.)
+5. **Alamat mati → `302` ke `/404`** (bukan HTTP 404 langsung). Pemeriksa tautan & monitor melihat **302 = sehat**; `curl -L` baru dapat 404 setelah 1 hop. Huruf salah (`/ykux4l`) juga ke `/404` → **kode case-sensitive**.
+6. **Kode acak default 6 char campur huruf besar** (`YkUX4L`) → untuk tautan yang diketik/QR desa set **`LINK_CUSTOM_ALPHABET=abcdefghkmnpqrstuvwxyz23456789`** → terverifikasi jadi `27ftf9`, `zsnyy6`, `t36urt`.
+7. `securekey` = JWT default dev; **produksi wajib set `JWT_SECRET`** (env.js: `str({ devDefault: "securekey" })`).
+
+### 🎯 Aturan produk
+
+1. **Untuk situs desa statis: tautan pendek = 1 file HTML 371 B (239 B gz)** di host yang sudah ada (`<meta http-equiv="refresh" content="0;url=…">` + `rel=canonical` + `robots noindex`) → **nol service, nol database, nol data pribadi**. Ini default Webuild untuk QR/kartu nama/poster.
+2. **Kalau klien benar-benar minta "berapa yang klik"** → Kutt 1 proses + SQLite: **set WAL**, batasi 1 tautan per kunjungan (jangan dipakai untuk 885 situs), reverse proxy untuk gzip. RSS **206 MB** → di VPS 1,9 GB ini harus dihitung (sisa RAM ±300 MB) — layanan pertama yang mati saat memori sempit.
+3. **Jangan pasang Shlink** kalau tak mau daftar MaxMind (`GEOLITE_LICENSE_KEY` wajib) — dan jangan YOURLS kalau butuh QR (plugin 36⭐).
+4. Kode pendek untuk QR: pakai **huruf kecil semua + 5–6 char** (QR alfanumerik lebih kecil), dan **jangan** taruh NIK/nomor di URL (pelajaran #73).
+5. Jangan panggil API Kutt dengan Bearer; dokumentasikan **cookie `token` / `X-API-Key`** di snippet kita.
+
+### 🔍 Catatan query
+`url shortener in:name,description+stars:>1000+pushed:>2025-06-01` → **bersih & tepat** (8 hasil, semua relevan: YOURLS, Kutt, Shlink, zws, Cloudflare worker, short-url, awesome-list, chhoto-url). `short link self-hosted in:name,description` → 10 hasil **kecil semua** (≤171⭐) → buang. `shlink`/`kutt` langsung ke nama repo (tapi `kutt` menyeret `kutty`, `kuttl`, `kutta`) → **pakai `owner/repo`**.
