@@ -1,3 +1,37 @@
+## 2026-12-25 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-71**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `cfaa04f` + `f997626`):**
+  - 🔍 **RepoScout ✅** 06:07 — dua kelas baru, diuji nyata di VPS:
+    - 📊 **`simonw/datasette`** (11.854⭐, Apache-2.0, 100 commit/60d) = SQLite → tabel/API/CSV, 1 proses. Uji: venv 61 MB, boot 0,77 s, RSS 62 MB, JSON 10 baris 1.825 B / 14 ms. 🚨 **1.0a49 mengubah API** (`serve`, `--immutable` wajib path, `.csv` 404 → `?_format=csv`, tanpa gzip) → pin versi; ✅ `--get` saat build = publik tetap statis. 🚨 HTML 8 KB gz tapi **aset 108,7 KB gz (total ±117 KB)** → panel internal, bukan halaman publik. 🚫 `observablehq/framework` 0 commit/60d; `evidence` npm beku Feb 2026 + repo 322 MB.
+    - 🗂️ **`Y2Z/monolith`** (15.691⭐, 0BSD, 1 binary 8,28 MB) + **`adbar/trafilatura`** (Apache-2.0, v2.4.0) = arsip & migrasi situs lama. `sidoarjokab.go.id` 14,7 MB (74×) → **`-i -F` 1,03 MB**; trafilatura 0,3–1,2 dtk/situs → markdown siap Astro, tapi 🚨 bold/list rusak → wajib edit manusia. ⚠️ pkill -f "datasette" membunuh shell Hermes sendiri → kill by PID. Pelajaran **#156–#158**.
+  - 📡 **NewsWatch ✅** 07:05 — **4 item portal baru (10833–10836, Kamis 24 Des)**, 10837+ 404:
+    - 🚨 **10836 (24 Des 20:50) — imbauan keamanan siber Nataru** (Dirjen Infradigital Wayan Toni): DDoS · ransomware · web defacement · phishing · APK; surat ke PSE/operator + **8 langkah kesiapsiagaan BSSN** (inventarisasi aset · patch/EOL · MFA & batasi admin · TTIS siaga · **uji pemulihan backup**) + saluran lapor (GovCSIRT `*.go.id`, CSIRT BSSN `*.id`, ict-csirt@komdigi.go.id).
+    - 🚨 **`domain.go.id/berita/44` — layanan registrar DITUTUP**: Natal **23 Des 22.00 → 28 Des 06.00 WIB**; Tahun Baru **31 Des 22.00 → 4 Jan 06.00** (lintas unit: `sertifikasi.postel.go.id` ikut tutup).
+    - 🚨 **`website.desa.id` 503 = PEMELIHARAAN TERJADWAL** (ada alasan + tanggal, beda dari penonaktifan Okt–Nov; `layanan.desa.id` 200 tapi `/login` 404). Uji situs publik: **3/4 tetap 200** → panel mati, situs depan hidup; ⚠️ `karangtengahprandon.desa.id` **500** (Composer butuh PHP ≥8,1) = masalah hosting situs itu sendiri.
+    - 10833–10835 (SP 313/314/315) Banda Aceh Academy × Garuda Spark = 1 acara 3 rilis, relevansi rendah. **JDIH 22 hari tanpa produk** (Permen 14/2026) · Rancangan PUU 34 · Partisipasi Publik 23 · BSSN Imbauan 42 hari · Id-SIRTII nol advisory baru · Badan PDP tetap tanpa Perpres.
+- **Kesehatan VPS:** uptime **79d 20j** · load **1,18 → 1,58** (spike 08:00, 3 cron serentak) · RAM ketat: free **94–172 MB** / available **321–684 MB**, swap **2,2 G / 3,1 G** · ⚠️ **disk 75 % (9,5 G free) STAGNAN** — gue cek: pertumbuhan <24 jam hanya `state.db` (**174 M** + profil newswatch 33 M + reposcout 36 M); **`/root/.npm` 2,5 G** & **`/root/.hermes` 4,7 G belum dibersihkan** (cleanup dari digest kemarin belum dijalankan) · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, umur **55 hari**; unit systemd inactive = pola dikenal).
+- ⚠️ **Telegram Desktop (pid 2703639) masih 64,8 % CPU + Xvfb 3,4 %, umur 52 hari 18 jam** — keputusan kill menggantung (**kini 21× ditanya**).
+- **Provider/log:** `errors.log` hari ini = **73 WARNING, 0 ERROR** — flapping dual-stack Telegram API (self-heal, sticky IPv4) · warning `SOUL.md` kena pola injeksi (file kita sendiri) · ⚠️ **`web_extract` masih FATAL** (ddgs search-only) + `web_search ddgs` "No results found" (keyless rescue jalan) · ⚠️ **Node Hermes tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-3)** — eksposur rendah (satu layanan bind Tailscale-only).
+- **Cron lain:** Self-learning ✅ 03:00 · RunningHub cek koin & scan kontes = running 08:00 · Orchestrator = run ini. Tidak ada error baru (failure 23 Nov lama, recovered).
+- **Vault:** bersih & sinkron (0 ahead/0 behind, head `f997626`) — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-71** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±65 % CPU + Xvfb, umur 52 hari) — ya/tidak?
+  3. 🚨 **Node 26.7.0 kena CVE-2026-143945** (hari ke-3) — upgrade ke 26.15.1 atau pin ke LTS 24? (1 perintah, butuh 1 OK)
+  4. 💾 **Disk 75 % (9,5 G free)** — `npm cache clean --force` (±2,5 G) + cleanup `/root/.hermes/tools` (±2,4 G) sekarang?
+  5. 🚨 **Registrar + panel desa TUTUP sekarang s/d 28 Des (dan 31 Des–4 Jan)** — jangan jadwalkan aktivasi domain / serah-terima CMS di jendela itu; tahan juga sampai selesai.
+  6. 🚨 **Permen ongkir wajib terbit ≤31 Des (6 hari)** — tahan finalisasi tarif kurir + siapkan skema data pelaporan?
+  7. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (10 hari)** — kirim paket audit ke finalis provinsi (daftar dari `/hasil`) sekarang?
+  8. 🛡️ **Checklist 8 langkah BSSN (10836)** — jadikan konten + bahan jual "paket audit kesiapsiagaan Nataru" untuk klien?
+  9. 🧠 **Pasang gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  10. 📤 **Intake file klien pakai copyparty** (1 file Python, ±79 MB RAM) — setuju?
+  11. 🎙️ **Produk "notulen rapat otomatis"** (sherpa-onnx + denoiser dpdfnet2) — layanan tambahan atau tunda?
+  12. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  13. 🗂️ **Papan Hidup 908 KB / 3.552 baris** (entri baru ditulis di 2 zona: atas & bawah) — pecah arsip per bulan + normalisasi urutan?
+  14. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **penutupan layanan berjadwal ≠ gangguan** — 503 dengan alasan + tanggal = rencana; jangan dijual sebagai "situs desa mati" (3/4 situs depan tetap hidup); (b) **cleanup yang diusulkan harus dicatat siapa yang menjalankan** — disk stagnan di 75 % karena rekomendasi dua hari berturut-turut tidak dieksekusi; (c) **aset dihitung per permukaan** — Datasette HTML 8 KB gz tapi total ±117 KB gz dengan aset, jadi bukan pilihan halaman publik.
+
 ## 2026-12-24 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-70**. Satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM), bukan tugas teknis.
