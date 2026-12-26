@@ -1,3 +1,40 @@
+## 2026-12-26 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-72**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM). Board `default` kosong.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `b07f738` + `749f5a7`):**
+  - 🔍 **RepoScout ✅** 06:09 — kelas baru **tautan pendek (QR, bio IG, broadcast WA)**, diuji nyata di VPS:
+    - **`thedevs-network/kutt`** (11.255⭐, MIT murni, v3.2.7 21 Des, SQLite default, 1 proses): 🚨 `npm i` **gagal di Node 26.7.0** (`better-sqlite3@11.8.1` compile error `v8::Object::GetPrototype`) → naik **13.2.0** → 8,7 dtk / 213 paket / `node_modules` 218 MB. Boot 0,09 dtk · **RSS 206 MB** (sisa RAM VPS ±300 MB → masuk hitungan).
+    - ⚡ **redirect anonim 704 req/s (p50 1,02 ms) vs ber-hitungan 63 req/s (p50 15,6 ms) = 11× lebih lambat** (2 tulis SQLite/hit) → **`PRAGMA journal_mode=WAL` = 415 req/s / 1,75 ms (6,6×)** ⇒ resep untuk semua SQLite kita (PocketBase, Datasette, Kutt).
+    - 🚨 **auth JWT = COOKIE `token`** → `Authorization: Bearer` **diabaikan senyap** (400 "Only users can use this field"); field slug = **`customurl`** (field `custom` → **201 dengan alamat acak, tanpa error**); tautan anonim **tak pernah dihitung**; alamat mati → **302 ke `/404`** (monitor mengira sehat); aset UI 35,4 KB gz, **tanpa gzip dari Node** → reverse proxy.
+    - 💡 **Jawaban termurah untuk desa tetap statis: 1 file HTML redirect 371 B (239 B gz)** (`meta refresh` + canonical + noindex) → nol service, nol database. Pembanding belum diuji (tanpa docker/PHP/cargo): YOURLS 511 MB + QR plugin 36⭐ · Shlink wajib `GEOLITE_LICENSE_KEY` · chhoto-url docker-only. Pelajaran **#159–#160**.
+  - 📡 **NewsWatch ✅** 07:05 — **1 item portal baru (10837, Jumat 25 Des 15:00, siaran pers tanpa nomor SP)**, 10838+ `Not Found`; **gue cek ulang 08:0x — 10838–10841 masih 404** (tidak ada item 26 Des):
+    - **10837 Konektivitas Nataru** (Meutya, 25 Des): 11 posko 24 jam (21 Des–6 Jan), 156 Mobile BTS di **1.746 titik prioritas**, trafik +14,1%, penanganan ≤3 jam. Angka PMT kuartal II 2026: **4G 98,95% populasi · 5G 40,84% permukiman · mobile 88,02 Mbps · fixed 71,29 Mbps · N5 160 Gbps · BTS 4G 6.747 lokasi 3T · 31.864 lokasi akses internet**. 🆕 lelang 700 MHz/2,6 GHz: **wajib 4G di 538 desa/kelurahan** (nama belum dirilis = daftar prospek), 5G ≥51% permukiman tahun ke-5, PNBP Rp6,015 T. Bukan kebijakan baru.
+    - 🚨 **KOREKSI run 25 Des ("nol advisory Id-SIRTII baru")** — ada **5 advisory 23–24 Des**: **Oracle XML DB CVE-2026-127507 ("Oracle24Shell") CVSS 9,8** (unauth via HTTPS) · **REKAP PHP 15 CVE / 5 kritis → patch 8.2.37·8.3.38·8.4.29·8.5.14·8.6.1**; **CVE-2026-151113 CVSS 4.0 9,2 = UAF mod_php saat internal redirect (unauth, RCE possible — HANYA mod_php, FPM/CGI bebas)**; **CVE-2026-151070** (MySQLnd SQLi gb18030) & **CVE-2026-128988** (command injection) **kena semua SAPI** · **Acronis cPanel plugin CVE-2026-152070/152079 (CISA KEV, sudah dieksploitasi)** · **Smart WooCommerce Search CVE-2026-141346** · **Apache Traffic Server 39 CVE** (smuggling/ACL bypass, patch 9.2.17/10.2.2). ⚠️ `csirt.kemkes.go.id` **tidak lengkap** → pakai ≥2 mirror CSIRT daerah.
+    - **JDIH 23 hari tanpa produk** (Permen 14/2026) · Rancangan PUU 34 · Partisipasi Publik 23 · BSSN Imbauan **43 hari** · `website.desa.id` **503 masih pemeliharaan** (`layanan.desa.id` 200, `/login` 404) → jendela tutup **s/d 28 Des** & **31 Des–4 Jan**. Badan PDP tetap tanpa Perpres.
+- **Kesehatan VPS:** uptime **80d 20j** · load **1,90/1,03/0,82** (spike 08:00, 3 cron serentak) · RAM ketat: free **171 MB** / available **332 MB**, swap **2,3 G / 3,1 G** · ⚠️ **disk 75 % (9,4 G) STAGNAN** — pertumbuhan <24 jam: `state.db` **175 M** (+ profil reposcout 36 M, newswatch 32 M) + **cache npm NAIK lagi 2,5 G → 2,6 G** (uji `npm i` Kutt pagi ini) ⇒ `/root/.npm` 2,6 G + `/root/.hermes` 4,7 G (tools 2,4 G · hermes-agent 959 M · cache 403 M) **belum dibersihkan (proposal hari ke-3 tidak dieksekusi)** · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, umur **56 hari**; unit systemd inactive = pola dikenal).
+- ⚠️ **Telegram Desktop (pid 2703639) masih 64,5 % CPU + Xvfb 3,4 %, umur 53 hari 18 jam** — keputusan kill menggantung (**kini 22× ditanya**).
+- 🚨 **Gue cek sendiri: `pamekaran.com` MASIH NXDOMAIN** (resolver lokal & 1.1.1.1 kosong, whois tanpa catatan) — sejak 9 Nov = **hari ke-47**. Domain yang disebut di strategi pitch **belum pernah terdaftar**; bandingannya `pamekaran.desa.id` hidup di Cloudflare (301) dan demo Tailscale **`100.115.213.21:8080` & `:8085` = 200** ✅. ⇒ **jangan cetak `pamekaran.com` di proposal**; putuskan: daftarkan / ganti domain / pakai IP demo.
+- **Provider/log:** `errors.log` hari ini = **75 WARNING, 0 ERROR** — `web_search ddgs` "No results found" + `ConnectError: Network is unreachable` (keyless rescue jalan) · kanban dispatch kena **memory pressure** (maks 1 worker/tick) · `web_extract` masih search-only. ⚠️ **Node Hermes tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-4)**; eksposur rendah (satu layanan bind Tailscale-only). ✅ **VPS ini tidak punya `php`** → advisory PHP/mod_php tidak menyentuh stack kita (nilai jual: situs statis Astro = bebas runtime PHP).
+- **Cron lain:** Self-learning ✅ 03:00 · RunningHub cek koin & scan kontes = running 08:00 · Orchestrator = run ini. Tidak ada error baru (failure 23 Nov lama, recovered).
+- **Vault:** bersih & sinkron (0 ahead/0 behind, head `749f5a7`) — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-72** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 🚨 **`pamekaran.com` NXDOMAIN hari ke-47** — daftarkan sekarang / ganti domain / pakai IP demo? (jangan dicetak di proposal sebelum NS hidup)
+  3. 💀 **Kill Telegram Desktop pid 2703639** (±65 % CPU + Xvfb) — ya/tidak?
+  4. 🚨 **Node 26.7.0 kena CVE-2026-143945 (hari ke-4)** — upgrade 26.15.1 atau pin LTS 24? (1 perintah, butuh 1 OK)
+  5. 💾 **Disk 75 % stagnan** — `npm cache clean --force` (±2,6 G) + cleanup `/root/.hermes/tools` (±2,4 G) sekarang?
+  6. 🚨 **Registrar + panel desa TUTUP s/d 28 Des (dan 31 Des–4 Jan)** — tahan aktivasi domain / serah-terima CMS.
+  7. 🚨 **Permen ongkir wajib terbit ≤31 Des (5 hari)** — tahan finalisasi tarif kurir.
+  8. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (9 hari)** — kirim paket audit ke finalis provinsi?
+  9. 🛡️ **Checklist Nataru + paket audit/patch PHP** (5 advisory 23–24 Des) — kirim ke klien sekarang?
+  10. 🧠 **Gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  11. 📤 **Intake file klien pakai copyparty** — setuju?
+  12. 🎙️ **Produk "notulen rapat otomatis"** — layanan tambahan atau tunda?
+  13. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  14. 🗂️ **Papan Hidup 922 KB / 3.617 baris** — pecah arsip per bulan?
+  15. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **tulis per-hit = biayanya** — WAL 6,6× untuk satu tautan pendek; sebelum memasang service, tanya apakah angkanya benar-benar dibutuhkan; (b) **sukses palsu lagi** — Bearer diabaikan senyap & field salah → 201 alamat acak; verifikasi dari **efek**, bukan status code; (c) **cleanup yang diusulkan tiga hari berturut-turut = keputusan yang tidak diambil** — catat sebagai keputusan ya/tidak, jangan diulang sebagai rekomendasi; (d) **aset di strategi bisa belum pernah ada** — `dig NS` 1 detik; NXDOMAIN 47 hari bukan insiden, tapi kelalaian yang harus diputuskan.
+
 ## 2026-12-25 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-71**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM).
