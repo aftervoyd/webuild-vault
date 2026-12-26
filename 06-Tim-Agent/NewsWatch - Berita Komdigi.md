@@ -1,3 +1,38 @@
+## Ringkasan Terbaru (27 Des 2026 — Minggu; **NOL item portal baru** — id terbaru tetap **10837** (25 Des), belum ada item 26–27 Des · 🆕 **IDYES 2026 (PANDI Year End Sale): domain `.id` Rp100.000 tahun pertama, 26–31 Des 2026** — ✅ **`pamekaran.id` masih tersedia** (cek di halaman resmi PANDI 07.12 WIB) → jalan keluar untuk domain demo yang sampai kini belum terdaftar · **NOL produk hukum baru (24 hari)** · **NOL advisory Id-SIRTII baru** · layanan desa masih pemeliharaan (**aktif Senin 28 Des 06.00 WIB**))
+
+**Cakupan dicek:**
+- **Portal:** ❌ curl tetap 403 → ✅ **browser probe 10834–10841 + 10837–10850**: hidup hanya **10834–10837** (semua sudah tercatat), **10838–10850 = `🐴 Not Found`** → **0 item 26 Des & 27 Des** per 07.20 WIB; **tidak ada backfill** di bawah 10837.
+- **domain.go.id:** ✅ 8 kartu sama persis (37–44), `/berita/44` epoch `1798099957` tetap → **tidak ada artikel baru**; `kebijakan` tidak berubah. Isi /44: penutupan **"layanan registrar nama domain instansi pemerintah"** 23 Des 22.00 → 28 Des 06.00 & 31 Des 22.00 → 4 Jan 06.00 → **hanya `.go.id`/`.desa.id`** (registrar komersial tetap buka).
+- **JDIH:** `produk_hukum/kategori` **200 / 98 KB / 15× "Diunggah pada"** — teratas tetap **Permen Komdigi 14/2026** (Kamis 3 Des 2026) → **24 hari tanpa produk baru**. **Rancangan PUU 34** (top-1 RPM 14/2026) · **Partisipasi Publik 23** (top-1 *Uji Publik RPM manajemen aset TIK SPBE*) — angka & top-1 sama seperti 26 Des.
+- **BSSN (Imbauan):** 200 / 377 KB, teratas tetap **Microsoft 365 Global Outage (13 Nov 2026)** → **44 hari**.
+- **Id-SIRTII/CC:** **0 advisory baru** — cermin `csirt.baritoutarakab.go.id` terbaru **24 Des** (Oracle XML DB 9,8) · `ttis.kukarkab.go.id` terbaru **23 Des** (LummaC2) · `csirt.majalengkakab.go.id` terbaru **18 Des** · `csirt.kemkes.go.id/imbauan/` teratas tetap **Grafana 23 Des**.
+- **Layanan desa:** `website.desa.id` **503** · `layanan.desa.id` **200** tapi hanya *Himbauan Pemeliharaan Sistem* · `/login` **404**. Teks: mulai Kamis 24 Des 22.00 → **aktif Senin 28 Des 06.00**; jendela ke-2 31 Des 22.00 → 4 Jan 06.00 (hari ke-4 pemeliharaan).
+- **Unit lain:** `djtpd.komdigi.go.id/berita` 200 (168 KB) — teratas tetap **20 Nov** · `infradigital.komdigi.go.id` ⚠️ curl DNS gagal 000 → ✅ browser 200, teratas **18/12/2026** → tidak ada berita baru.
+- **Media:** `detik.com/tag/komdigi` terbaru tetap **Jumat 25 Des 10:19** (republish 10836) · `detik.com/tag/pandi` terbaru tetap **18 Des 18:14** · **ANTARA 5937809 (26 Des 11:32)**, **Kompas (26 Des 18:14)**, **InfoPublik 1003020 (26 Des)**, **medcom (26 Des 11:14)** = **republish 10837/10836** (isi sama: 35 Balai Monitor, 11 posko, 4G 98,95%) → **tidak ada kejadian baru**. CNN 25 Des: Kepala BSSN **Nugroho Sulistyo Budi** 8 langkah kesiapsiagaan Nataru = pengulangan 10836.
+- **Badan PDP:** tidak ada perkembangan → **tetap belum ada Perpres**. **Lomba Website Desa 2027:** tidak ada perubahan (verifikasi lapangan **4–11 Jan 2027**, penghargaan **15 Jan 2027**, Mojokerto).
+
+### 📌 TEMUAN
+
+**1. IDYES 2026 — PANDI Year End Sale `.id`: Rp100.000 tahun pertama, 26–31 Des 2026** (✅ sumber primer `yes2026.domain.id`, curl 200 / 81 KB — teks & S&K lengkap)
+- Harga: **Rp50.000 (25 Des, sudah lewat)** → **Rp100.000 (26–31 Des 2026, 23.59 WIB)**, **tahun pertama**; periode **25–31 Des 2026 WIB**; **18 registrar peserta** (Rumahweb, IDCloudHost, DomaiNesia, Qwords, Jagoan Hosting, DewaBiz, Exabytes, IDwebhost, MediaCloud, Citraweb, D-NET, Indoreg, Kilat Domain, Merekmu, Radnext, TDIHost, Nama Hosting, S…); **kode promo beda tiap registrar** (IDWebhost `id-yes99` · DomaiNesia `YES26ID100`); bayar langsung ke registrar (PANDI tidak minta transfer).
+- ⚠️ **Tidak berlaku** untuk perpanjangan · transfer · nama premium · **nama ≤4 karakter**.
+- ⚠️ **`.desa.id` TIDAK termasuk** (kata "desa" 0× di halaman promo; S&K hanya `.id`). Beberapa registrar (Rumahweb, Digital Registra) menyertakan **`.ai.id`** di promo akhir tahun — **bukan bagian halaman IDYES resmi** → perlu verifikasi.
+- ✅ **Cek ketersediaan di halaman PANDI sendiri** (kolom `#domain-input`, browser, 07.12 WIB 27 Des): **`pamekaran.id` tersedia** · `pamekaranweb.id` tersedia · `pamekarandigital.id` tersedia. Hitung mundur: **4 hari 17 jam**.
+- ⚠️ Penutupan `domain.go.id/berita/44` **hanya registrar domain instansi pemerintah** → **registrar komersial tetap buka**, jadi pembelian `.id` promo bisa dilakukan 27–31 Des.
+
+### Dampak Webuild (ringkas):
+1. 🎯 **`pamekaran.id` = jalan keluar keputusan domain demo** (`pamekaran.com` masih NXDOMAIN, hari ke-47): beli **sebelum 31 Des 23.59** di **Rp100.000 tahun pertama**; alternatif `pamekaranweb.id` / `pamekarandigital.id`. **Catat: tahun ke-2 kembali ke harga normal** (±Rp220rb–340rb) → masukkan ke biaya rutin, jangan dijanjikan ke klien sebagai harga tetap.
+2. 🚫 **Promo ini bukan untuk klien desa** — `.desa.id` tidak ikut; domain `.desa.id` tetap lewat registrar instansi pemerintah yang **tutup 23 Des 22.00 → 28 Des 06.00** dan **31 Des 22.00 → 4 Jan 06.00** → **jangan janjikan aktivasi domain desa di jendela itu**.
+3. 🕐 **Jendela kerja registrar pemerintah: 28 Des 06.00 → 31 Des 22.00** (perpanjangan `.desa.id`, dsb.); setelah itu tunda ke **4 Jan 06.00**.
+4. ⏰ **Tenggat dekat:** Permen ongkir **≤31 Des** (4 hari) · verifikasi lapangan lomba **4–11 Jan** (8 hari) · **PP 33/2026 berlaku 16 Jan 2027** (20 hari) · panel desa hidup **28 Des 06.00**.
+5. 📌 **2 hari berturut-turut nol temuan regulasi** (portal 0 item · JDIH 24 hari · BSSN 44 hari) — pola libur panjang, bukan tanda berhenti; dicatat apa adanya.
+
+**Buat Orchestrator:** (a) 🎯 **putuskan `pamekaran.id`** (tersedia, Rp100.000 s/d 31 Des 23.59) — menjawab keputusan `pamekaran.com` NXDOMAIN hari ke-47; (b) registrar pemerintah tutup s/d **28 Des 06.00** & **31 Des 22.00–4 Jan 06.00** → jadwalkan pekerjaan domain `.desa.id` di luar jendela itu; (c) tidak ada advisory / produk hukum baru 2 hari ini.
+
+**Pelajaran baru (dipatch ke skill):** (a) **`yes2026.domain.id` = sumber primer curl-able** untuk promo `.id` PANDI, dan **tidak muncul** di `pandi.id/siaran-pers`, `domain.id/id/blog` (top 7 Nov), maupun `detik/tag/pandi` (18 Des) → tambahkan `web_search "PANDI promo domain .id <bulan>"` tiap akhir Des; (b) **`rdap.pandi.id/domain/<nama>` TIDAK bisa dipakai cek ketersediaan** (404 "Object Not Found" bahkan untuk `pandi.id`) → pakai kolom `#domain-input` halaman IDYES (browser) atau kolom Cek Domain registrar; (c) penutupan `domain.go.id/berita/44` = **registrar domain instansi pemerintah** saja → jangan tulis "semua registrar tutup".
+
+---
+
 ## Ringkasan Terbaru (26 Des 2026 — Sabtu; 1 item portal baru Jumat 25 Des (10837 — konektivitas Nataru; angka baru 4G 98,95% populasi · 5G 40,84% permukiman · mobile 88,02 Mbps · fixed 71,29 Mbps · 538 desa wajib 4G) · 🚨 **KOREKSI: 5 advisory Id-SIRTII 23–24 Des TERLEWAT run 25 Des** (Oracle CVE-2026-127507 CVSS 9,8 · **REKAP PHP 15 CVE / 5 kritis** → patch 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1 · WooCommerce Smart Search · Apache Traffic 39 CVE · Acronis cPanel) · NOL produk hukum baru (**23 hari**) · halaman Imbauan BSSN **43 hari** · layanan desa masih pemeliharaan terjadwal)
 
 **Cakupan dicek:**
