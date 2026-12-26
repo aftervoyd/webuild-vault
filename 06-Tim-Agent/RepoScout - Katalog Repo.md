@@ -3418,3 +3418,51 @@ copier update --trust --defaults desa-pamekaran                                 
 
 ### 🔍 Catatan query
 `url shortener in:name,description+stars:>1000+pushed:>2025-06-01` → **bersih & tepat** (8 hasil, semua relevan: YOURLS, Kutt, Shlink, zws, Cloudflare worker, short-url, awesome-list, chhoto-url). `short link self-hosted in:name,description` → 10 hasil **kecil semua** (≤171⭐) → buang. `shlink`/`kutt` langsung ke nama repo (tapi `kutt` menyeret `kutty`, `kuttl`, `kutta`) → **pakai `owner/repo`**.
+
+
+## 📸 WebBuilder / DesignerBot — UNGGAH FOTO DARI HP: kompresi + potong DI BROWSER, tanpa library — riset **2026-12-27** (rotasi: web dev × design/UI)
+
+> Kebutuhan nyata: **staf desa memotret kegiatan/produk dengan HP lalu mengunggah ke CMS** (foto 1–4 MB). Katalog: **0 sebutan** `browser-image-compression`, `compressorjs`, `cropperjs`, `cropper`, `react-image-crop`. Sudah ada: `sharp` (encode saat build, #77/#78), Squoosh (alat manual, 0 commit/60d), placeholder LQIP (#147).
+> Diuji NYATA di Chromium headless VPS (2 vCPU · 1,93 GB · Node 26.7.0 · npm 11.19.0). Foto uji: `kopi-0.jpg` 3.954.506 B (**ternyata PNG** — magic `89 50`), `pasar-0.jpg` 1.257.469 B (1920×1280, detail tinggi), `kerupuk-0.jpg` 942.018 B (1920×2560).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **browser-image-compression** | github.com/Donaldcwl/browser-image-compression | Kompresi gambar di browser: `maxSizeMB`, `maxWidthOrHeight`, Web Worker, `onProgress`, `preserveExif`, `exifOrientation` | Vanilla JS (ESM/UMD) · **esm 56.841 B / gzip 20.452** · repo 15 MB | ✅ **MIT** (LICENSE dibaca: © 2019 Donald Chan) | 1.724⭐ (subs **9**) · **0 commit/60d** · rilis terakhir **v2.0.2 (Mar 2023)** · push Mar 2024 | 🔸 **CADANGAN** — hanya bila butuh jaminan `maxSizeMB`. 20,5 KB gz = **6,7% anggaran 300 KB** → muat di **halaman admin**, jangan halaman publik; `useWebWorker:false` / `libURL` lokal |
+| **miniscript kita** | `/root/repos/imgup-test/miniscript.mjs` | `createImageBitmap → OffscreenCanvas → convertToBlob(webp)` + resize max sisi; opsional loop q untuk target ukuran | Vanilla JS, **742 B / gzip 450** | milik kita | **450 B gz = 45× lebih kecil** dari library | ✅ **DEFAULT Webuild** untuk unggah foto CMS (uji nyata di bawah) |
+| **Cropper.js** | github.com/fengyuanchen/cropperjs | UI potong/crop + zoom/rotate (v2 = **Web Components**) | ESM · `cropper.min.js` 50.904 B / **gzip 15.032** · **tanpa file CSS** (shadow DOM) · repo 17 MB | ✅ **MIT** (LICENSE dibaca: © 2015–present Chen Fengyuan) | 13.932⭐ (subs 165) · 4 commit/60d · **v2.3.1 (16 Okt 2026)** | 🔸 **CADANGAN** — API v2 **putus** dari v1 (`getCroppedCanvas` → `sel.$toCanvas`); set area dengan `$change()` eksplisit; uji visual di PC user |
+| react-image-crop | github.com/dominictobias/react-image-crop | Crop responsif untuk React | React/TS | ✅ ISC (`LICENSE.md`) | 4.108⭐ (subs 25) · **12 commit/60d** · v12.0.1 (22 Des 2026) | 🔸 hanya bila komponennya React (kita Astro → hindari) |
+| JavaScript-Load-Image | github.com/blueimp/JavaScript-Load-Image | Load/scale/rotate + EXIF orientation | Vanilla JS | ✅ MIT (`LICENSE.txt`) | 4.452⭐ (subs 155) · **0 commit/60d sejak 2021** | 🚫 **TUGASNYA SUDAH PINDAH KE PLATFORM** (`createImageBitmap` memutar EXIF sendiri) — pelajaran #58 |
+| Squish (addyosmani) | github.com/addyosmani/squish | App batch kompresi di browser (AVIF/JPEG XL/PNG/WebP via jSquash WASM) | React + Vite + WASM | ✅ MIT (LICENSE dibaca) | 1.050⭐ (subs 5) · **0 commit/60d** (Jan 2025) · repo 135 KB | 🔸 alat internal; AVIF = `@jsquash/avif` unpacked **8,36 MB** → berat |
+
+### 🧪 Uji nyata (27 Des 2026 · Chromium headless 1280×577 · file lokal via `python3 -m http.server`)
+
+| Jalur | Opsi | Keluaran | Waktu |
+|---|---|---|---|
+| browser-image-compression | `maxSizeMB:0.3, maxWidthOrHeight:1600` | kopi(PNG)→ **241.386 B JPEG 1371×779** · pasar→ 249.086 B **822×1236** · kerupuk→ 297.600 B | 362 / 366 / 322 ms (worker) · **202 ms main** |
+| sama | `maxSizeMB:0.15, maxWidthOrHeight:1200, fileType:'image/webp'` | kopi → **115.168 B** webp 1028×583 | 558 ms |
+| **miniscript 450 B gz** | max **1600**, webp **q0.8** | kopi 277.538 · kerupuk **207.872** (1200×1600) · pasar **623.268** | 367 / 291 / 396 ms |
+| sama | max **1200**, **q0.75** | kopi 159.900 · kerupuk 109.094 · pasar 346.710 | 183–229 ms |
+| sama | + loop turun q sampai ≤250 KB | kopi 218.200 (458 ms) · pasar **336.376 setelah 1.907 ms — mentok di q0.3** | — |
+
+Sweep `pasar-0` (webp): 1200·q0.8 **394.682** · q0.7 329.460 · q0.6 306.132 · q0.5 281.154 · **960·q0.75 221.002** · 960·q0.6 195.190.
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **AVIF di canvas = PNG SENYAP.** `cv.convertToBlob({type:'image/avif', quality:0.5})` Chromium 145 → **`type: "image/png"`, 219.612 B**, tanpa exception → selalu cek `out.type`. AVIF tetap **di build (`sharp`)**; di browser = WASM 8,36 MB.
+2. **Target ukuran jangan lewat kualitas.** `pasar` mentok 336 KB di q0.3 setelah 1,9 dtk; yang menang **dimensi** (library turun ke 822×1236). → pakai lebar tetap (hero 1200 / thumb 480, #77).
+3. **`useWebWorker:true` (default) meng-`importScripts(libURL)` — defaultnya jsDelivr** (`…browser-image-compression@2.0.2/dist/browser-image-compression.js`). Blokir `*jsdelivr*` (cache off) **dan** `libURL` salah → tetap **ok 297.600 B** = **fallback senyap ke main thread** → bukan blocker, tapi bukan "nol dependensi luar" (CSP ketat butuh `worker-src blob:`).
+4. **Worker tidak lebih cepat** di VPS ini: 362 vs 202 ms (kopi); 322/292/273 vs 202–263 (kerupuk).
+5. **EXIF orientation sudah native**: `createImageBitmap` pada JPEG Orientation=6 (sintetis) → **1280×1920** (diputar); `{imageOrientation:'none'}` di Chromium 145 hasil sama; output canvas **tanpa EXIF** ✅.
+6. **Ekstensi `.jpg` bisa bohong**: `kopi-0.jpg` = **PNG** 3,95 MB (`89 50`) → library tetap menanganinya (→ 241 KB).
+7. **Cropper v2 tak bisa dinilai visual di VPS**: `img.getBoundingClientRect()` = **0×0** (headless tak melukis) → cropper-canvas 800×**100**, seleksi 75×50 px, opsi `aspectRatio`/`initialCoverage` tak berpengaruh. `sel.$change(200,100,1400,1050,4/3)` → `$toCanvas({width:1200})` = **1200×900, 24 ms, webp 273.666 B** ✅. Potong 4 baris canvas sendiri: 1200×900, 428.854 B, 218 ms.
+
+### 🎯 Aturan produk
+
+1. **Unggah foto CMS = skrip sendiri 450 B gz**: `createImageBitmap → OffscreenCanvas(max 1600/1200) → convertToBlob('image/webp', 0.75–0.8)`; EXIF ikut terbuang; tidak ada request pihak ketiga.
+2. Pack library (20,5 KB gz) **hanya di halaman admin** kalau klien minta "foto dijamin ≤300 KB" — dan set `useWebWorker:false` (atau `libURL` lokal) + `maxWidthOrHeight` supaya hasil tak di-upscale.
+3. **Crop/rotate = di build (`sharp`)**, bukan di browser; kalau UI perlu → cropperjs v2 (15 KB gz) dengan `$change` eksplisit, uji di PC.
+4. Jangan pakai `blueimp/JavaScript-Load-Image` (fungsinya sudah native) atau membangun dari `squish` (butuh WASM 8,4 MB).
+5. Sebelum unggah: cek magic bytes (`ffd8` = JPEG, `8950` = PNG) — jangan percaya ekstensi.
+
+### 🔍 Catatan query
+`browser-image-compression in:name,description` → **10 hasil bersih**; ⚠️ `image compression browser in:name,description` = **hasil IDENTIK** (jangan dua kali). `image crop in:name,description+stars:>800` = separuh library **Android/iOS** (Kotlin/Swift/Java/ObjC) → tambah `language:typescript` atau `javascript`. `cropper in:name,description+stars:>1000` bersih (cropperjs, Croppie, vue-cropper, react-cropper). `cropperjs` langsung → nama repo (dan peringatan: `fengyuanchen/cropper` = **deprecated**).
