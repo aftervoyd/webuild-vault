@@ -1079,3 +1079,13 @@ Sudah tercatat & tetap berlaku: **Runway AIF 2027** ($50K Grand Prix, gratis, 5 
 - **Tetap paling dekat:** Chroma Awards S2 **tutup 7 Jan (12 hari)** → AIMMOVIE Korea 10 Jan (karya lama boleh) → Flick 15 Jan → +RAIN Barcelona 15 Feb. OMNI Tokyo 1 Jan & OMNI: ERRATA 4 Jan (gratis, tapi hadiah ¥100rb/~$ — kecil).
 - **Aturan koin TIDAK berubah:** tidak ada jam gratis; koin harian ±100 hangus 24 jam; Qwen-Edit ±49–52 koin/gambar; H3 i2v ±16,4 koin/dtk (5 dtk ≈ 82); AI App pose ±26,3 koin/dtk (16 dtk ≈ 431). Hitung koin dulu sebelum render.
 - **Aksi 26 Des:** (1) klaim koin harian (saldo 0 → belum bisa render apa pun); (2) **naskah + shot list 0 koin** untuk Chroma S2 (deadline 12 hari) — satu naskah dipakai ulang ke AIMMOVIE/Flick/+RAIN; (3) verifikasi fee & eligibilitas JCIAFF 2027 sebelum dijadikan target.
+
+## 47. SCAN 27 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-52 kosong) + 0 kandidat baru layak (3 dicek & gugur)
+- **Saldo terukur (tools/rh_coin_check.py):** `0 RH Coins · Δ +0 · wallet $0.0000 · tugas jalan 0` — API sukses (bukan gagal ambil). Hari ke-52 kosong, tidak ada render.
+- **Tidak ada kontes cash gratis BARU hari ini.** Yang muncul di kalender (huskistudio/screenweaver/aifilmcontests) semuanya sudah tercatat (Runway AIF 5 Apr, EU–China 15 Mar, HKUST 28 Feb, PROMPT Toronto, WAIFF) atau **gugur setelah dicek**:
+  - **AI Movie Awards (AIMA) Magaluf 2027** — 7 Mar 2027, **berbayar** (earlybird 20 Des → regular 31 Jan), hadiah **trophy + sertifikat, TANPA cash** → skip.
+  - **Filmboard Film & AI Awards 2027** (Burbank 23 Apr 2027) — daftar via FilmFreeway = **berbayar**, track “Innovation: AI Movement”, cash belum terkonfirmasi → skip.
+  - **Neu Wave AI Film Festival 2027** (Hollywood, ~Jun 2027, D-179) — kategori **TopView Hybrid Film / Vertical Drama $5.000 cash**, tapi submission via FilmFreeway (**berbayar, belum terkonfirmasi gratis**) → pantau saja, bukan target.
+- **Tetap paling dekat & gratis:** Chroma S2 **7 Jan (11 hari)** → AIMMOVIE 10 Jan → HASFA 11 Jan → Flick 15 Jan → Cascade Greenlight 19 Jan → Jeju 15 Jan → BLOOM Jepang 8 Feb → +RAIN 15 Feb → HKUST 28 Feb → EU–China 15 Mar → Runway AIF 5 Apr ($50K Grand Prix, 3–10 mnt, worldwide 18+, NO entry fee — terverifikasi di aif.runwayml.com/terms).
+- **Aturan koin TIDAK berubah:** tidak ada jam gratis; koin harian ±100 hangus 24 jam; Qwen-Edit ±49–52 koin/gambar; H3 i2v ±16,4 koin/dtk (5 dtk ≈ 82); AI App pose ±26,3 koin/dtk (16 dtk ≈ 431). Hitung koin dulu sebelum render.
+- **Aksi 27 Des:** (1) klaim koin harian (saldo 0 → belum bisa render); (2) **naskah + shot list Chroma S2 = 0 koin** (deadline 11 hari), satu naskah dipakai ulang ke AIMMOVIE/Flick/Runway AIF; (3) jangan buang waktu di kontes berbayar tanpa cash.
