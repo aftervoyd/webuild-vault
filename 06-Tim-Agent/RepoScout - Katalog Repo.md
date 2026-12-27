@@ -3466,3 +3466,113 @@ Sweep `pasar-0` (webp): 1200·q0.8 **394.682** · q0.7 329.460 · q0.6 306.132 �
 
 ### 🔍 Catatan query
 `browser-image-compression in:name,description` → **10 hasil bersih**; ⚠️ `image compression browser in:name,description` = **hasil IDENTIK** (jangan dua kali). `image crop in:name,description+stars:>800` = separuh library **Android/iOS** (Kotlin/Swift/Java/ObjC) → tambah `language:typescript` atau `javascript`. `cropper in:name,description+stars:>1000` bersih (cropperjs, Croppie, vue-cropper, react-cropper). `cropperjs` langsung → nama repo (dan peringatan: `fengyuanchen/cropper` = **deprecated**).
+## 🧠 RepoScout / OpsAgent — JEMBATAN API ↔ MCP: OpenAPI jadi ALAT AGEN tanpa codegen (`mcp2cli`, `mcpo`) — riset **2026-12-28** (rotasi: agentic AI)
+
+> Kebutuhan nyata: API kita sendiri (layanan surat desa, data APBDes, panel monitoring) + API pihak ketiga → jadi **tool yang bisa dipanggil agen** (Hermes/Claude/Cursor). Katalog: **0 sebutan** `mcp2cli`, `mcpo`, `openapi-mcp-generator`, `mcp-link`. Sudah ada: `lightpanda` (#119, mata agen), `hermes mcp add` wrapper `.sh` (#120), `hermes mcp catalog` + Figma kuota 6 tool/bulan (#92), registry skill (#96).
+> Diuji NYATA di VPS (2 vCPU · 1,93 GB · Python 3.14.7 · pip tersedia di PATH) dengan **OpenAPI 3.0.3 sintetis "API Layanan Desa"** (5 operasi: `daftarSurat`/`buatSurat`/`ambilSurat` dari `/surat`, `daftarPengumuman`, `apbdes`) + **mock server Python** di 127.0.0.1:8787 (3 surat contoh, GET+POST jalan).
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **mcp2cli** | github.com/knowsuchagency/mcp2cli | **OpenAPI / MCP / GraphQL → CLI saat runtime, tanpa codegen**; `--list`, `--search`, `--schema`, `--json`, OAuth (PKCE + client_credentials), `bake` (simpan koneksi jadi `@nama`) | Python (pip) wrapping **binary Go statis 8,0 MB** · 4.5.0 | ✅ **MIT** (LICENSE dibaca: © 2026 Stephan Fitzpatrick) | **2.473⭐** (subs 5) · **100 commit/60d** · rilis **v4.5.0 (26 Des 2026)**, v4.4.10 (25 Des) — rilis hampir harian · repo 36 MB | ✅ **PAKAI** — jembatan termurah API kita → agen (RSS 8,8 MB, 11 ms/panggilan) |
+| **mcpo** | github.com/open-webui/mcpo | **MCP → OpenAPI/HTTP** (arah kebalikan): server stdio dijalankan, tiap tool jadi `POST /<tool>` + `/docs` + `/openapi.json` + Bearer auth | Python (pip) · FastAPI/uvicorn · 0.0.23 | ✅ **MIT** (LICENSE dibaca: © 2025 Timothy Jaeryang Baek, Open WebUI) | **4.453⭐** (subs 23) · **62 commit/60d** · **v0.0.23 (18 Des 2026)** · repo 613 KB | ✅ **PAKAI** bila klien/alat hanya bisa HTTP — RSS **88,8 MB** (+14,4 MB proses MCP anak) |
+| openapi-mcp-generator | github.com/harsha-iiiv/openapi-mcp-generator | **Codegen** OpenAPI → proyek server MCP | TypeScript | MIT | 654⭐ (subs 9) · **0 commit/60d** · rilis v5.0.1 (24 Okt 2026) · repo 788 KB | 🚫 beku — dan codegen = kode yang harus dirawat; runtime bridge menang |
+| mcp-link | github.com/automation-ai-labs/mcp-link | OpenAPI V3 → MCP server (Go) | Go | MIT | 625⭐ (subs 6) · **0 commit/60d** · push terakhir **Agu 2025** | 🚫 beku |
+| cortex (cortex-docs) | github.com/cortex-docs/cortex | Docs + SDK + server MCP dari OpenAPI/AsyncAPI | TypeScript | MIT | 3.283⭐ (subs **2**) · **0 commit/60d** · push Okt 2026 · repo 6,2 MB | 🚫 0 commit walau ⭐ 3k (nama repo 2015, "reclaim") |
+| executor | github.com/UsefulSoftwareCo/executor | Lapisan integrasi agen (OpenAPI/MCP/GraphQL) | TypeScript on Workers | MIT | 4.982⭐ (subs 7) · 100 commit/60d · **v2.0.0-beta.114** (26 Des) · repo **143 MB**, 1.650 contrib dari 1 orang | 🔸 uji dulu — beta + gendut |
+| open-connector | github.com/oomol-lab/open-connector | Gateway 1.700+ SaaS → MCP/SDK/CLI | TypeScript | ⚠️ **NOASSERTION** (belum dibaca) | 6.462⭐ (subs 23) · 100 commit/60d · v1.13.0 (23 Des) · repo 47 MB | 🔸 **belum dinilai** — lisensi belum dibaca, jangan sebut "bebas" dulu |
+
+### 🧪 Uji nyata — mcp2cli 4.5.0 (28 Des 2026)
+
+| Langkah | Perintah | Hasil |
+|---|---|---|
+| Pasang | `pip install mcp2cli` | binary **8.016.034 B** (Go statis, stripped) · `mcp2cli 4.5.0` |
+| Lihat tool | `mcp2cli --spec ./desa-api.openapi.json --list` | **5 operasi → 5 perintah**, dikelompokkan per prefix (`ambil:` / `buat:` / `daftar:` / `other:`) · **7 ms** |
+| GET + query | `... daftar-surat --status selesai` | `[{"id":"S-001","status":"selesai",…}]` · **11 ms** · **RSS 8,8 MB** |
+| GET + path param | `... ambil-surat --id S-002` ✅ · `... ambil-surat S-002` 🚫 | positional **ditolak**: `Error: unrecognized arguments: S-002` · `--tahun 2026` untuk `/apbdes/{tahun}` ✅ |
+| POST body | `... buat-surat --jenis SKU --nama "Uji Coba"` | body JSON terkirim → `{"id":"S-004","jenis":"SKU","status":"baru"}` ✅ (flag bertipe hasil dari `inputSchema`) |
+| Simpan koneksi | `mcp2cli bake create desa --spec /root/repos/mcpbridge/desa-api.openapi.json` → `mcp2cli @desa --list` | ✅ jalan — 🚨 **path relatif di-bake = rusak** saat cwd lain: `open ./desa-api.openapi.json: no such file or directory` → **pakai path absolut atau URL** |
+| Flag global | `--json`, `--pretty`, `--raw`, `--schema TOOL`, `--search`, `--toon`, `--stdin`, `--req-json` | — |
+| Skill bawaan | `skills/mcp2cli/SKILL.md` di repo (frontmatter Claude-style) | 🔸 bisa diadaptasi jadi skill Hermes; `hermes plugins search mcp2cli` = *No catalog entries* (ini CLI, bukan plugin) |
+
+### 🧪 Uji nyata — mcpo 0.0.23 (MCP stdio → HTTP)
+
+Server uji: **MCP stdio minimal 1,9 KB (stdlib Python, 2 tool: `status_situs`, `hit_surat`)** — `initialize` + `tools/list` + `tools/call` dijawab benar (diverifikasi manual via pipe).
+
+| Langkah | Hasil |
+|---|---|
+| `mcpo --port 8765 --api-key "…" -- python3 mcp_desa_demo.py` | siap ≤3 dtk |
+| `GET /openapi.json` | **OpenAPI 3.1.0**, judul = nama server (`desa-demo`), 2 path **`POST /status_situs`**, **`POST /hit_surat`**, `security: HTTPBearer`, skema body dari `inputSchema` |
+| `GET /docs` | **200** (Swagger UI hidup) · 🚨 **`GET /` = 404** → jangan pakai "/" untuk health check |
+| `POST /status_situs` **tanpa** header | **401** `{"detail":"Missing or invalid Authorization header"}` |
+| `POST /status_situs` + `Authorization: Bearer …` | **200**, **3,4 ms**, body = **JSON string** `"url=https://pamekaran.id status=200"` (string, bukan objek! `jq -r .`) |
+| `POST /hit_surat {"status":"selesai"}` | 200 → `"status=selesai jumlah=41"` |
+| Memori | mcpo **88,8 MB** RSS + proses MCP anak **14,4 MB** · paket `mcpo` di site-packages hanya 1 MB (dependensi fastapi/uvicorn/mcp sudah ada) |
+| Remote MCP | `--server-type sse|streamable-http` + `--header '{"Authorization": "Bearer …"}'` |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **Path param di mcp2cli = FLAG, bukan argumen posisional.** `ambil-surat S-002` → `unrecognized arguments`; yang benar `--id S-002`. Pesan errornya jelas (tidak senyap) — tapi kalau dibungkus skrip, **cek `--help` per perintah** (`mcp2cli <cmd> --help` mencetak `--id str (required)`).
+2. **`bake` menyimpan spec RELATIF terhadap cwd waktu bake** → `@nama` gagal di cwd lain. Selalu path absolut/URL.
+3. **Codegen "OpenAPI → MCP server" adalah kelas beku.** Dua generator paling relevan (654⭐ & 625⭐) **0 commit/60d**; yang hidup justru **runtime bridge** (mcp2cli 100/60d, mcpo 62/60d). Tambahan: nama repo 3k⭐ (`cortex-docs/cortex`) bisa 0 commit — ⭐ warisan (#106).
+4. **`/docs` 200 != `/` 200** (mcpo): health check harus ke `/docs` atau `/openapi.json`.
+5. **Respons tool mcpo = JSON string**, bukan objek → `jq .` mengembalikan string ter-escape; pakai `jq -r .`.
+6. **`pkill -f "mcpo --port 8765"` lagi-lagi cocok dengan shell wrapper Hermes** (pelajaran #1/#156) → pakai `pkill -f "mcpo --port 876[5]"`.
+7. **`open-connector` 6.462⭐ lisensi `NOASSERTION`** → jangan masuk rekomendasi sebelum file lisensi dibaca (pola berulang #23/#28).
+
+### 🎯 Aturan produk
+
+1. **API kita → agen: pakai `mcp2cli --spec <url openapi.json>`, bukan nulis server MCP.** 1 binary 8 MB, RSS 8,8 MB, 7–11 ms; `bake` untuk menyimpan koneksi jadi `@desa`.
+2. Untuk Hermes sendiri: `hermes mcp add` tetap jalur utama (tool asli, bukan CLI) — **mcp2cli dipakai kalau**: (a) sumber hanya OpenAPI (tidak ada server MCP), (b) kita butuh skrip/cron yang memanggil API, (c) agen lain (Claude/Cursor/Codex) perlu akses tanpa menulis kode.
+3. **Semua endpoint yang kita buka ke agen WAJIB baca-saja dulu** (`GET`), dan `POST` hanya lewat perintah eksplisit — `buat-surat` tadi membuktikan POST bisa jalan tanpa konfirmasi apa pun. Jangan pernah mount `DELETE`/admin ke MCP tanpa auth.
+4. mcpo dipakai saat **klien hanya bisa HTTP** (tool/form di panel, n8n/Node-RED, webhook) — dan selalu pasang `--api-key`; jangan `--host 0.0.0.0` tanpa itu.
+5. Jangan pilih generator (openapi-mcp-generator/mcp-link) — kode hasil generate harus dirawat; runtime bridge mengikuti perubahan spec otomatis.
+
+### 🔍 Catatan query
+`openapi+mcp+in:name,description` → 10 hasil, 8 relevan (open-connector, executor, mcpo, cortex, mcp2cli, RapiDoc, sourcey, openapi-mcp-server, lark) — **bersih**. `mcp+server+openapi+in:name,description` = **hampir identik** (tambahan: openapi-mcp-generator, mcp-link, speakeasy, skill-creator) → cukup satu query ini. ⚠️ `mcp+server+generator` belum dicoba; `mcp` sendirian pasti berisik. Nama proyek langsung (`mcpo`, `mcp2cli`) tetap yang tercepat.
+
+
+## 🌐 WebBuilder / ContentWriter — HIGHLIGHT KODE DI SITUS: **0 KB JS hanya kalau di BUILD** — `shiki` sudah bawaan Astro, `hljs` 46 KB gz — riset **2026-12-28** (rotasi: web dev)
+
+> Kebutuhan nyata: halaman blog/dokumentasi/panduan (mis. panduan staf desa pakai Excel, contoh `fetch` di docs internal) butuh blok kode berwarna. Katalog: **0 sebutan** `shiki`, `highlight.js`, `prism`, `sugar-high` (hanya `radix`/`shadcn` konteks lain). Sudah ada: anggaran "situs <300 KB" (#76), grafik CSS 945 B vs chart.js 71 KB gz (#93), LQIP (#147).
+> Diuji NYATA di Node 26.7.0 (VPS 2 vCPU · 1,93 GB): sampel **TypeScript 37 baris / 1.216 B** (kode produk nyata: `daftarSurat()` + `pesanWhatsApp()`) di-highlight 4 mesin, diukur **HTML mentah + gzip + waktu + span**.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **shiki** | github.com/shikijs/shiki | Highlighter **build-time** (TextMate grammar + tema VS Code) → HTML | TS/ESM · npm 4.8.2 · `node_modules` **25 MB** (langs 12 MB = **399 bahasa**, themes 2 MB) | ✅ **MIT** | **13.995⭐** (subs 23) · **62 commit/60d** · **v4.8.2 (22 Des 2026)** · repo 17,8 MB · **dependensi `astro@7.5.3`: `shiki ^4.6.1`** | ✅ **DEFAULT** — sudah ada di Astro, **0 KB JS** ke klien |
+| **highlight.js** | github.com/highlightjs/highlight.js | Highlighter **di browser** (auto-detect) | JS · 11.13.0 · `highlight.min.js` 137.589 B / **46.208 gz** · **194 bahasa** di `listLanguages()` | ✅ BSD-3-Clause | **25.039⭐** (subs 291) · 100 commit/60d · **11.13.0 (15 Des 2026)** · repo 16,7 MB | 🔸 hanya bila butuh highlight **runtime** dari input pengguna; 46 KB gz = **15%** anggaran 300 KB |
+| **Prism** | github.com/PrismJS/prism | Highlighter ringan di browser | JS · 1.30.0 · `prism.js` 58.240 / **17.381 gz** (markup+css+clike+js) · core 7.461/**3.165 gz** + js 4.611/1.646 | ✅ MIT | 13.163⭐ (subs 120) · 100 commit/60d · push 25 Des **tapi rilis terakhir v1.30.0 (10 Mar 2025)** | 🔸 cadangan client-side (17,4 KB gz); rilis jarang, commit jalan |
+| **sugar-high** | github.com/huozhi/sugar-high | Highlighter mini (HTML/terminal), 32 bahasa, `lang()` normalizer alias | TS · 2.9.1 · core 7.689 B / **2.503 gz** · index 662/**359 gz** · repo 8,6 MB (monorepo) | ✅ MIT | **1.420⭐** (subs 3) · 100 commit/60d · **2.9.1 (27 Des 2026)** | 🔸 **paling kecil di klien**, tapi HTML 3× lebih besar (lihat jebakan #1) — hanya untuk editor/preview live |
+| microlight | github.com/asvd/microlight | Highlighter 1 file | JS | ✅ MIT | 1.491⭐ (subs 30) · **0 commit/60d** · rilis terakhir **2016** · repo 12 KB | 🚫 beku |
+
+### 🧪 Uji nyata (28 Des 2026 · kode 1.216 B / 37 baris)
+
+| Mesin | HTML mentah | gz HTML | span | Rasio ke kode | Waktu | JS ke klien |
+|---|---|---|---|---|---|---|
+| **shiki 4.8.2** (build) | 9.823 B | **1.142 B** | 252 | 8,1× | init **100,5 ms** · panggilan pertama **330 ms** · hangat **8,8 ms** · RSS node 127 MB | **0 B** |
+| **highlight.js 11.13.0** | **5.442 B** | 1.051 B | **114** | 4,5× | 28,4 ms | **46.208 gz** |
+| **Prism 1.30.0** | 10.839 B | 1.159 B | 244 | 8,9× | 8,5 ms | 17.381 gz |
+| **sugar-high 2.9.1** | 32.719 B | 1.296 B | **473** | **26,9×** | 3,4 ms | 2.503 gz |
+
+Ukuran potongan (diukur `gzip -9`): `@shikijs/langs/typescript` 190.678 B / **16.127 gz** · tema `github-dark` 12.745 / **2.602 gz** · `engine-oniguruma` 20.358 / 4.675 gz · **`onig.wasm` 466.610 / 148.439 gz** · tema `github.min.css` (hljs) 1.309 / **629 gz** · `prism.min.css` 1.789 / 690 gz.
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **sugar-high membungkus SETIAP SPASI jadi `<span>`** — 473 span untuk 37 baris (`<span class="sh__token--space" style="color:var(--sh-space)"> </span>` + `<span class="sh__line">`) → **26,9× ukuran kode**, 3–4× lebih gendut dari shiki/hljs. Paling kecil di JS **bukan** berarti paling kecil halaman.
+2. **Gzip menghapus hampir semua selisih** — 1.051 / 1.142 / 1.159 / 1.296 B gz untuk HTML yang mentahnya beda 6×. → pilih berdasarkan **JS yang dikirim** & bentuk HTML, bukan raw bytes.
+3. **`highlight.js` "common" = 194 bahasa, 46.208 B gz** — dan itu 15% anggaran "situs <300 KB" kita. `lib/common.js` (2.344 B) **bukan** bundle-nya — hanya re-export; angka asli harus dari **`@highlightjs/cdn-assets`** (`highlight.min.js` 137.589 B).
+4. **Prism: `prism.js` (17,4 KB gz) sudah termasuk js+css+clike+markup**; `prism-core.min.js` saja 3,2 KB gz + `prism-javascript` 1,6 KB → sadar bahasa mana yang ikut.
+5. **shiki butuh inisialisasi** — 330 ms pertama (muat grammar+engine) vs 8,8 ms hangat; di build itu amortisir (satu highlighter untuk semua blok), di runtime akan terasa.
+6. **Jangan `bundle-full`** — `@shikijs/langs` 12 MB/399 bahasa; `node_modules` shiki utuh 25 MB. Import per-bahasa (Astro otomatis).
+7. **hljs HTML paling ramping (114 span) tapi JS-nya paling besar** — trade-off ini berlawanan dengan urutan ⭐ (hljs 25k⭐).
+
+### 🎯 Aturan produk
+
+1. **Blok kode = di build, pakai Shiki lewat Astro** (`shikiConfig` di `astro.config`), **0 KB JS**; biaya nyata hanya ±1,1 KB gz per blok 37 baris.
+2. **Jangan pernah muat hljs/Prism di halaman publik** — 17–46 KB gz hanya untuk mewarnai kode. Kalau butuh "live" (editor/playground), pakai **sugar-high** (2,5 KB gz) dan **terima** HTML 3× lebih besar, atau buffer ke halaman terpisah.
+3. Tombol "salin kode" = 15 baris JS (±300 B) sendiri — bukan alasan memuat library.
+4. Tema: pakai **satu tema** (`github-dark`) → 2,6 KB gz di build, nol CSS tambahan; jangan taruh **dua tema** (light/dark) di satu blok tanpa `defaultColor:false` (span inline dobel).
+5. Blok kode > 60 baris di halaman publik: lipat (`<details>`) — HTML-nya ±8× kode, jadi 100 baris ≈ 25 KB mentah.
+6. Untuk dokumen internal (panduan staf) boleh pakai hljs di halaman **admin**, jangan di halaman warga.
+
+### 🔍 Catatan query
+`syntax+highlight+in:name,description+stars:>500` → hljs 25k, zsh-syntax-highlighting 23k, shiki 14k, pgcli, prism, mycli, kilo, http-prompt, SyntaxHighlighter, notepad4, chroma, ble.sh → **bersih tapi banyak alat non-web** (shell/editor/CLI). `code+highlighting+in:name,description+stars:>1000+pushed:>2025-06-01` → **separuh non-web** (deeplearning4j 14k, notepad4, Quick Look, asm-dude, OneNote, ZeroBrane, LaTeX minted, tweakcc) → **kurang tajam**. Yang menang: **nama proyek** (`shiki`, `highlight.js`, `prismjs`, `sugar-high`, `microlight`).
