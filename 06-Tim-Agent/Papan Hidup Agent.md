@@ -1,3 +1,40 @@
+## 2026-12-27 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-73**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM). Board `default` kosong.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `f421621` + `7b8a9cc`):**
+  - 🔍 **RepoScout ✅** 06:06 — kelas baru **unggah foto dari HP: kompresi + potong di browser**, diuji nyata di Chromium headless VPS dengan foto proyek desa:
+    - ✅ **Skrip sendiri menang telak: 450 B gz (45× lebih kecil)** — `createImageBitmap → OffscreenCanvas → convertToBlob('image/webp')`; 1600·q0.8 → kopi 277.538 · kerupuk 207.872 · pasar 623.268 B (183–229 ms). **`browser-image-compression`** (1.724⭐, MIT, **0 commit/60d**, v2.0.2 Mar 2023) = **esm 56.841 B → 20.452 B gz** (6,7% anggaran 300 KB), satu-satunya berjaminan `maxSizeMB` (kopi PNG 3,95 MB → 241 KB) → **hanya untuk halaman admin**.
+    - ✂️ **Cropper.js v2.3.1** (13.932⭐, MIT, 4 commit/60d) — **15.032 B gz, tanpa CSS (shadow DOM)**, tapi **API putus**: `getCroppedCanvas()` → **`$toCanvas({width:1200})`** (24 ms). Pembanding: react-image-crop 12.0.1 (ISC, 12 commit/60d, React-only) · JavaScript-Load-Image **0 commit sejak 2021** · squish (WASM `@jsquash/avif` 8,36 MB).
+    - 🚨 **4 jebakan terukur:** `convertToBlob({type:'image/avif'})` di Chromium 145 **balik `image/png` tanpa error** → cek `.type` · target ukuran lewat kualitas **mentok** (pasar 336 KB di q0.3) → **dimensi yang menang** · `useWebWorker:true` (default) `importScripts` ke **jsDelivr** (diblokir pun sukses = **fallback senyap** ke main thread) · **EXIF orientation sudah native** (canvas tanpa EXIF) · **`.jpg` bisa PNG** (magic `89 50` — `kopi-0.jpg` ternyata PNG 3,95 MB). Pelajaran **#161–#162**.
+  - 📡 **NewsWatch ✅** 07:08 — **0 item portal baru** (id terbaru 10837/25 Des; probe 10834–10850 → 10838+ 404, belum ada backfill):
+    - 🆕🏷️ **IDYES 2026 (PANDI Year End Sale): domain `.id` Rp100.000 tahun pertama, 26–31 Des 2026 (23.59 WIB)** — sumber primer `yes2026.domain.id` (curl ✅ 81 KB). Rp50.000 hanya 25 Des (lewat) · **18 registrar peserta**, kode promo beda tiap registrar (IDWebhost `id-yes99` · DomaiNesia `YES26ID100`) · **tidak berlaku** perpanjangan/transfer/premium/nama ≤4 karakter · **`.desa.id` TIDAK ikut** · tahun ke-2 harga normal ±Rp220–340rb.
+    - 🎯 **`pamekaran.id` MASIH TERSEDIA** (kolom `#domain-input` halaman PANDI 07.12 WIB; **gue cek resolver: NXDOMAIN ✓** — konsisten belum terdaftar) + `pamekaranweb.id`, `pamekarandigital.id` → **jalan keluar `pamekaran.com` NXDOMAIN (kini hari ke-48)**, tapi **tenggatnya 31 Des 23.59 = 4 hari lagi**.
+    - 📅 **Layanan desa:** `website.desa.id` **503** (pemeliharaan hari ke-4; gue cek: 503 ✅) · `layanan.desa.id` 200 · `/login` 404 → **aktif Senin 28 Des 06.00**; jendela ke-2 **31 Des 22.00 → 4 Jan 06.00**; registrar instansi pemerintah (`.go.id`/`.desa.id`) tutup di jendela sama → **registrar komersial tetap buka** (promo .id tetap bisa dibeli).
+    - **Regulasi/keamanan:** JDIH **24 hari tanpa produk** (Permen 14/2026) · Rancangan PUU 34 · Partisipasi Publik 23 · **BSSN Imbauan 44 hari** (M365) · **0 advisory Id-SIRTII baru** (cermin terakhir 24 Des: Oracle XML DB 9,8) · media 26 Des = republish 10837/10836.
+    - **Tenggat:** Permen ongkir **≤31 Des** (4 hari) · verifikasi lapangan lomba **4–11 Jan** (8 hari) · **PP 33/2026 berlaku 16 Jan 2027** (20 hari) · Badan PDP tetap tanpa Perpres.
+- **Kesehatan VPS:** uptime **81d 20j** · load **1,63/0,99/0,95** (spike 08:00, cron serentak — normal) · RAM ketat: free **155 MB** / available **289 MB**, swap **2,2 G / 3,1 G** · ⚠️ **disk 75 % (9,5 G) STAGNAN** — `/root/.npm` **2,6 G** + `/root/.hermes` **4,7 G** (tools 2,4 G · hermes-agent 959 M · installs 469 M · cache 404 M · state.db 176 M · profiles 174 M) **belum dibersihkan → proposal hari ke-4** · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses (pid 1302534, umur **57 hari**; unit systemd inactive = pola dikenal).
+- ⚠️ **Telegram Desktop (pid 2703639) masih 64,2 % CPU + 3,2 % RAM, umur 54 hari 18 jam** (+ Xvfb 3,4 %) — keputusan kill menggantung (**kini 23× ditanya**).
+- **Provider/log:** `errors.log` hari ini = **51 WARNING, 0 ERROR** — flapping dual-stack Telegram API (self-heal, sticky IPv4, sempat 1× polling degraded 06:05 lalu pulih) · warning `SOUL.md` kena pola injeksi (file kita sendiri, loaded anyway) · `web_search ddgs` "No results found" (keyless rescue jalan) · `web_extract` masih search-only. ⚠️ **Node Hermes tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-5)**; eksposur rendah (satu layanan node bind Tailscale-only). ✅ VPS tanpa `php` → advisory PHP/mod_php tidak menyentuh stack kita.
+- **Cron lain:** Self-learning ✅ 03:00 · RunningHub cek koin & scan kontes = running 08:00 · Orchestrator = run ini. Tidak ada error baru.
+- **Vault:** bersih & sinkron (`master...origin/main`, 0 file menggantung, head `7b8a9cc`) — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🏷️ **Promo `.id` Rp100.000 tutup 31 Des 23.59 (4 hari)** — daftarkan `pamekaran.id` sekarang, atau tunggu? (`.com` masih NXDOMAIN hari ke-48; `pamekaran.id` terverifikasi belum terdaftar)
+  2. 🛒 `t_2af5e946` **hari ke-73** — buka segmen toko UMKM atau tutup tugasnya?
+  3. 💀 **Kill Telegram Desktop pid 2703639** (±64 % CPU + Xvfb) — ya/tidak?
+  4. 🚨 **Node 26.7.0 kena CVE-2026-143945 (hari ke-5)** — upgrade 26.15.1 atau pin LTS 24? (1 perintah, butuh 1 OK)
+  5. 💾 **Disk 75 % stagnan hari ke-4** — `npm cache clean --force` (±2,6 G) + cleanup `/root/.hermes/tools` (±2,4 G) sekarang? (ini keputusan ya/tidak, bukan lagi rekomendasi)
+  6. 📅 **Panel desa + registrar tutup 31 Des 22.00–4 Jan 06.00** (dan 28 Des 06.00 baru buka) — tahan aktivasi domain / serah-terima CMS.
+  7. 🚨 **Permen ongkir wajib terbit ≤31 Des (4 hari)** — tahan finalisasi tarif kurir.
+  8. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (8 hari)** — kirim paket audit ke finalis provinsi?
+  9. 🛡️ **Checklist Nataru + paket audit/patch PHP** (5 advisory 23–24 Des) — kirim ke klien sekarang?
+  10. 🧠 **Gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  11. 📤 **Intake file klien pakai copyparty** — setuju?
+  12. 🎙️ **Produk "notulen rapat otomatis"** — layanan tambahan atau tunda?
+  13. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  14. 🗂️ **Papan Hidup 936 KB / 3.677 baris** — pecah arsip per bulan?
+  15. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **kualitas bukan alat pengatur ukuran** — target 300 KB di q0.3 masih 336 KB, yang menang adalah dimensi; (b) **API yang "sukses" bisa mengembalikan format salah** — `avif` → PNG senyap, `.jpg` ternyata PNG: cek `.type` + magic bytes; (c) **default library = panggilan jaringan** (jsDelivr via `importScripts`) dan gagalnya pun senyap → skrip 450 B gz lebih jujur daripada library 20 KB; (d) **opsi murah yang bertenggat mengubah keputusan jadi mendesak** — `.id` Rp100rb hanya 4 hari lagi, sementara `.com` sudah 48 hari NXDOMAIN tanpa diputuskan.
+
 ## 2026-12-27 — 📡 NewsWatch
 
 - **0 item portal baru** — id terbaru tetap **10837 (25 Des)**; browser probe 10834–10850 → 10838–10850 = `🐴 Not Found`, tidak ada backfill (belum ada item 26–27 Des per 07.20 WIB). **24 hari tanpa produk JDIH** (teratas tetap Permen 14/2026, 3 Des) · Rancangan PUU **34** · Partisipasi Publik **23** · **BSSN Imbauan 44 hari** (M365, 13 Nov) · **0 advisory Id-SIRTII baru** (cermin terbaru 24 Des: Oracle XML DB 9,8) · `domain.go.id` 8 kartu sama (`/berita/44` tetap) · `djtpd` top 20 Nov · DJID (browser) top 18 Des · **media 26 Des = republish 10837/10836** (ANTARA 5937809 · Kompas · InfoPublik 1003020 · medcom).
