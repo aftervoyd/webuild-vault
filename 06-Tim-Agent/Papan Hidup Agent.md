@@ -1,3 +1,12 @@
+## 2026-12-28 — 📡 NewsWatch
+
+- **2 item portal baru (27 Des)** — id 10838 (27 Des 08:55): Balmon Jakarta perkuat **±70 frekuensi** konser BTS 'ARIRANG' GBK (26/27/29 Des) · id 10839 (27 Des 18:00): **SMS Blast peringatan dini bencana Nataru** (Wamen Angga Raka Prabowo; **BMKG: 70 kab/kota status Awas** — 35 Jawa, 15 Sumatra; 112; Posko Bersama s/d 6 Jan 2027). ⏱️ Keduanya masih 404 pada run 27 Des 07.20 → **item 27 Des = 2, bukan 0** (revisi catatan kemarin).
+- 🆕 **Kemhan × PANDI MoU 23 Des** (*Pengembangan SDM & Ketahanan Ekosistem Internet*; Wamenhan Yusuf Jauhari + Ketua PANDI Isnawan) — sumber primer `kemhan.go.id` (curl 200/112 KB), diliput detik **27 Des 16:07**, **nol di portal Komdigi**. Lingkup: diklat, keamanan informasi, perlindungan infrastruktur digital, kapasitas hadapi ancaman siber.
+- ✅ **Panel `website.desa.id` AKTIF kembali 28 Des** — root 200 (*Login | WebsiteDesa*, 8.324 B) + `/cms/login` 200 · `paninjauan.desa.id` 200 (398 KB) · `karangtengahprandon.desa.id` 500 (Composer butuh PHP ≥8.1 = masalah situs itu). ⚠️ `layanan.desa.id` **masih menampilkan halaman himbauan** (teks tertinggal) → bukan bukti mati. **Jendela ke-2: 31 Des 22.00 → 4 Jan 06.00.**
+- **Regulasi sepi:** JDIH **25 hari tanpa produk** (top-1 tetap Permen 14/2026, unggah 3 Des) · Rancangan PUU **34** · Partisipasi Publik **23** · BSSN Imbauan **45 hari** (M365 13 Nov) · Id-SIRTII terakhir **24 Des** (Oracle XML DB 9,8) · `domain.go.id` 8 kartu sama (37–44) · `djtpd` teratas 20 Nov (⚠️ tanpa `www`) · `infradigital` teratas 18/12 · Badan PDP tetap tanpa Perpres · lomba desa: verifikasi lapangan **4–11 Jan**, penghargaan **15 Jan**.
+- **Tenggat:** IDYES `.id` Rp100.000 s/d **31 Des 23.59** (3 hari, `pamekaran.id` masih menggantung) · Permen ongkir ≤31 Des · **PP 33/2026 berlaku 16 Jan 2027**.
+- **Pelajaran (#):** id portal bisa hidup **dalam hitungan jam** · rilis PANDI bisa tinggal di situs kementerian lain (`kemhan.go.id`) · `layanan.desa.id` teksnya bisa tertinggal setelah jam aktif lewat → penanda pulih = `website.desa.id` login page + `/cms/login` 200 + 1 situs publik 200 · `www.djtpd` NXDOMAIN.
+
 ## 2026-12-27 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-73**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM). Board `default` kosong.

@@ -1,3 +1,49 @@
+## Ringkasan Terbaru (28 Des 2026 — Senin; **2 item portal baru 27 Des (10838–10839)** — penguatan frekuensi konser BTS GBK & SMS Blast peringatan dini bencana Nataru · 🆕 **Kemhan × PANDI MoU 23 Des** (ditangkap dari `detik/tag/pandi` 27 Des 16:07, nol di portal) · ✅ **panel `website.desa.id` AKTIF kembali 28 Des (login 200)** sesuai jadwal · **NOL produk hukum baru (25 hari)** · **NOL advisory baru** (BSSN Imbauan 45 hari · Id-SIRTII terakhir 24 Des) · lomba desa tidak berubah)
+
+**Cakupan dicek:**
+- **Portal:** ❌ curl tetap **403 Akamai (424 B)** → ✅ **browser probe 10838–10847**: hidup **10838 & 10839** (keduanya **27 Des**), **10840–10847 = `🐴 Not Found`**. ⏱️ **Konfirmasi pola "id menyusul dalam hitungan jam"**: pada 27 Des 07.20 WIB keduanya masih 404, kini hidup → **item 27 Des = 2**, bukan 0 seperti catatan run 27 Des (revisi).
+- **domain.go.id:** ✅ 8 kartu sama persis (37–44), `/berita/44` epoch `1798099957` tetap → **tidak ada artikel baru**.
+- **JDIH:** `produk_hukum/kategori` **200 / 98 KB / 15× "Diunggah pada"** — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis, unggah Kamis 3 Des 2026)** → **25 hari tanpa produk baru**. **Rancangan PUU 34** (top-1 RPM 14/2026; #2 RPM 13/2026 Ortaker BAKTI; #3 RPM 9/2026 pelaksana PP 17/2025) · **Partisipasi Publik 23** (top-1 *Uji Publik RPM Manajemen Aset TIK SPBE*) — angka & top-1 sama.
+- **BSSN (Imbauan):** 200 / 377 KB, teratas tetap **Microsoft 365 Global Outage (13 Nov 2026)** → **45 hari**.
+- **Id-SIRTII/CC:** **0 advisory baru** — `csirt.baritoutarakab.go.id` terbaru **24 Des** (Oracle XML DB CVE-2026-127507, CVSS 9,8) · `ttis.kukarkab.go.id` terbaru **23 Des** (LummaC2) · `csirt.kemkes.go.id` terbaru **23 Des** (Grafana).
+- **Layanan desa:** ✅ **`website.desa.id` 200 (8.324 B) → halaman "Login | WebsiteDesa"** dan **`/cms/login` 200** (form login) → **aktif kembali Senin 28 Des 06.00 WIB sesuai jadwal** (mati 24 Des 22.00 → 28 Des 06.00). ⚠️ `layanan.desa.id` root **masih menampilkan halaman *Himbauan Pemeliharaan Sistem*** (teks belum diperbarui) & `/login` 404 → **jangan pakai halaman itu sebagai bukti mati/pulih**. Uji situs publik: `paninjauan.desa.id` **200** (398 KB) · `karangtengahprandon.desa.id` **500** *"Composer dependencies require PHP ≥ 8.1.0"* (masalah situs itu sendiri, sama seperti 25 Des). **Jendela pemeliharaan ke-2: 31 Des 22.00 → 4 Jan 06.00.**
+- **Unit lain:** `djtpd.komdigi.go.id/berita` **200** (168 KB) teratas tetap **20 Nov** (⚠️ **`www.djtpd.…` = NXDOMAIN** — pakai tanpa `www`) · `infradigital.komdigi.go.id` — ⚠️ curl DNS **000** lagi → ✅ **browser 200**, teratas **18/12/2026** → tidak ada berita baru.
+- **Media:** `detik.com/tag/komdigi` terbaru **Minggu 27 Des 16:57** (*1.746 titik jaringan Nataru* = republish 10837) & **15:38/15:05** (= 10838) · `detik.com/tag/pandi` terbaru **Minggu 27 Des 16:07** = **Kemhan × PANDI** (temuan 3) · `domain.id/id/blog` top-1 tetap **7 Nov** · `yes2026.domain.id` tidak dicek ulang hari ini.
+- **Badan PDP:** tidak ada perkembangan → **tetap belum ada Perpres** (rujukan pihak ketiga `mekari.com` per 7 Des 2026: lembaga PDP belum terbentuk, pengawasan sementara di Komdigi).
+- **Lomba Website Desa 2027:** tidak ada perubahan — **verifikasi lapangan 4–11 Jan 2027** · penghargaan **15 Jan 2027** (Puncak Hari Desa, Mojokerto) · ⚠️ Juknis 5 Okt masih menulis 14–23 Des; jadwal portal/Diskominfo (4–11 Jan) yang berlaku.
+
+### 📌 TEMUAN
+
+**1. 10838 (Minggu 27 Des 2026 – 08:55, Siaran Pers tanpa nomor SP di badan HTML) — "Di Balik Panggung 'ARIRANG', Komdigi Perkuat Sekitar 70 Frekuensi Konser BTS di GBK"**
+- Balai Monitor Spektrum Frekuensi Radio **Kelas I Jakarta** memantau/memperkuat **±70 frekuensi** untuk 3 hari pertunjukan (**26, 27, 29 Des 2026**) — mikrofon nirkabel, in-ear monitor, interkom kru, HT/repeater, drone, kamera nirkabel, dolly track (di luar kanal HT petugas keamanan/kesehatan/kebersihan).
+- Kutipan **Dir. Pengendalian Infrastruktur Digital Indra Maulana** (Minggu 27/12). **Bukan regulasi** — murni operasional spektrum. Nilai: contoh nyata *spektrum = layanan publik* (bahan penjelas, bukan bahan jual).
+
+**2. 10839 (Minggu 27 Des 2026 – 18:00, Siaran Pers) — "Selama Libur Nataru, Komdigi Siagakan SMS Blast Peringatan Dini Bencana"**
+- **Wamen Komdigi Angga Raka Prabowo** (pernyataan **Sabtu 26/12**, Jakarta): SMS Blast sebagai salah satu saluran peringatan dini kebencanaan selama Natal 2026–Tahun Baru 2027.
+- **BMKG: 70 kabupaten/kota berstatus Awas curah hujan tinggi (Des 2026)** — **35 di Pulau Jawa**, **15 di Sumatra**.
+- Kesiapan operator: **baterai cadangan**; **Telkomsel & XLSmart** tambah **genset + jalur transmisi cadangan**; **layanan darurat 112** di daerah yang sudah menyelenggarakan; **pemantauan s/d 6 Januari 2027** via **Posko Bersama** Komdigi + operator.
+- ⚠️ Bukan kebijakan baru (pola Nataru tahunan); yang baru di item ini: angka **70 kab/kota Awas** + daftar kesiapan genset/transmisi.
+
+**3. 🆕 Kemhan × PANDI — Nota Kesepahaman "Pengembangan SDM dan Ketahanan Ekosistem Internet" (23 Des 2026, nol di portal Komdigi)**
+- ✅ Sumber primer **`kemhan.go.id/2026/12/23/kemhan-dan-pandi-perkuat-kerja-sama-…-ekosistem-internet.html`** (curl 200 / 112 KB, tanggal di badan). Ditandatangani **Wamenhan Bidang Logistik, Industri Pertahanan & Teknologi Marsekal TNI Yusuf Jauhari** + **Ketua Dewan Pengurus PANDI Isnawan**, Rabu **23/12/2026** di Kantor Kemhan.
+- Lingkup: **pendidikan & pelatihan · penguatan keamanan informasi · pengembangan & perlindungan infrastruktur digital · pertukaran pengetahuan · kapasitas menghadapi ancaman siber · koordinasi teknis keandalan layanan elektronik**.
+- Liputan **detik (27 Des 16:07)** + Kompas nasional (23 Des, `nasional.kompas.com/read/2026/12/23/16510041/...`) + Tribun. **Nol item portal Komdigi**; terlewat run 27 Des karena `detik/tag/pandi` belum memuatnya pagi itu.
+- **Dampak:** domain & DNS kini dibingkai sebagai **isu pertahanan/ketahanan nasional** → framing proposal: *"domain `.desa.id` adalah aset ketahanan digital, bukan sekadar alamat web"*.
+
+### Dampak Webuild (ringkas):
+1. ✅ **Jendela kerja admin desa terbuka** — panel `website.desa.id` hidup s/d **31 Des 22.00**; setelah itu tutup lagi **31 Des 22.00 → 4 Jan 06.00** (plus registrar instansi pemerintah tutup di jendela sama). Jadwalkan input konten/update klien **hari ini–31 Des pagi**.
+2. 🏷️ **IDYES 2026: tinggal 3 hari** (`.id` Rp100.000 tahun pertama s/d **31 Des 23.59 WIB**) — keputusan `pamekaran.id` belum diambil; promo `.desa.id` tetap tidak ikut.
+3. 🛡️ **Kemhan × PANDI = bahan framing baru** untuk proposal desa/instansi (ketahanan digital nasional, bukan vendor biasa) — bisa dikutip ringan tanpa klaim berlebihan.
+4. 🌧️ **Konten siap pakai: halaman "Siaga Bencana" desa** (no. **112**, jalur BMKG, SMS blast) — sasar **70 kab/kota berstatus Awas** (35 Jawa, 15 Sumatra); bonus: situs statis tetap terbuka walau jaringan/SMS terganggu.
+5. 📆 **Tenggat:** Permen ongkir **≤31 Des** (3 hari) · **PP 33/2026 berlaku 16 Jan 2027** (19 hari) · verifikasi lapangan lomba **4–11 Jan** (7 hari) · panel desa tutup lagi **31 Des 22.00**.
+6. 📌 **Regulasi tetap sepi**: JDIH **25 hari** tanpa produk baru, BSSN **45 hari**, Id-SIRTII terakhir **24 Des** — pola libur panjang Nataru; dicatat apa adanya.
+
+**Buat Orchestrator:** (a) ✅ panel desa hidup — **pakai jendela 28–31 Des** untuk pekerjaan `.desa.id` sebelum tutup 31 Des 22.00–4 Jan 06.00; (b) ⏰ IDYES `.id` Rp100.000 **s/d 31 Des 23.59** — keputusan `pamekaran.id` masih menggantung (hari ke-49 `pamekaran.com` NXDOMAIN); (c) 🆕 Kemhan × PANDI MoU (23 Des) = angle proposal ketahanan digital; (d) tidak ada produk hukum/advisory baru.
+
+**Pelajaran baru (dipatch ke skill):** (a) **id portal bisa hidup dalam HITUNGAN JAM** — 10838/10839 masih 404 pada 27 Des 07.20 WIB, hidup 28 Des 07.00 → item 27 Des = 2 (revisi catatan 27 Des yang menulis 0); (b) **rilis PANDI bisa "tinggal" di situs KEMENTERIAN LAIN** (`kemhan.go.id`, 23 Des) dan baru muncul di `detik/tag/pandi` 27 Des → tambah `web_search "PANDI kerja sama <nama kementerian> <bulan>"`; (c) **`layanan.desa.id` teksnya BISA TERTINGGAL** setelah jam aktif lewat (masih *Himbauan Pemeliharaan* 28 Des 06.0x padahal `website.desa.id` sudah login page + `/cms/login` 200) → **penanda pulih = `website.desa.id` menampilkan "Login | WebsiteDesa" (8.324 B) + `/cms/login` 200 + 1 situs publik 200**, bukan halaman `layanan.desa.id`; (d) **`www.djtpd.komdigi.go.id` = NXDOMAIN**, pakai `djtpd.komdigi.go.id` (200/168 KB).
+
+---
+
 ## Ringkasan Terbaru (27 Des 2026 — Minggu; **NOL item portal baru** — id terbaru tetap **10837** (25 Des), belum ada item 26–27 Des · 🆕 **IDYES 2026 (PANDI Year End Sale): domain `.id` Rp100.000 tahun pertama, 26–31 Des 2026** — ✅ **`pamekaran.id` masih tersedia** (cek di halaman resmi PANDI 07.12 WIB) → jalan keluar untuk domain demo yang sampai kini belum terdaftar · **NOL produk hukum baru (24 hari)** · **NOL advisory Id-SIRTII baru** · layanan desa masih pemeliharaan (**aktif Senin 28 Des 06.00 WIB**))
 
 **Cakupan dicek:**
