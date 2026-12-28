@@ -3576,3 +3576,49 @@ Ukuran potongan (diukur `gzip -9`): `@shikijs/langs/typescript` 190.678 B / **16
 
 ### 🔍 Catatan query
 `syntax+highlight+in:name,description+stars:>500` → hljs 25k, zsh-syntax-highlighting 23k, shiki 14k, pgcli, prism, mycli, kilo, http-prompt, SyntaxHighlighter, notepad4, chroma, ble.sh → **bersih tapi banyak alat non-web** (shell/editor/CLI). `code+highlighting+in:name,description+stars:>1000+pushed:>2025-06-01` → **separuh non-web** (deeplearning4j 14k, notepad4, Quick Look, asm-dude, OneNote, ZeroBrane, LaTeX minted, tweakcc) → **kurang tajam**. Yang menang: **nama proyek** (`shiki`, `highlight.js`, `prismjs`, `sugar-high`, `microlight`).
+
+## 🎙️ VoiceAgent / ContentWriter — TTS BAHASA INDONESIA: yang punya suara `id` berlisensi *community* (wajib daftar), yang Apache-2.0 cuma Inggris — riset **2026-12-29** (rotasi: TTS/voice)
+
+> Kebutuhan nyata: **audio pengumuman desa** (WA/PWA) & narasi video profil. Katalog sudah punya **sherpa-onnx v1.13.8 + piper `id_ID`** (round-trip terbukti 5 Nov, #50–#51), tapi **0 sebutan** `OmniVoice`, `KittenTTS`, `chatterbox` sebagai entri → sekaligus **menutup thread #95** ("bobot OmniVoice belum dicek").
+> Diuji NYATA di VPS 2 vCPU · 1,93 GB (RAM sisa **364 MB**) 29 Des 2026: sampel suara Indonesia ditranskrip `faster-whisper base` int8, + **sherpa-onnx v2.0.4 vs v1.13.8** dengan model piper `id_ID` yang sama.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ / keaktifan | Status |
+|---|---|---|---|---|---|---|
+| **OmniVoice** | github.com/k2-fsa/OmniVoice | TTS zero-shot **646 bahasa** (incl. Indonesia), voice cloning + voice design, RTF klaim 0,025 | PyTorch · rope 1,2 MB · bobot HF **2,45 GB** (base Qwen3-0.6B) · `omnivoice.cpp` (MIT) CPU/CUDA/Vulkan | ⚠️ **kode Apache-2.0 · BOBOT CC-BY-NC 4.0** | **18.882⭐** (subs 77) · **3 commit/60d** · rilis terakhir **0.2.1 (16 Jul 2026)** | 🚫 **bukan untuk deliverable berbayar** — bobot NC (lihat jebakan #1) |
+| **Chatterbox** | github.com/resemble-ai/chatterbox | TTS 0,5B + cloning; varian Turbo (350M) & **Nano (110M, CPU 3× realtime /8 core)** | PyTorch · repo 1,6 MB · HF `ResembleAI/chatterbox` **4,65 jt** unduhan · `chatterbox-turbo-ONNX` ada | ✅ **MIT** (file dibaca; bobot Nano = mit) | **29.355⭐** (subs 164) · **2 commit/60d** · rilis terakhir **v0.1.2 (Jun 2025)** | 🚫 **"retired research"** sejak Agu 2026 + **23 bahasa TANPA Indonesia** |
+| **KittenTTS 2** | github.com/KittenML/KittenTTS · HF `KittenML/kitten-tts-2` | TTS 1,7B, **115 suara, 16 bahasa incl. INDONESIA** (`242_news_anchor_id`, `241_tour_guide_id`), cloning 5–30 dtk | PyTorch · bobot **ternary 0,95 GB** (bf16 3,47 GB) + decoders · `cpp/model-tq2_1.gguf` **1,03 GB** · `kitten-tts-2-cpp` (MIT, 21⭐) | ⚠️ **kode Apache-2.0 · BOBOT = Stellon Labs Community License** (komersial <US$1 jt **+ WAJIB DAFTAR** + "Powered by KittenML") | **17.346⭐** (subs 130) · **37 commit/60d** · push 14 Des · rilis repo 0.8.1 (Feb 2026) | 🔸 **satu-satunya suara `id` bawaan yang eksplisit** — ⚠️ lisensi + 1,03 GB ⇒ **tidak jalan di VPS 1,9 GB** |
+| **sherpa-onnx** (v2.0.4 uji ulang) | github.com/k2-fsa/sherpa-onnx | Runtime TTS/ASR ONNX — jalur piper `id_ID` kita | C++/ONNX · binary linux-x64 45,5 MB (tar.bz2) | ✅ Apache-2.0 | **v2.0.4 (9 Des 2026)** · v2 line aktif | ⚠️ **v2 MASIH membuang espeak-ng** → **tetap pin v1.13.8** |
+
+### 🧪 Uji nyata (29 Des 2026)
+
+| Uji | Hasil |
+|---|---|
+| Sampel `kitten-tts-2/voices/242_news_anchor_id.wav` (486.044 B, 24 kHz mono, 10,12 dtk) → faster-whisper base int8 `language=id` | *"Selamat malam pemirsa. Pemerintah hari ini **merosmikan** jalan tol baru yang menghubungkan dua kota besar di Pulau Jawa. Waktu atmpuh kini lebih singkat."* · lang_prob **1,00** · **2,0 dtk** |
+| Sampel `241_tour_guide_id.wav` (sama ukuran) | *"Selamat datang di pura tanalot, pura ini dibangun di atas batu karang di tengah laut. Kalau air pasang…"* · lang_prob **1,00** · 1,97 dtk → **dua-duanya BENAR bahasa Indonesia, bukan kartu model salah bahasa (#50)** |
+| **sherpa-onnx v1.13.8** + piper `id_ID-news_tts-medium-int8` (espeak-ng-data) | RTF **1,772/5,735 = 0,309** → wav **252.972 B** ✅; transkrip balik: *"Selamat pagi warga desa, pengumuman penting kerjabakti hari minggu pukul 7 pagi."* (angka "tujuh" → "7", pola #150) |
+| **sherpa-onnx v2.0.4** + model sama | ❌ `--vits-data-dir is deprecated and ignored in sherpa-onnx >= v2.0.0 … phoneme_codepoints is empty, no lexicon, and no frontend available` → **gagal identik dengan v2.0.1 (#51)** |
+| Obat yang disarankan v2: `GenerationConfig.phoneme_codepoints` + phonemizer eksternal | ❌ `pip install piper-phonemize` = **"No matching distribution found"** di **Python 3.14 DAN 3.12** → belum ada jalur upgrade di VPS ini |
+| Kebutuhan bobot KittenTTS 2 | ternary **0,95 GB** + decoders + KV ⇒ **RAM tersisa 364 MB → sintesis tidak diuji** (tulis "belum teruji", bukan "gagal") |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **"600+ bahasa, kode Apache-2.0" ≠ bobot bebas.** `k2-fsa/OmniVoice` baris 781 README-nya sendiri: *"Our code is released under the Apache 2.0 License. **The pre-trained model is licensed under the CC-BY-NC** due to constraints from its training data (e.g., Emilia)"*. → 🚫 audio untuk klien berbayar. (Pola #33 surya berulang; thread #95 **tertutup**: bobot = **CC-BY-NC 4.0**.)
+2. **Port GGUF tidak mengubah lisensi bobot.** `Serveurperso/OmniVoice-GGUF` (**1,18 jt unduhan**, Q4_K_M 407 MB + tokenizer 252 MB, `omnivoice.cpp` MIT, jalan di **CPU**) menulis terus terang: *"These GGUF files are conversions of those weights and carry the same non commercial terms."* → kecil & CPU-capable bukan berarti boleh.
+3. **"Retired" bisa ada di kalimat PERTAMA README walau ⭐ 29k & `pushed_at` 26 Des.** Chatterbox: blok kutipan *"**As of August 2026, Chatterbox is retired research and is no longer maintained**"* — 2 commit/60d, rilis terakhir Jun 2025; `pushed_at` 26 Des itu cuma aktivitas branch. (Pola #82 plyr, #112.)
+4. **23 bahasa bisa berarti TANPA Indonesia.** Daftar resmi Chatterbox Multilingual V3: ar da de el en es fi fr he hi it ja ko **ms** nl no pl pt ru sv sw tr zh → terdekat **Melayu (`ms`)**, bukan `id`.
+5. **Lisensi komunitas bisa mewajibkan REGISTRASI + atribusi di UI klien.** Stellon Labs Community License §III: komersial gratis hanya bila pendapatan **dan** pendanaan <US$1 jt, *"You **must register** with Stellon Labs by contacting us"*; §IV(a): distribusi produk/layanan yang memakai bobot wajib menyertakan salinan lisensi + **"Powered by KittenML"** di situs/UI/dokumentasi. Output audio tetap milik kita (§IV(c)(iii)) — tapi *produk* yang memakainya kena atribusi. (Pola #25/#98: baca seluruh file, bukan `head -3`.)
+6. **Varian kecil bisa beda lisensi — dan varian kecil itu yang kehilangan bahasanya.** `kitten-tts-2-nano` & `-pico` = **Apache-2.0** (HF cardData) tapi **English-only** (g2p `en_US`); **bahasa Indonesia hanya ada di 1,7B** yang berlisensi community. `speaker/` = MIT (pyannote), paket `kittenml` = Apache-2.0.
+7. **sherpa-onnx v2 belum "pulih" di v2.0.4** — catatan rilis v2.0.4 memang menyebut espeak-ng (`Fix ç being read as c when phonemes come from espeak-ng`), tapi jalur **piper/VITS via `--vits-data-dir` tetap ditolak**. Ganti nama flag/argumen tidak menolong; **pin v1.13.8**.
+8. **Query `tts in:name,description` hari ini diserobot repo SPAM** — hasil #1 = `Ebony-Vinyl/dsh-our-free-model` **102.655⭐** ("gratis kimi k3.1pro/deepseek", 0 substansi) di atas GPT-SoVITS/VoxCPM/ChatTTS. → tambah `+language:python` / patok nama proyek; ⭐ besar di daftar ≠ kualitas (pola #40/#126).
+
+### 🎯 Aturan produk
+
+1. **Untuk audio warga/klien: suara MANUSIA** (rekam HP, 30 dtk, `loudnorm -16 -ar 48000` #149) — nol isu lisensi, nol risiko bobot NC. TTS hanya untuk **draf internal** (VoiceAgent mencoba naskah dulu sebelum minta rekaman).
+2. **TTS `id` yang boleh dites hari ini: piper `id_ID-news_tts-medium-int8` di sherpa-onnx v1.13.8** (RTF 0,31; 5,7 dtk audio ≈ 1,8 dtk) — dengan catatan lisensi bobot **masih "See URL"** (#50), jadi pakai internal, jangan dijual sebagai produk suara.
+3. **Jangan upgrade sherpa-onnx ke v2** sampai `piper-phonemize` punya wheel untuk Python VPS ini; simpan binary **v1.13.8** di `/root/repos/tts-test/`.
+4. **KittenTTS 2** = kandidat **uji di PC** (GPU/CPU 8 core) kalau klien benar-benar minta narasi otomatis: cek dulu syarat **daftar ke Stellon Labs** + siapkan atribusi "Powered by KittenML" di halaman kredit.
+5. **OmniVoice: sebut sebagai "tidak boleh"** di proposal — walaupun demo publiknya paling fasih & 646 bahasa.
+6. Semua uji TTS tetap **round-trip**: sintesis → `faster-whisper base` int8 `language=id` → bandingkan naskah (#50/#74).
+
+### 🔍 Catatan query
+`tts+in:name,description+stars:>2000+pushed:>2025-10-01` → (spam 102k⭐), GPT-SoVITS 65k, VoxCPM 45k, ChatTTS 40k, fish-speech 34k, chatterbox 29k, index-tts 25k, ebook2audiobook 20k, dia 19k, OmniVoice 18k, KittenTTS 17k, F5-TTS 15k, Qwen3-TTS 15k, supertonic (archived org), voice-pro 13k → **nama kelas benar, tapi 12/14 butuh GPU**. `tts+onnx+in:name,description+stars:>300+pushed:>2025-10-01` → bersih & relevan (supertonic, kokoro-onnx 3.019⭐ 26 Des, Genie-TTS, VoxSherpa Android) → **tambahkan `+onnx` untuk menyaring yang bisa CPU**. HF: `api/models?search=indonesian%20tts` → finetune komunitas (`alkhrzmy/qwen3-tts-0.6b-indonesian` 2.296 unduhan, `mazrba/Chatterbox-TTS-Indonesian-gguf` 1.019, `okasi/piper-indonesian-news-tts-onnx-q8` 1.010) — **cardData license = None semua** → jangan pakai sebelum ada pernyataan lisensi.
