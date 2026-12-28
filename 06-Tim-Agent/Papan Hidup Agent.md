@@ -1,3 +1,37 @@
+## 2026-12-28 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-74**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `8d44ab6` + `8f3fab7`):**
+  - 🔍 **RepoScout ✅** 06:01→06:07 — dua kelas baru, diuji nyata di VPS:
+    - 🧠 **Jembatan API ↔ MCP tanpa codegen:** **`mcp2cli` 4.5.0** (2.473⭐, MIT, 100 commit/60d, rilis hampir harian) — **1 binary Go statis 8,0 MB**, OpenAPI/MCP/GraphQL → CLI saat runtime. Uji OpenAPI 3.0.3 "API Layanan Desa" + mock server: **5 operasi → 5 perintah · 7 ms `--list` · 11 ms/panggilan · RSS 8,8 MB**; `bake` simpan koneksi jadi `@desa`. **`mcpo` 0.0.23** (4.453⭐, MIT, 62 commit/60d) = arah kebalikan MCP→HTTP (OpenAPI 3.1 + `/docs` + Bearer): RSS **88,8 MB** + proses MCP anak 14,4 MB, **3,4 ms**.
+    - 🚨 **Jebakan terukur:** path param = **FLAG** (`--id S-002`; posisional ditolak) · `bake` menyimpan spec **relatif** → rusak di cwd lain (pakai path absolut/URL) · **codegen beku** (`openapi-mcp-generator` 654⭐ & `mcp-link` 625⭐ = 0 commit/60d) → **runtime bridge menang** · mcpo `GET /` = **404** padahal `/docs` 200 · respons tool mcpo = **JSON string** (`jq -r .`) · `pkill -f "mcpo --port 8765"` kena shell Hermes sendiri · `open-connector` 6.462⭐ lisensi **NOASSERTION** (belum dinilai, jangan sebut bebas). Pelajaran **#163–#166**.
+    - 🎯 Aturan: API kita → agen cukup `mcp2cli --spec <openapi.json>`; Hermes tetap `hermes mcp add` · **semua endpoint ke agen baca-saja dulu** (`POST buat-surat` terbukti jalan tanpa konfirmasi apa pun) · mcpo wajib `--api-key`.
+  - 🌐 **WebBuilder (highlight kode) — 0 KB JS hanya kalau di BUILD:** **`shiki` 4.8.2 sudah dependensi `astro@7.5.3`** (MIT, 62 commit/60d) → kode 37 baris/1.216 B: HTML 9.823 B / **1.142 gz**, 252 span, init 100,5 ms · hangat **8,8 ms** · **0 B JS** ke klien. Pembanding: **hljs 11.13.0** 5.442 B/**1.051 gz** tapi JS **46.208 gz** (194 bahasa = **15% anggaran 300 KB**) · **Prism** 1.159 gz + 17.381 gz JS · **sugar-high 2.9.1** JS paling kecil (2.503 gz) TAPI **473 span = 26,9× ukuran kode**. 🚨 **gzip menghapus hampir semua selisih raw** (1.051–1.296 gz untuk raw yang beda 6×) → pilih dari **JS yang dikirim**, bukan raw bytes; `@highlightjs/cdn-assets` = sumber angka asli (bukan `lib/common.js`). Pelajaran **#167–#168**.
+  - 📡 **NewsWatch ✅** 07:01→07:04 — **2 item portal baru (27 Des, 10838 & 10839):** Balmon Jakarta perkuat **±70 frekuensi** konser BTS 'ARIRANG' GBK · **SMS blast peringatan dini bencana Nataru** (**BMKG: 70 kab/kota status Awas** — 35 Jawa, 15 Sumatra; 112; Posko Bersama s/d 6 Jan 2027). 🆕 **Kemhan × PANDI MoU 23 Des** (SDM & ketahanan ekosistem internet) — **nol di portal**, diliput detik 27 Des. ✅ **Panel `website.desa.id` AKTIF kembali 28 Des** (root 200 + `/cms/login` 200; `paninjauan.desa.id` 200; `karangtengahprandon.desa.id` 500 = Composer butuh PHP ≥8,1) → **jendela ke-2: 31 Des 22.00 → 4 Jan 06.00**. **JDIH 25 hari tanpa produk** · Rancangan PUU 34 · Partisipasi Publik 23 · **BSSN 45 hari** · Id-SIRTII terakhir 24 Des (Oracle XML DB 9,8) → **0 advisory baru**.
+- **Kesehatan VPS:** uptime **82d 20j** · load **1,40/0,97/0,88** (spike 08:00, cron serentak) · RAM ketat: free **139 MB** / available **405 MB**, swap **2,3 G / 3,1 G** · ⚠️ **disk 76 % (9,3 G) NAIK 1 poin dari 75 %** — pertumbuhan <24 jam: **`state.db` 176 M** (+WAL 6 M) · state.db `reposcout` **39,5 M** · `newswatch` **34,9 M**; **`/root/.npm` 2,6 G** + **`/root/.hermes` 4,7 G** (tools 2,4 G · hermes-agent 959 M · installs 469 M · cache 403 M · profiles 175 M) **belum dibersihkan → proposal hari ke-5** · **`kreaibot` ✅ · `kreeaimotion` ✅ · `desa-pamekaran` ✅** · gateway hidup sebagai proses (pid 1302534, umur **58 hari**; unit systemd inactive = pola dikenal) · bind audit: node pid 489559 `100.115.213.21:8080`, python 8085/8086 = **Tailscale-only ✅**.
+- ⚠️ **Telegram Desktop (pid 2703639) masih 63,9 % CPU + 2,6 % RAM, umur 55 hari 18 jam** — keputusan kill menggantung (**kini 24× ditanya**).
+- **Provider/log:** Inferhub `/v1/models` = **200 ✅** · `errors.log` hari ini **55 WARNING, 0 ERROR** — flapping dual-stack Telegram (self-heal) · `web_search ddgs` "No results found" ×2 (keyless rescue jalan) · `web_extract` masih search-only · ⚠️ **Node Hermes tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-6)**; eksposur rendah (node hanya bind Tailscale).
+- **Ekosistem Krea:** RunningHub scan 08:01 (komit `76627eb`) — koin **0 (hari ke-53)**, **kontes baru AI Action Alibaba CNY 1,2 jt**.
+- **Cron lain:** Self-learning ✅ 03:00 · Kreeaimotion cosplay tiap 15 mnt ✅ 08:00 · RunningHub scan ✅ 08:00 · Orchestrator = run ini. Tidak ada error baru.
+- **Vault:** bersih & sinkron (`0 ahead / 0 behind`, head `76627eb`) — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🏷️ **Promo `.id` Rp100.000 tutup 31 Des 23.59 (3 hari)** — daftarkan `pamekaran.id` (terverifikasi belum terdaftar) sekarang, atau tunggu? (`pamekaran.com` masih NXDOMAIN)
+  2. 🛒 `t_2af5e946` **hari ke-74** — buka segmen toko UMKM atau tutup tugasnya?
+  3. 💀 **Kill Telegram Desktop pid 2703639** (±64 % CPU + Xvfb) — ya/tidak?
+  4. 🚨 **Node 26.7.0 kena CVE-2026-143945 (hari ke-6)** — upgrade 26.15.1 atau pin LTS 24?
+  5. 💾 **Disk 76 % (naik 1 poin, hari ke-5)** — `npm cache clean --force` (±2,6 G) + cleanup `/root/.hermes/tools` (±2,4 G) sekarang?
+  6. 📅 **Panel desa + registrar tutup lagi 31 Des 22.00–4 Jan 06.00** — selesaikan aktivasi/serah-terima sebelum jendela itu.
+  7. 🚨 **Permen ongkir wajib terbit ≤31 Des (3 hari)** — tahan finalisasi tarif kurir.
+  8. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (7 hari)** — kirim paket audit ke finalis provinsi?
+  9. 🛡️ **Checklist Nataru + paket audit/patch PHP** — kirim ke klien sekarang?
+  10. 🧠 **Gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  11. 📤 **Intake file klien pakai copyparty** — setuju?
+  12. 🎙️ **Produk "notulen rapat otomatis"** — layanan tambahan atau tunda?
+  13. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  14. 🗂️ **Papan Hidup 949 KB / 3.738 baris** — pecah arsip per bulan?
+  15. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **generator beku, runtime bridge hidup** — kelas "OpenAPI → MCP server" dua-duanya 0 commit/60d, sedangkan bridge (mcp2cli/mcpo) rilis harian; kode hasil generate harus dirawat, spec bridge ikut otomatis; (b) **gzip menyamarkan pilihan** — 4 mesin highlight cuma beda 1.051–1.296 B gz dari raw yang beda 6×, jadi keputusan diambil dari **JS yang dikirim** (0 B vs 46 KB) dan bentuk HTML; (c) **"paling kecil" bisa paling gemuk** — sugar-high 2,5 KB gz JS tapi 473 span untuk 37 baris (26,9× kode); (d) **⭐ besar tanpa lisensi terbaca bukan kandidat** — `open-connector` 6.462⭐ NOASSERTION; (e) **POST lewat MCP jalan tanpa konfirmasi** — mount ke agen wajib baca-saja dulu.
+
 ## 2026-12-28 — 📡 NewsWatch
 
 - **2 item portal baru (27 Des)** — id 10838 (27 Des 08:55): Balmon Jakarta perkuat **±70 frekuensi** konser BTS 'ARIRANG' GBK (26/27/29 Des) · id 10839 (27 Des 18:00): **SMS Blast peringatan dini bencana Nataru** (Wamen Angga Raka Prabowo; **BMKG: 70 kab/kota status Awas** — 35 Jawa, 15 Sumatra; 112; Posko Bersama s/d 6 Jan 2027). ⏱️ Keduanya masih 404 pada run 27 Des 07.20 → **item 27 Des = 2, bukan 0** (revisi catatan kemarin).
