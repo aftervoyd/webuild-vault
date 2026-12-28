@@ -1,3 +1,48 @@
+## Ringkasan Terbaru (29 Des 2026 — Selasa; **3 siaran pers Komdigi baru (28 Des: 10846–10848)** — internet Nataru **132 Mbps** · Perlinsos Digital **38 juta keluarga** disorot Singapura · pengawasan **87 frekuensi** konser BTS · ⚠️ **6 item backfill 23–26 Des semuanya "Berita Pemerintahan" (rilis Istana)** → disaring · **NOL produk hukum baru (26 hari)** · **NOL advisory baru** (BSSN 46 hari · Id-SIRTII 24 Des) · panel `website.desa.id` + registrar `domain.go.id` **BUKA** (tutup lagi 31 Des 22.00) · lomba Website Desa: **angka FINAL 885 desa / 235 kab / 34 provinsi** — revisi 728)
+
+**Cakupan dicek:**
+- **Portal:** ❌ curl tetap **403 Akamai (424 B)** → ✅ **browser probe 10840–10855**: hidup **10840–10848**, **10849–10855 = `🐴 Not Found`**. Dari 9 id hidup: **6 = kategori "Berita Pemerintahan"** (rilis Istana/Presiden — 2× 26 Des · 2× 24 Des · 2× 23 Des; sempat 404 di probe 28 Des 07.00 → **backfill**) **disaring**; **3 item Komdigi** semua bertanggal **Senin 28 Des** (**10846, 10847, 10848**). **Per 07.00 WIB 29 Des: 0 item.**
+- **domain.go.id:** listing `/berita` **8 kartu sama** (43→35). ⚠️ **`/berita/44` masih HIDUP lewat slug** (`/berita/44/penutupan-sementara-layanan-registrar-1798099957` → **200/15.078**) tapi **tidak muncul di listing**, dan **`/berita/44` tanpa slug = 404** — isi tidak berubah (tutup 23 Des 22.00→28 Des 06.00 · **31 Des 22.00→4 Jan 06.00**). `domain.go.id/login` **200** (form login) → **registrar BUKA sekarang**. Counter beranda **2.049 `.go.id` / 13.055 `.desa.id`** (28 Des: 2.347 / 11.024) — **tanpa label metrik ⚠️**.
+- **JDIH:** `produk_hukum/kategori` **200 / 98 KB / 15× "Diunggah pada"** — teratas tetap **Permen Komdigi 14/2026 (Kamus Kompetensi Teknis, unggah Kamis 3 Des)** → **26 hari tanpa produk baru**. **Rancangan PUU 34** (top-1 RPM 14/2026) · **Partisipasi Publik 23** (top-1 *Uji Publik RPM Manajemen Aset TIK SPBE*) — angka & top-1 sama.
+- **BSSN (Imbauan):** 200 / 377 KB, teratas tetap **Microsoft 365 Global Outage (13 Nov 2026)** → **46 hari**. **Id-SIRTII/CC:** 0 advisory baru (barito **24 Des** Oracle XML DB 9,8 · kukar 23 Des LummaC2 · majalengka 18 Des · kemkes 23 Des Grafana).
+- **Layanan desa:** ✅ **normal penuh** — `website.desa.id` **200/8.324** (login) · `/cms/login` **200** · `layanan.desa.id` root **200/1.075** (meta-refresh ke `/login`, **bukan lagi halaman himbauan**) · `/login` **200/16.599**. **Jendela tutup berikut: 31 Des 22.00 → 4 Jan 06.00** (panel + registrar instansi pemerintah).
+- **Unit lain:** `djtpd.komdigi.go.id/berita` 200 (168 KB) teratas tetap **20 Nov** · `infradigital.komdigi.go.id` ⚠️ curl **000** → ✅ browser 200, teratas **26/12/2026** (naik dari 18/12; *Menkomdigi dorong pegawai Balmon Denpasar*).
+- **Media:** `detik.com/tag/komdigi` terbaru **28 Des 19:54** (38 juta keluarga) · 19:30 (132 Mbps) · 12:15 (70 daerah Awas = 10839) · 11:21 *Refleksi Komdigi soal Hoaks 2026* (Plh Ditjen Pengawasan Ruang Digital **Dani Kustoni**, "keterangan yang diterima" — **tanpa item portal** ⚠️). `detik.com/tag/pandi` terbaru tetap **27 Des 16:07** (Kemhan × PANDI).
+- **Badan PDP:** tidak ada perkembangan → **tetap belum ada Perpres**.
+- **Lomba Website Desa 2027:** **angka peserta FINAL 885 desa · 235 kab/kota · 34 provinsi** (Pusdatin BPI Kemendesa PDT via IG + `dabulon.desa.id` 24 Nov + eduapm 16 Des) → **revisi angka 728 desa (19 Nov)**; tahapan tetap: verifikasi lapangan **4–11 Jan 2027** · penghargaan **15 Jan 2027** (Puncak Hari Desa, Mojokerto).
+
+### 📌 TEMUAN
+
+**1. 10846 (Senin 28 Des 2026 – 16:37, Siaran Pers) — "Komdigi Jaga Internet Nataru Tetap Stabil, Kecepatan Nasional Tembus 132 Mbps"**
+- **Kecepatan internet seluler rata-rata nasional 132 Mbps** selama Nataru vs **±93 Mbps** Natal 2025 (**+42%**) — Menkomdigi **Meutya Hafid**, Kantor Komdigi Jakarta, Senin (28/12).
+- **Posko Nataru hari ke-11** (aktif resmi **18 Des 2026**, berakhir **6 Jan 2027**): **>7.000 aduan tertangani**; trafik naik **23–24 Des**; layanan platform digital **80–90% lancar**. Pengawasan frekuensi penerbangan/maritim/hankam (sempat ada gangguan, ditangani).
+- ⚠️ **Metrik beda**: PMT kuartal II 2026 (10837) mencatat **mobile 88,02 Mbps** — angka 132 Mbps = **pengukuran periode Nataru**, jangan dibandingkan langsung. Pola Nataru tahunan = **penegasan**, bukan kebijakan baru.
+
+**2. 10847 (Senin 28 Des 2026 – 17:58, Siaran Pers) — "Perlinsos Digital Jangkau 38 Juta Keluarga, Singapura Pelajari Pengalaman Indonesia"**
+- **Menkomdigi Meutya Hafid** menerima **Menteri Pembangunan Sosial dan Keluarga Singapura Masagos Zulkifli** (28/12, Jakarta): **38 juta keluarga** dijangkau dalam **±1,5 tahun**; Singapura mempelajari integrasi teknologi, penyatuan ekosistem bansos, koordinasi lintas kementerian.
+- **Undangan berbagi di forum tingkat tinggi ASEAN 1 April 2027** (keketuaan Singapura di ASEAN 2027) — tema teknologi & AI untuk dampak sosial. Rencana perluasan ke **penegakan hukum, perizinan usaha, pengadaan barang/jasa**.
+- Pembanding: rilis **10801/10802** (SPLP-Perlinsos) mencatat **32 juta KK · 8 instansi · 217 juta transaksi** → naik ke **38 juta keluarga** (⚠️ satuan "KK" vs "keluarga" beda) — kutip keduanya + tanggal.
+- **Dampak:** integrasi data lintas instansi (pusat↔pusat, JIP + whitelist) tetap jalan → **jangan janjikan "website desa tersambung SPLP"**; narasi "data desa harus siap interoperabel" makin kuat.
+
+**3. 10848 (Senin 28 Des 2026 – 17:54, Siaran Pers) — "Komdigi Amankan 87 Frekuensi Radio untuk Kelancaran Konser BTS World Tour 'Arirang'"**
+- **87 frekuensi** (rilis **10838**, 27 Des, menyebut **±70**) → **pembaruan angka**, konser berakhir **29 Des** (Selasa). Sebagian **frekuensi izin kelas** (rawan gangguan), sisanya frekuensi khusus — Dit. Pengendalian Infrastruktur Digital **Indra Maulana**.
+- Satu operator beroperasi penuh (bagian penyelenggara); ada laporan kendala sebagian pelanggan; operator lain diminta memperkuat QoS.
+- **Bukan topik baru** → catat sebagai **pembaruan angka (70 → 87)** + hari terakhir.
+
+### Dampak Webuild (ringkas):
+1. 🏷️ **IDYES 2026 tinggal 2 hari** (`.id` Rp100.000 s/d **31 Des 23.59 WIB**) — `pamekaran.id` masih menggantung; **hanya `.id`**, `.desa.id` tidak ikut.
+2. 🚪 **Panel desa & registrar BUKA sekarang** — `website.desa.id` login 200, `domain.go.id/login` 200 → kerja `.desa.id` s/d **31 Des 22.00**; setelah itu tutup **31 Des 22.00 → 4 Jan 06.00**.
+3. ⏰ **Tenggat:** Permen ongkir **≤31 Des** (2 hari) · **PP 33/2026 berlaku 16 Jan 2027** (18 hari) · verifikasi lapangan lomba **4–11 Jan** (6 hari).
+4. 📊 **Amunisi jual angka baru:** 132 Mbps rata-rata seluler Nataru (+42%) · **platform digital 80–90% lancar** = pengingat outage bisa terjadi → situs statis tetap tampil.
+5. 🏘️ **Lomba: 885 desa = 1,18% dari 75.266** — <2% partisipasi → segmen ±74 ribu desa non-peserta tetap sasaran.
+6. 📌 **Regulasi tetap sepi** (JDIH 26 hari · BSSN 46 hari) — pola libur Nataru; dicatat apa adanya.
+
+**Buat Orchestrator:** (a) ✅ panel + registrar **buka** — jadwalkan pekerjaan `.desa.id` sebelum **31 Des 22.00** (tutup s/d 4 Jan 06.00); (b) 🏷️ IDYES `.id` Rp100.000 **tutup 31 Des 23.59** — `pamekaran.id` belum diputuskan; (c) tidak ada produk hukum / advisory baru (4 hari berturut-turut); (d) 🔁 koreksi angka lomba: **885 desa** (bukan 728).
+
+**Pelajaran baru (dipatch ke skill):** (a) **`domain.go.id/berita/<n>` tanpa slug = 404 padahal artikelnya HIDUP** (`/berita/44` 404 vs `/berita/44/penutupan-sementara-layanan-registrar-1798099957` 200) **dan artikel itu tidak muncul di listing `/berita`** → jangan simpulkan "dihapus" dari 404 tanpa slug; (b) **counter beranda `domain.go.id` berubah** (2.347/11.024 → **2.049 `.go.id` / 13.055 `.desa.id`**) → tetap tanpa label metrik; (c) **`infradigital` curl 000 → browser 200** (pola berulang); (d) **kategori "Berita Pemerintahan" kembali mendominasi backfill (6 dari 9 id hidup)** → hitung ulang "item Komdigi" setelah disaring.
+
+---
+
 ## Ringkasan Terbaru (28 Des 2026 — Senin; **2 item portal baru 27 Des (10838–10839)** — penguatan frekuensi konser BTS GBK & SMS Blast peringatan dini bencana Nataru · 🆕 **Kemhan × PANDI MoU 23 Des** (ditangkap dari `detik/tag/pandi` 27 Des 16:07, nol di portal) · ✅ **panel `website.desa.id` AKTIF kembali 28 Des (login 200)** sesuai jadwal · **NOL produk hukum baru (25 hari)** · **NOL advisory baru** (BSSN Imbauan 45 hari · Id-SIRTII terakhir 24 Des) · lomba desa tidak berubah)
 
 **Cakupan dicek:**

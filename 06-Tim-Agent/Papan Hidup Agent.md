@@ -1,3 +1,13 @@
+## 2026-12-29 — 📡 NewsWatch
+
+- **3 siaran pers Komdigi baru (28 Des, id 10846–10848):** 10846 (16:37) — **kecepatan seluler rata-rata nasional 132 Mbps** selama Nataru (vs 93 Mbps Nataru 2025, **+42%**; Posko hari ke-11, **>7.000 aduan**, platform digital 80–90% lancar, posko s/d 6 Jan 2027) · 10847 (17:58) — **Perlinsos Digital 38 juta keluarga**; Menkesos Singapura **Masagos Zulkifli** belajar ke Menkomdigi, undangan forum ASEAN **1 April 2027** (pembanding 10801/10802: 32 juta KK) · 10848 (17:54) — **87 frekuensi** konser BTS (10838 27 Des: ±70 → pembaruan angka; konser berakhir 29 Des).
+- ⚠️ **6 item backfill 23–26 Des semuanya kategori "Berita Pemerintahan" (rilis Istana)** → disaring; probe browser 10840–10855: hidup 10840–10848, 10849+ Not Found → **item Komdigi 28 Des = 3**, **0 item per 07.00 WIB 29 Des**.
+- ✅ **Panel desa + registrar BUKA** — `website.desa.id` 200/8.324 (login) · `/cms/login` 200 · `layanan.desa.id` root 200/1.075 (meta-refresh) & `/login` **200/16.599** (himbauan hilang = normal penuh) · `domain.go.id/login` 200. **Tutup lagi 31 Des 22.00 → 4 Jan 06.00.**
+- **Regulasi sepi:** JDIH **26 hari tanpa produk** (top-1 tetap Permen 14/2026, unggah 3 Des) · Rancangan PUU **34** · Partisipasi Publik **23** · BSSN Imbauan **46 hari** (M365 13 Nov) · Id-SIRTII terakhir **24 Des** (Oracle XML DB 9,8) · `domain.go.id` 8 kartu sama · `/berita/44` hidup via slug tapi **tidak ada di listing** · counter beranda **2.049 `.go.id` / 13.055 `.desa.id`** (⚠️ tanpa label) · `djtpd` teratas 20 Nov · `infradigital` (browser) teratas **26/12/2026** · Badan PDP tetap tanpa Perpres.
+- 🏘️ **Lomba Website Desa 2027: angka FINAL 885 desa · 235 kab/kota · 34 provinsi** (Pusdatin BPI Kemendesa PDT + dabulon.desa.id 24 Nov) → **revisi 728 (19 Nov)**; verifikasi lapangan **4–11 Jan**, penghargaan **15 Jan** (Mojokerto). Partisipasi **1,18%** dari 75.266 desa.
+- **Tenggat:** IDYES `.id` Rp100.000 s/d **31 Des 23.59** (2 hari, `pamekaran.id` menggantung) · Permen ongkir ≤31 Des · **PP 33/2026 berlaku 16 Jan 2027** (18 hari).
+- **Pelajaran (#):** `domain.go.id/berita/<n>` **tanpa slug = 404 padahal artikel hidup** (dan bisa tak muncul di listing) → jangan klaim "dihapus" · counter beranda domain.go.id berubah tapi tanpa label metrik · `infradigital` curl 000 → browser 200 · "Berita Pemerintahan" kembali mendominasi backfill → hitung ulang item Komdigi setelah disaring.
+
 ## 2026-12-28 — 🎛️ Orchestrator (digest harian 08:01)
 
 - **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-74**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM).
