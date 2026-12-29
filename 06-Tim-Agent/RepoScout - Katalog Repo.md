@@ -3622,3 +3622,65 @@ Ukuran potongan (diukur `gzip -9`): `@shikijs/langs/typescript` 190.678 B / **16
 
 ### 🔍 Catatan query
 `tts+in:name,description+stars:>2000+pushed:>2025-10-01` → (spam 102k⭐), GPT-SoVITS 65k, VoxCPM 45k, ChatTTS 40k, fish-speech 34k, chatterbox 29k, index-tts 25k, ebook2audiobook 20k, dia 19k, OmniVoice 18k, KittenTTS 17k, F5-TTS 15k, Qwen3-TTS 15k, supertonic (archived org), voice-pro 13k → **nama kelas benar, tapi 12/14 butuh GPU**. `tts+onnx+in:name,description+stars:>300+pushed:>2025-10-01` → bersih & relevan (supertonic, kokoro-onnx 3.019⭐ 26 Des, Genie-TTS, VoxSherpa Android) → **tambahkan `+onnx` untuk menyaring yang bisa CPU**. HF: `api/models?search=indonesian%20tts` → finetune komunitas (`alkhrzmy/qwen3-tts-0.6b-indonesian` 2.296 unduhan, `mazrba/Chatterbox-TTS-Indonesian-gguf` 1.019, `okasi/piper-indonesian-news-tts-onnx-q8` 1.010) — **cardData license = None semua** → jangan pakai sebelum ada pernyataan lisensi.
+
+
+## 🎨 DesignerBot — PALET WARNA dari 1 WARNA BRAND (ramp OKLCH 11 step + kontras WCAG): riset **2026-12-30** (rotasi: design/UI)
+
+> Kebutuhan: klien cuma kasih **satu warna / file logo** → kita harus menghasilkan 11 step (`50…950`) + warna teks yang lolos AA. Katalog: `oklch` = **0 sebutan**, `palette` = 1, `color scale` = 0 → **kelas baru**; melanjutkan pipeline token (#87 `style-dictionary`) yang belum punya sumber palet.
+> Diuji NYATA di VPS 2 vCPU · 1,93 GB (RAM sisa 309 MB · Node 26.7.0 · npm 11.19.0): 5 warna brand × 11 step, implementasi **nol-dependensi** dibandingkan dengan `culori`; ukuran bundle dari `npm pack` + `esbuild --minify` + `gzip -c`.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **palet.mjs (punya kita)** | `/root/repos/color-test/palet.mjs` · salinan: skill `reposcout` → `scripts/palet.mjs` | hex brand → 11 step OKLCH (taper chroma) + kontras WCAG vs putih/hitam | JS murni, **0 dependensi** | kode sendiri | 2.874 B → **1.461 gz** · RSS 63 MB | DesignerBot | ✅ **DEFAULT** — 54/55 step **identik** dengan `culori` (5 brand) |
+| **culori** | github.com/danburzo/culori | Library warna lengkap: parser, oklch, `clampChroma`, `wcagContrast`, interpolate | ESM, tree-shakeable | ✅ **MIT** (repo + npm) | 1.279 (subs 8) · **2 commit/60d** · v4.0.2 (27 Jun 2025) · repo 6,6 MB | DesignerBot | ✅ **BUILD-TIME** — 4 fungsi saja = 44.866 B / **15.736 gz**; full `culori.min.mjs` 23.295 gz |
+| **colorjs.io** | github.com/color-js/color.js | Library warna paling lengkap (CSS Color 4/5, semua space, deltaE, APCA) | ESM/CJS | ✅ **MIT** | 2.340 (subs 18) · **14 commit/60d** · v0.7.1 (24 Jul) · commit terakhir **29 Des** · repo 3,9 MB | DesignerBot | 🔸 **paling hidup** — tapi `color.min.js` 78.595 B / **31.295 gz** (meta tunggal) |
+| **@adobe/leonardo-contrast-colors** | github.com/adobe/leonardo | Pendekatan **contrast-first**: kasih background + rasio (3/4.5/7/10) → warna yang tepat | Node (build-time) | ✅ **Apache-2.0** | repo 2.232 ⭐ · **0 commit/60d** (Jul 2026) · npm 1.1.0 (mod Okt 2026) | DesignerBot | 🔸 **REFERENSI** — output tepat (3,00 · 4,51 · 7,08 · 10,09) tapi bundle **35.556 gz** |
+| **colorthief** | github.com/lokesh/color-thief | Ambil warna dominan dari **logo/foto** klien | JS (browser/Node) | ✅ **MIT** (`LICENSE` dibaca: MIT, © 2015 Lokesh Dhakar) | 13.683 (subs 162) · **0 commit/60d** · v3.5.0 (2 Agu 2026) · repo 3,5 MB | DesignerBot | ✅ **OFFLINE/PC saja** — `index.browser.js` 44.364 B / **11.648 gz** ⇒ **jangan di halaman** |
+| **@radix-ui/colors** | github.com/radix-ui/colors | Dataset 31 palet × **12 step** + alpha + dark + fallback P3 | CSS vars | ✅ **MIT** (`LICENSE` dibaca, Modulz/WorkOS) | 1.795 (subs 9) · **0 commit/60d** (push 17 Des 2025) · npm 3.0.0 (Okt 2023) | DesignerBot | ✅ **DATASET** (kelas #73: data stabil) — 1 skala = 1.050 B / **363 gz** (dark 361 · alpha 402) |
+| **oklch-picker** | github.com/evilmartians/oklch-picker | Color picker LCH/OKLCH (web app) | TS + Vite | ✅ **MIT** (`LICENSE` dibaca: MIT, © 2022 Andrey Sitnik/Evil Martians) — API `NOASSERTION` menipu lagi | 2.045 (subs 7) · **6 commit/60d** · repo 2,5 MB | DesignerBot | 🔸 alat manual (bukan npm) — `oklch-picker` di **npm = 404** |
+| **oklch-skill** | github.com/jakubkrehel/oklch-skill | Agent skill OKLCH: `SKILL.md` + 4 referensi (konversi · palet · kontras · gamut/Tailwind) | Markdown (29 KB) | ✅ **MIT** | 302 (subs 0) · **6 commit/60d** (29 Des) | DesignerBot (skill internal) | 🔸 **boleh diadaptasi** — ambil tabel ambang + alur, tulis ulang |
+| **skill.color-expert** | github.com/meodai/skill.color-expert | Pustaka referensi warna (PDF/ringkasan) + evals | Markdown 1,3 MB | ⚠️ **CC BY 4.0** (= lisensi DOKUMEN, bukan kode — pola #72) | 723 (subs 2) · **0 commit/60d** | DesignerBot | 🔸 baca + atribusi; **jangan** anggap MIT |
+| **tints.dev** | github.com/SimeonGriggs/tints.dev | Generator 11 step paling populer utk Tailwind (+API) | Next/TS | 🚫 **CC BY-NC 4.0** — `LICENSE` dibaca: *"Commercial use is not permitted under this license… contact the maintainer for a separate license"* | 1.275 (subs 5) · **0 commit/60d** (Agu 2026) | — | 🚫 **HARAM buat kerjaan klien** (jebakan #1) |
+| **apca-w3** | github.com/Myndex/apca-w3 | Kode referensi APCA (kontras "WCAG 3") | JS | 🚫 **"Limited W3 License"** (`LICENSE.md` dibaca: *"licensed to the W3/AGWG … for use with WCAG … only, and not for any other use"* + *patents pending* + Implementasi non-komplian = *"breech of license and a copyright violation"*); npm `license` = **"Limited W3 License"** | 221 (subs 7) · 0 commit/60d | — | 🚫 **jangan ditanam** di deliverable |
+| palx · poline | github.com/jxnblk/palx · github.com/meodai/poline | Generator palet lama (HSL, bukan OKLCH) | JS/TS | palx: **NULL + ARCHIVED** (2023) · poline: MIT | 836⭐ (subs **1**) · 1.282⭐ (subs 7) | — | 🚫 palx · ⚠️ poline 0 commit/60d (Jun 2026) |
+
+### 🧪 Uji nyata (30 Des 2026)
+
+| Uji | Hasil |
+|---|---|
+| `palet.mjs #1a5e3a` (hijau desa) → 11 step | 50 `#f2f9f4` (1,07:1 putih) · 100 `#e1efe6` 1,19 · 200 `#c3e0cc` 1,41 · 300 `#9ecaad` 1,83 · 400 `#79b08d` 2,50 · 500 `#56966f` 3,51 · **600 `#3a7b55` 5,07 (AA teks di putih & bg tombol teks putih)** · 700 `#256341` 7,14 · 800 `#1a4e31` 9,64 · 900 `#133923` 12,83 · 950 `#092415` 16,47 |
+| Bandingkan vs `culori.clampChroma` (L ramp + taper C sama) pada 5 brand | `#1a5e3a` 11/11 · `#b91c1c` 11/11 · `#facc15` 11/11 · `#7c3aed` 11/11 · `#1d4ed8` 10/11 → **54/55 identik** (1 step beda 1/255) setelah clamp diganti **binary search** (versi "turunkan C per 0,002" beda sampai 8/255 di kuning jenuh) |
+| Radix `amber.css` 12 step: mana yang teks? | step **11** `#ab6400` = **4,61:1** vs putih (AA) · step **12** `#4f3422` = **11,37:1** · step **9** `#ffc53d` (solid) = 1,58:1 vs putih → **wajib teks hitam** (13,31:1) ⇒ semantik 12-step terbukti dari datanya sendiri |
+| Dukungan CSS di **Chromium 145** headless (`CSS.supports`) | ✅ `oklch()` · `oklab()` · `color(display-p3 …)` · `color-mix(in oklch)` · `light-dark()` · **relative color** `oklch(from … l c h)` · ❌ **`contrast-color()`** (belum) |
+| Palet bawaan Tailwind **v4.3.5** | `theme.css` **19.586 B**, **286 nilai `oklch(`**, **0 hex** → palet resmi Tailwind v4 sudah OKLCH penuh |
+| `@adobe/leonardo-contrast-colors` (rasio 3/4.5/7/10, bg `#fff`) | `#729f82` → **3,00** · `#4a8260` → **4,51** · `#226440` → **7,08** · `#084c2c` → **10,09** (tepat sasaran) · bundle 93.928 B / **35.556 gz** |
+| Ukuran library (`npm pack` + esbuild) | culori 4 fungsi 44.866/**15.736 gz** · culori full 23.295 gz · colorjs.io 78.595/**31.295 gz** · colorthief 44.364/**11.648 gz** · **skrip sendiri 2.874/1.461 gz** |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **Generator palet paling populer untuk Tailwind = NON-KOMERSIAL.** `SimeonGriggs/tints.dev` (1.275⭐, dipakai ribuan tutorial "11-color palette") `LICENSE` = **CC BY-NC 4.0** + paragraf penutup: *"Commercial use is not permitted under this license. If you would like to use this project in a commercial context, please contact the maintainer"* → **jangan fork/host untuk deliverable klien** (idenya — L ramp + taper chroma — bebas; kodenya tidak).
+2. **Kode referensi APCA bukan lisensi bebas.** `Myndex/apca-w3` `LICENSE.md` = *"W3 License for Compliant Code Only"*, *"licensed to the W3/AGWG under their cooperative agreement … for use with WCAG … only, and not for any other use"*, **patents pending**, pemakaian istilah "APCA" dibatasi, implementasi non-komplian disebut *"breech of license and a copyright violation"*; npm juga mendeklarasikan **`license: "Limited W3 License"`**. → **klaim aksesibilitas kita pakai WCAG 2.x** (4.5:1 / 7:1 — spesifikasinya bebas diimplementasikan), **jangan** menulis "lolos APCA".
+3. **`NOASSERTION` ke-6×:** `evilmartians/oklch-picker` = **MIT** (dibaca), `apca-w3` = **Limited W3 License** (bukan OSI), `tints.dev` = **CC BY-NC**. Tiga-tiganya tampak "open source" dari daftar ⭐.
+4. **`contrast-color()` belum ada di Chromium 145** → warna teks di atas warna solid **diputuskan saat build** (skrip: `vsHitam ≥ 4.5 → teks hitam`), bukan diserahkan ke CSS.
+5. **"0 commit/60d" bukan vonis mati di kelas ini** — `@radix-ui/colors` (push 17 Des 2025) & `colorthief` (rilis Agu 2026) adalah **data/format stabil** (kelas #73 QR). Yang dinilai: **lisensi + angka kontras + ukuran**, bukan umur commit. Tapi `jxnblk/palx` = **ARCHIVED + lisensi NULL** → buang.
+6. **Nama paket ≠ nama repo.** `lokesh/color-thief` → npm **`colorthief`** (tanpa tanda hubung; `color-thief@3.5.0` = **ETARGET**); `evilmartians/oklch-picker` **tidak ada di npm** (404) → alat web, bukan library.
+7. **Versi deprecated muncul di tempat tak terduga:** `@adobe/leonardo-contrast-colors` menerima `colorspace:` tapi mencetak *"`colorspace` is deprecated. Use `colorSpace` instead."* 3× per pemanggilan (API bergeser, #90).
+8. **Kelas HSL lama sudah usang sebagai sumber palet**: `palx` (HSL) dan `poline` (interpolasi HSL) belum pernah ikut OKLCH → palet "ngawur" di step gelap (hue drift). OKLCH = Baseline 2023 (≥96% pengguna) & Tailwind v4 sudah pindah.
+
+### 🎯 Aturan produk
+
+1. **Alur resmi:** `warna brand / logo → palet.mjs (build-time) → tokens.json → style-dictionary (#87) → CSS vars + @theme + JSON` ⇒ satu sumber untuk **situs + email + PDF + kartu sosmed**. **0 KB** ke klien, **0 dependensi**.
+2. **Ramping dulu:** pakai skrip sendiri (`1.461 gz`, 54/55 identik). Pasang `culori` (MIT) hanya kalau butuh `difference()/interpolate()/parse()` — dan hanya di **skrip build**, bukan di bundle klien.
+3. **Warna teks ditentukan build-time** (`contrast ≥ 4.5` → hitam/putih); `contrast-color()` belum bisa diandalkan; `color-mix()`/`light-dark()`/relative color **sudah boleh** di CSS (Chromium 145 ✅, Baseline).
+4. **Klaim aksesibilitas = WCAG 2.1 AA dengan angka**: tulis "teks `#3a7b55` di putih = 5,07:1 (AA)". **Jangan** sebut APCA (kode & istilahnya berlisensi terbatas).
+5. **Logo klien → warna brand**: `colorthief` **di PC/offline**, ambil 1 warna dominan → masukkan ke `palet.mjs`. Jangan pernah kirim color-thief ke halaman publik (11,6 KB gz untuk sesuatu yang terjadi sekali).
+6. **Kalau mau semantik siap pakai** (bg·subtle·border·solid·text): contoh `@radix-ui/colors` — **step 9 = solid, 11 = teks, 12 = teks kuat**, 1 skala = **363 gz**; boleh jadi referensi struktur 12-step, tapi palet kita tetap hasil generate (anti-template).
+7. **Uji visual tetap di PC** (pelajaran #162): `getBoundingClientRect()` di VPS = 0×0.
+
+### 🔍 Catatan query
+
+- ✅ `oklch+in:name,description` (2.045⭐ oklch-picker, oklch-skill 302, use-color 280, convert-to-oklch 149) — kelas benar, **tapi 60% hasil = editor/tema Neovim & plugin DSH (spam ringan)** → `oklch+picker` / `oklch+skill` lebih tajam.
+- ✅ `color+palette+generator+in:name,description` → poline 1.282, tints.dev 1.275, hellwal (C), palx, lutgen-rs, **farbwerk 32⭐** → isinya **APLIKASI/alat**, bukan library.
+- ⚠️ `color+contrast+checker+in:name,description` → nyaris semua <110⭐ (`bbc/color-contrast-checker` 107, `incluud/…` 28) + nyasar FTC robotics 336⭐ → **cek kontras ditulis sendiri (10 baris)**; jangan cari repo.
+- ✅ `palette+from+image+in:name,description` → dominan `lokesh/color-thief` 13.683 + `jariz/vibrant.js` 4.571.
+- Nama proyek yang harus **dipanggil langsung** (`gh api repos/O/R`): `danburzo/culori`, `color-js/color.js`, `adobe/leonardo`, `radix-ui/colors`, `lokesh/color-thief`. (`gh api "search/repositories?q=radix-ui/colors"` = **0 hasil** — nama ber-garis-miring tidak cocok di search.)
