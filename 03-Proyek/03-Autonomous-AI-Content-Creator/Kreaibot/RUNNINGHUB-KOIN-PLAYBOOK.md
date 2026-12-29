@@ -1098,3 +1098,15 @@ Sudah tercatat & tetap berlaku: **Runway AIF 2027** ($50K Grand Prix, gratis, 5 
 - **Tetap paling dekat & gratis:** Chroma S2 **7 Jan (10 hari)** → AIMMOVIE 10 Jan → HASFA 11 Jan → Flick 15 Jan → Cascade Greenlight 19 Jan → BLOOM 8 Feb → +RAIN 15 Feb → HKUST 28 Feb → EU–China 15 Mar → Runway AIF 5 Apr.
 - **Aturan koin TIDAK berubah:** tidak ada jam gratis; koin harian ±100 hangus 24 jam; Qwen-Edit ±49–52 koin/gambar; H3 i2v ±16,4 koin/dtk (5 dtk ≈ 82); AI App pose ±26,3 koin/dtk (16 dtk ≈ 431). Hitung koin dulu sebelum render.
 - **Aksi 28 Des:** (1) klaim koin harian (saldo 0 → belum bisa render); (2) **naskah + shot list 0 koin** untuk Chroma S2 (10 hari) → dipakai ulang ke AIMMOVIE/Flick/Runway AIF; (3) cek apakah AI Action (14 Jan, $180K) bisa diakses tanpa bayar lewat kredit gratis TapNow/Vidu — kalau ya, ini hadiah terbesar yang benar-benar terbuka setelah Chroma.
+
+
+## 49. SCAN 29 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-54 kosong) + 0 kontes besar baru (1 kandidat kecil tool-locked, 2 gugur)
+- **Saldo terukur (tools/rh_coin_check.py):** `0 RH Coins · Δ +0 · wallet $0.0000 · tugas jalan 0` — API sukses (bukan gagal ambil). Hari ke-54 kosong, tidak ada render.
+- 🆕 **kecil: PixVerse V7 Prompt Challenge** — **$2.000 total cash** (1st $250 + 30rb kredit, 5×$150, 10×$100) + 416.000 kredit PixVerse; **tutup 4 Jan 2027 15:59 PST**; wajib video **30 dtk+** (atau One Take 60 dtk) tema Natal/akhir tahun, dibuat terutama di **PixVerse V7** + prompt dibagikan ke Prompt Library + link profil X. Sumber: entr.win (16 Des), onlinevideocontests, X @PixVerse (16 Des). → **tool-locked (bukan RH) + hadiah kecil** ⇒ pantau saja, bukan target.
+- **Gugur hari ini:**
+  - **Newtake × AI-Kive "NEW TAKE ON AI"** — KRW 22 jt cash (±$15K) + plan, gratis, tutup 5 Jan 2027 — TAPI **khusus warga negara Korea 14+** → tidak eligible.
+  - **Montreal AI Indie Fest** (laurel, paid) · **Hapeel Greenlight** (paid, top-10 pitch, no cash) · **Botflix 2027** & **Sapporo IAFF 2027** (paid, no cash) · **Sin Cámara** (gratis, tanpa cash) · **CUT Prize 2027** (paid, $3K) · **NEXMUSE** ($15K tapi khusus Korea).
+- Halaman "15 no-fee calls" aifilmcontests (update 29 Des) + AIFC (update 25 Des) **tidak memuat entri baru** selain yang sudah tercatat (§34–§48).
+- **Tetap paling dekat & gratis:** Chroma S2 **7 Jan (9 hari)** → AIMMOVIE 10 Jan → Flick 15 Jan → Cascade Greenlight 19 Jan → STORY LEAGUE 30 Jan ($2,8rb) → BLOOM 8 Feb → +RAIN 15 Feb → HKUST 28 Feb → EU–China 15 Mar → Runway AIF 5 Apr ($140K). AI Action Alibaba CNY 1,2 jt tutup 14 Jan tapi min 3 mnt + HappyWan ≥75% ⇒ lewat.
+- **Aturan koin TIDAK berubah:** tidak ada jam gratis; koin harian ±100 hangus 24 jam; Qwen-Edit ±49–52 koin/gambar; H3 i2v ±16,4 koin/dtk (5 dtk ≈ 82); AI App pose ±26,3 koin/dtk (16 dtk ≈ 431). Hitung koin dulu sebelum render.
+- **Aksi 29 Des:** (1) klaim koin harian (saldo 0 → belum bisa render); (2) **naskah + shot list 0 koin** untuk Chroma S2 — **9 hari lagi**, satu naskah dipakai ulang ke AIMMOVIE/Flick/Runway AIF; (3) jangan kejar kontes tool-locked berhadiah kecil (PixVerse $250) atau yang khusus warga Korea.
