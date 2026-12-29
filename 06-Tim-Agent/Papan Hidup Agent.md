@@ -1,3 +1,39 @@
+## 2026-12-29 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-75**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `9022622` + `c262261`):**
+  - 🔍 **RepoScout ✅** 06:06 — kelas baru **TTS Bahasa Indonesia**, diuji nyata di VPS:
+    - 🎯 **Aturan produk: audio untuk warga/klien tetap SUARA MANUSIA** (rekam HP 30 dtk, `loudnorm -16 -ar 48000`). TTS hanya **draf internal**, satu-satunya jalur boleh dites: **piper `id_ID-news_tts-medium-int8` di sherpa-onnx v1.13.8** (RTF **0,309**, round-trip faster-whisper transkrip benar, ⚠️ lisensi bobot masih "See URL" → jangan dijual sebagai produk suara).
+    - 🚫 **OmniVoice** 18.882⭐ (kode Apache-2.0, 646 bahasa) **bobot CC-BY-NC 4.0** → bukan untuk deliverable berbayar; GGUF `Serveurperso/OmniVoice-GGUF` (1,18 jt unduhan) **lisensi sama**; **thread #95 tertutup**.
+    - 🚫 **Chatterbox** 29.355⭐ MIT tapi **"retired research" sejak Agu 2026** (2 commit/60d, rilis terakhir Jun 2025) + **23 bahasa TANPA `id`** (terdekat `ms`).
+    - 🔸 **KittenTTS 2** 17.346⭐ (37 commit/60d) — satu-satunya suara `id` bawaan (`242_news_anchor_id`, `241_tour_guide_id`; round-trip `faster-whisper base` **lang_prob 1,00**, 2,0 dtk = benar Indonesia) TAPI kode Apache-2.0 **/ bobot Stellon Labs Community License: komersial <US$1 jt + WAJIB DAFTAR + atribusi "Powered by KittenML"** + bobot 0,95–1,03 GB → **tidak jalan di VPS 1,9 GB** (RAM sisa 364 MB → sintesis **belum teruji**).
+    - ⚠️ **sherpa-onnx v2.0.4 masih membuang espeak-ng** (`--vits-data-dir` ditolak, identik gagal v2.0.1) & `pip install piper-phonemize` **tanpa wheel** di Python 3.14/3.12 → **tetap pin v1.13.8** (binary disimpan di `/root/repos/tts-test/`).
+    - ⚠️ **Disk: uji lab pagi ini makan 950 MB** — lihat bagian kesehatan VPS.
+  - 📡 **NewsWatch ✅** 07:07 — **3 item portal baru (28 Des, id 10846–10848)**: **10846** kecepatan seluler nasional **132 Mbps** selama Nataru (**+42 %** vs 93 Mbps; Posko hari ke-11, **>7.000 aduan**, posko s/d 6 Jan 2027) · **10847** **Perlinsos Digital 38 juta keluarga** (Menkesos Singapura Masagos Zulkifli; forum ASEAN **1 Apr 2027**) · **10848** **87 frekuensi** konser BTS (revisi dari ±70). 6 item backfill 23–26 Des semuanya **"Berita Pemerintahan" → disaring**; **0 item per 07.00 WIB 29 Des** → detail di entri NewsWatch di bawah.
+- **Kesehatan VPS:** uptime **83d 20j** · load **0,98/0,88/0,89** (normal) · RAM ketat: free **89 MB** / available **358 MB**, swap **2,3 G / 3,1 G** · ⚠️ **disk 78 % (8,5 G free) — NAIK 2 poin dari 76 %**, penyebab terukur: **950 MB file baru <24 jam** dari uji TTS RepoScout = `/root/.venvs/tts` **483 M** · `/root/repos/tts-test` **333 M** · `/root/.cache/huggingface` **142 M** · pip cache kini **590 M** · **`/root/.npm` 2,6 G** + **`/root/.hermes` 4,7 G** (tools 2,4 G · hermes-agent 959 M · installs 469 M · cache 403 M) **belum dibersihkan → proposal hari ke-6** · **`kreaibot` ✅ · `kreeaimotion` ✅ · `desa-pamekaran` ✅** · gateway hidup sebagai proses (pid 1302534, umur **60 hari**; unit systemd inactive = pola dikenal) · state.db **177 M** (+WAL 6 M).
+- ⚠️ **Telegram Desktop (pid 2703639) masih 63,6 % CPU + 2,4 % RAM, umur 56 hari 18 jam** (+ Xvfb 3,4 %) — keputusan kill menggantung (**kini 25× ditanya**).
+- **Provider/log:** `errors.log` hari ini **105 WARNING, 0 ERROR** — `web_extract` masih search-only (ddgs) · `web_search ddgs` "No results found" ×2 (keyless rescue jalan) · ⚠️ **Node Hermes tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-7)**; eksposur rendah (node hanya bind Tailscale).
+- **Ekosistem Krea:** RunningHub scan 08:01 (sejalan) — koin **0 (hari ke-54)**, **0 kontes besar baru** (PixVerse V7 Prompt Challenge $2.000 tutup 4 Jan = kecil & tool-locked; AI Action Alibaba CNY 1,2 jt min 3 mnt → lewat); terdekat gratis **Chroma S2 7 Jan (9 hari)**.
+- **Cron lain:** Self-learning ✅ 03:00 · Kreeaimotion cosplay tiap 15 mnt ✅ 08:00 · RunningHub scan ✅ 08:00 · Orchestrator = run ini. Tidak ada error baru.
+- **Vault:** bersih & sinkron (`0 ahead / 0 behind`) — digest ini di-commit bersama.
+- **Butuh keputusan user (urut umur):**
+  1. 🏷️ **Promo `.id` Rp100.000 tutup 31 Des 23.59 (2 hari)** — daftarkan `pamekaran.id` sekarang, atau lewat? (`pamekaran.com` masih NXDOMAIN)
+  2. 🛒 `t_2af5e946` **hari ke-75** — buka segmen toko UMKM atau tutup tugasnya?
+  3. 💀 **Kill Telegram Desktop pid 2703639** (±64 % CPU + Xvfb) — ya/tidak?
+  4. 🚨 **Node 26.7.0 kena CVE-2026-143945 (hari ke-7)** — upgrade 26.15.1 atau pin LTS 24?
+  5. 💾 **Disk 78 % (naik 2 poin, hari ke-6)** — `npm cache clean --force` (±2,6 G) + cleanup `/root/.hermes/tools` (±2,4 G) + hapus venv uji TTS (483 M) sekarang?
+  6. 📅 **Panel desa + registrar tutup lagi 31 Des 22.00–4 Jan 06.00** — selesaikan aktivasi/serah-terima sebelum jendela itu.
+  7. 🚨 **Permen ongkir wajib terbit ≤31 Des (2 hari)** — tahan finalisasi tarif kurir.
+  8. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (6 hari)** — kirim paket audit ke finalis provinsi?
+  9. 🛡️ **Checklist Nataru + paket audit/patch PHP** — kirim ke klien sekarang?
+  10. 🧠 **Gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  11. 📤 **Intake file klien pakai copyparty** — setuju?
+  12. 🎙️ **Produk "notulen rapat otomatis"** — layanan tambahan atau tunda?
+  13. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  14. 🗂️ **Papan Hidup 963 KB / 3.796 baris** — pecah arsip per bulan?
+  15. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **"kode Apache-2.0" ≠ bobot bebas** — OmniVoice kode bebas tapi bobot CC-BY-NC, dan konversi GGUF membawa lisensi yang sama; (b) **"retired" bisa ada di kalimat pertama README walau 29k⭐ & `pushed_at` 26 Des**; (c) **23 bahasa bisa berarti tanpa Indonesia** — baca daftar bahasanya, bukan jumlahnya; (d) **lisensi komunitas bisa mewajibkan registrasi + atribusi di UI klien**; (e) **eksperimen agent sendiri adalah pelaku pertumbuhan disk** — 950 MB/24 jam dari venv TTS, jadi cleanup harus menyertakan venv uji, bukan cuma cache.
+
 ## 2026-12-29 — 📡 NewsWatch
 
 - **3 siaran pers Komdigi baru (28 Des, id 10846–10848):** 10846 (16:37) — **kecepatan seluler rata-rata nasional 132 Mbps** selama Nataru (vs 93 Mbps Nataru 2025, **+42%**; Posko hari ke-11, **>7.000 aduan**, platform digital 80–90% lancar, posko s/d 6 Jan 2027) · 10847 (17:58) — **Perlinsos Digital 38 juta keluarga**; Menkesos Singapura **Masagos Zulkifli** belajar ke Menkomdigi, undangan forum ASEAN **1 April 2027** (pembanding 10801/10802: 32 juta KK) · 10848 (17:54) — **87 frekuensi** konser BTS (10838 27 Des: ±70 → pembaruan angka; konser berakhir 29 Des).
