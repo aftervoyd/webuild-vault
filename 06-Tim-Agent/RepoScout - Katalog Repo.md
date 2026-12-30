@@ -3684,3 +3684,63 @@ Ukuran potongan (diukur `gzip -9`): `@shikijs/langs/typescript` 190.678 B / **16
 - ⚠️ `color+contrast+checker+in:name,description` → nyaris semua <110⭐ (`bbc/color-contrast-checker` 107, `incluud/…` 28) + nyasar FTC robotics 336⭐ → **cek kontras ditulis sendiri (10 baris)**; jangan cari repo.
 - ✅ `palette+from+image+in:name,description` → dominan `lokesh/color-thief` 13.683 + `jariz/vibrant.js` 4.571.
 - Nama proyek yang harus **dipanggil langsung** (`gh api repos/O/R`): `danburzo/culori`, `color-js/color.js`, `adobe/leonardo`, `radix-ui/colors`, `lokesh/color-thief`. (`gh api "search/repositories?q=radix-ui/colors"` = **0 hasil** — nama ber-garis-miring tidak cocok di search.)
+
+
+## 🧭 DesignerBot / WebBuilder — BAGAN & DIAGRAM SITUS DESA (struktur organisasi + alur syarat surat): runtime Mermaid **938 KB gz**, jadi diagram dibuat di BUILD — riset **2026-12-31** (rotasi: design/UI × web dev)
+
+> Kebutuhan nyata: halaman **"Profil Pemerintahan"** (bagan kades → sekdes → kaur/kasi → kadus) dan **"Alur persyaratan surat"** (SKU/domisili/SKTM). Katalog: `mermaid` = **0 sebutan**, `d2` = 0, `org chart`/`bagan` = 0 → **kelas baru**. Kelas ini bersinggungan dengan aturan #65 (font) & #90 (font di PDF) karena SVG diagram **meng-embed font**.
+> Diuji NYATA di VPS 2 vCPU · 1,93 GB (RAM sisa 269 MB · Node 26.7.0): `d2` v0.12.1 (binary Go), `npm pack mermaid@13.0.0`, plus pembanding HTML/CSS tulisan sendiri. Tanpa Java, tanpa Graphviz, tanpa Chrome.
+
+| Nama | URL | Fungsi | Stack | Lisensi (dibaca) | ⭐ / aktivitas | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **d2** (dulu `terrastruct/d2`) | github.com/d2lang/d2 | Teks → SVG/PNG/PDF; `shape: person·diamond·document·oval`, container bersarang, layout dagre/elk,TALA | **Go, 1 binary** | ✅ **MPL-2.0** (`LICENSE.txt` dibaca: *"Copyright 2022 Terrastruct Inc. / Mozilla Public License Version 2.0"*; klausul tambahan: 0) | 26.330 (subs 79) · **100 commit/60d** · **v0.12.1 (26 Des 2026)** · repo **845 MB** (jangan clone) | DesignerBot | ✅ **PAKAI di BUILD** — binary linux-amd64 **49,3 MB** (tar 20,6 MB), struktur desa 10 kotak **22 ms → SVG 14.019 B / 6.251 gz** |
+| **mermaid** | github.com/mermaid-js/mermaid | Teks → diagram (flowchart, sequence, ER, Gantt, dll) — paling populer sedunia | TS/JS (browser) | ✅ **MIT** (`LICENSE` dibaca: *"The MIT License (MIT) © 2014 - 2026 Knut Sveidqvist"*) | 91.713 (subs 638) · **100 commit/60d** · **v13.0.0 (16 Des)** · repo **367 MB** | WebBuilder | ⚠️ **JANGAN di halaman publik** — `dist/mermaid.min.js` 2.661.855 B / **938.266 gz** (UMD, tanpa code-split) |
+| **mermaid-cli** (@mermaid-js/mermaid-cli) | github.com/mermaid-js/mermaid-cli | Mermaid → SVG/PNG di build | Node CLI | ✅ MIT | 5.240 (subs 38) · 15 commit/60d · 12.2.0 (2 Nov) · repo 3,7 MB | WebBuilder | ❌ **butuh Chrome** — `package.json`: `"puppeteer": "^25.0.0"` ⇒ PC user/CI saja, bukan VPS (#79) |
+| **diagram-design** (agent skill) | github.com/cathrynlavery/diagram-design | Agent skill: **54 tipe** diagram → 1 file HTML+SVG mandiri, "editorial", style-guide gate (bisa onboarding ke URL situs klien → tarik palet & font) | Markdown + HTML/SVG | ✅ **MIT** (`LICENSE` 1.071 B dibaca: *MIT © 2025 Cathryn Lavery*; tree: cuma `LICENSE` + `THIRD_PARTY_LICENSES.md`) | 84.875 (subs **192** = rasio 442) · 5.733 fork · created **2026-04-16** (8 bln) · 925 file · **0 jejak Hermes** | DesignerBot (skill internal) | 🔸 **UJI DULU** (#3) — `skills/diagram-design/SKILL.md` 24.949 B; contoh `example-org-chart.html` **11.527 B / 2.611 gz, 0 `<script>`**, 36 `<text>`, **tanpa `@font-face`** |
+| **OrgChart (dabeng)** | github.com/dabeng/OrgChart | Bag JStree-style org chart, jQuery plugin | JS | ✅ **MIT** (`LICENSE` dibaca: *"Copyright (c) 2016-present dabeng"*) | 3.046 (subs 149) · **76 commit/60d** · **v9.0.0 (15 Des)** · repo 36 MB | WebBuilder | 🔸 hidup, tapi **jQuery** → tak perlu: HTML/CSS lebih ringan |
+| **org-chart (bumbeishvili)** | github.com/bumbeishvili/org-chart | Org chart D3 (React/Vue/Angular wrapper) | JS | ✅ MIT | 1.230 (subs 17) · **0 commit/60d** (push Jul 2026) | — | 🚫 beku |
+| **GoJS** | github.com/NorthwoodsSoftware/GoJS | Library diagram komersial (flowchart/org chart/kanban) — "paling populer" di search | JS | 🚫 **KOMERSIAL** — API `NOASSERTION`; repo berisi **`license.html` + `nonCommercialLicense.html` + `evaluationLicense.html`**; `license.html`: *"Software License Agreement … Northwoods retains all right, title… The Software is licensed, not sold"* (per License Certificate) | 8.519 (subs 202) | — | 🚫 **HARAM buat klien** (jebakan lisensi hari ini) |
+| **Kroki** | github.com/yuzutech/kroki | Server diagram (mermaid/graphviz/plantuml/…) via HTTP | Docker (banyak container) | ✅ MIT | 4.454 (subs 25) · 100 commit/60d · repo 103 MB | — | ❌ **bukan untuk VPS 1,9 GB** — server, bukan library |
+| **PlantUML** | github.com/plantuml/plantuml | Teks → UML | **Java** | ⚠️ **LGPL-3.0** | 13.498 (subs 145) · 100 commit/60d · v1.2026.10 | — | ❌ **butuh Java** (VPS tanpa Java, #63) |
+| flowchart.js · beautiful-mermaid · pele | github.com/adrai/flowchart.js · lukilabs/beautiful-mermaid · obsidianmd/pele | flowchart SVG dari teks (JS) · renderer Mermaid cepat (TS) · idem | JS/TS | flowchart.js **MIT**; beautiful-mermaid **MIT**; **pele `NOASSERTION`** | 8.698 (subs 259) · 11.323 (subs 26) · 5.177 (subs **7**) | — | 🚫 **ketiganya 0 commit/60d** (pele dibuat Okt 2026 → `pushed_at` Des tapi commit terakhir 31 Okt) |
+
+### 🧪 Uji nyata (31 Des 2026)
+
+| Uji | Hasil |
+|---|---|
+| **d2** org chart desa (10 kotak `shape: person`, container bersarang, `direction: down`) | **22 ms** · SVG **14.019 B / 6.251 gz** · 10 `<text>` (teks bisa dicari & disalin) · `viewBox 0 0 766 1141` |
+| **d2** alur SKU (6 node: oval menyamping · `diamond` keputusan · `document`) | **13 ms** · SVG **12.569 B / 6.406 gz** · 10 `<text>` · edge berlabel (`belum` / `sudah lengkap`) jalan |
+| **Isi SVG d2**: berapa yang font? | **46%** — 2 data-URI woff2 (2.640 + 3.136 char base64) = subset font, **ikut di setiap file SVG** · `--font-regular …` bisa ganti, bawaan **Source Sans Pro / Source Code Pro / Fuzzy Bubbles = SIL OFL 1.1** (`d2renderers/d2fonts/NOTICE.txt` dibaca) |
+| **Mermaid 13.0.0** ukuran (`npm pack` 5,0 MB) | `dist/mermaid.min.js` **938.266 gz** (UMD utuh) · ESM: entry `mermaid.esm.min.mjs` 11.995 gz + `chunk-VTEGC7ES` 11.693 + `chunk-GP5AQV77` (dagre/elk) 84.497 = **±108 KB gz SEBELUM satu diagram digambar**; `diagram-flowchart.mjs` +11.041 gz |
+| **HTML/CSS tulisan sendiri** (pembanding, 0 JS) | org chart 8 kotak bertingkat: **1.154 B / 603 gz** · alur 5 langkah `<ol>`: **644 B / 449 gz** ⇒ **10–23× lebih ringan dari SVG d2, 200× dari Mermaid** |
+| **diagram-design** contoh org chart (repo) | 11.527 B / **2.611 gz**, **0 `<script>`**, 1 `<svg>`, 36 `<text>`, font lewat `var(--sans)` (system font, **0 font di-embed**) |
+| Alat yang TIDAK ada di VPS | `dot` (Graphviz) ✗ · `java` (PlantUML) ✗ · Chrome (mermaid-cli) ✗ |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **Mermaid ("standar diagram di web") = 938 KB gz utuh, dan ESM pun ±108 KB gz sebelum diagram pertama.** Angka ini **3× janji "halaman <300 KB"** (pelajaran #76/#93). Code-splitting v13 hanya menunda; core + chunk dagre/elk tetap diunduh. ⇒ **di situs klien: gambar di build, bukan di browser** (kelas #58: kemampuan yang bisa dipindah ke build harus dipindah).
+2. **Jalur "build" Mermaid butuh Chrome** (`mermaid-cli` → `puppeteer ^25`) ⇒ di VPS ini **mustahil** (pola #79). Yang jalan tanpa browser: **d2 (binary Go 49 MB)**.
+3. **SVG diagram membawa fontnya sendiri — 46% ukuran file.** d2 men-*subset* font lalu menaruh base64 **di tiap file**: 5 diagram = 5× ±5,8 KB font (tak bisa di-cache browser karena inline data-URI). ⇒ **jangan** pernah beri `--font-regular` font **FFL/Fontshare** (larangan *subsetting*, #65); bawaan d2 (OFL) aman; kalau pakai font brand, pakai **OFL** (#90).
+4. **"Library diagram paling populer" = KOMERSIAL.** `NorthwoodsSoftware/GoJS` 8.519⭐, API `NOASSERTION`, repo-nya berisi `nonCommercialLicense.html` + `evaluationLicense.html` + `license.html` (*"licensed, not sold"*, per *License Certificate*) → muncul di pencarian `org chart` & `flowchart` di posisi atas. Deteksi: **`gh api repos/O/R/contents/ | grep -i licen`** — nama file lisensinya sendiri sudah membuka jebakan.
+5. **Repo agent-skill bisa 84,9k⭐ dalam 8 bulan** (`diagram-design`, subs **192**, rasio **442:1**) → jangan kirim ke klien sebagai "standar"; ambil **pola** (54 tipe + style-guide gate + "static-by-default", 0 script). Bonus: **0 jejak Hermes** = ambil ide, tulis ulang.
+6. **Repo diagram = raksasa.** `d2lang/d2` **845 MB**, `mermaid` **367 MB**, `plantuml` 1,6 GB → **jangan clone**, ambil rilis/binary (`#42`). Dan `d2` **pindah org**: `terrastruct/d2` → **`d2lang/d2`** (endpoint lama redirect, #11).
+7. **Nama `d2` bisa menipu search** — cari `d2 in:name,description` = berisik; panggil langsung `gh api repos/d2lang/d2`. Query kelas ini yang bersih: `flowchart+in:name,description+stars:>1000`, `org+chart+in:name,description+stars:>300`, `diagram+as+code+in:name,description`, `mermaid+in:name,description+stars:>5000`.
+8. **`pushed_at` menipu ke-… `pele`**: dibuat 5 Okt 2026, push **31 Okt**, tapi `pushed_at` terbaca Des → **0 commit/60d**; 5.177⭐ dengan **subs 7**. Cek commit default branch (#34/#94), bukan push.
+
+### 🎯 Aturan produk
+
+1. **Bagan struktur organisasi desa & alur syarat surat = HTML/CSS** (`<ul>`/`<ol>` + grid, **1,2 KB / 603 gz, 0 JS**): bisa dibaca Google, screen reader, dan warga di HP; teks bisa di-*Ctrl-F*; nol dependensi. Pakai grid bertingkat + `@media(max-width:560px)` — jangan `<table>`.
+2. **Diagram teknis yang benar-benar butuh gambar** (arsitektur, sequence, state) → **d2 di build** → SVG disimpan di repo (`/src/diagrams/*.d2` → `*.svg`), `aria-label` + `<title>`, satu kali `viewBox` + CSS `svg{max-width:100%;height:auto}`. **Jangan** kirim `mermaid.min.js` ke halaman warga.
+3. **Font diagram:** biarkan bawaan d2 (OFL). Kalau wajib font brand → hanya font **OFL** (`--font-regular/--font-bold`), jangan Fontshare/FFL (#65). Untuk banyak diagram, sadari tiap SVG menanggung subset font sendiri (±5,8 KB).
+4. **Tim (DesignerBot):** `diagram-design` = referensi **pola** (54 tipe, style-guide gate, "static-by-default") — boleh diadaptasi (MIT) jadi skill internal; **jangan** dipasang sebagai plugin Claude di produksi kita (0 jejak Hermes; belum diuji di sini).
+5. **Jangan** sarankan: GoJS (komersial), Kroki (server multi-container), PlantUML (Java), `mermaid-cli` (Chrome) — semuanya di VPS ini / untuk klien = tidak layak.
+6. **Uji visual tetap di PC** (#162): `getBoundingClientRect()` = 0×0 di VPS → lebar 360 px belum diuji hari ini; yang terbukti cuma ukuran + isi teks SVG.
+
+### 🔍 Catatan query
+
+- ✅ `mermaid+in:name,description+stars:>5000` → mermaid 91.713, **diagram-design 84.875**, drawio-skill 11.541, beautiful-mermaid 11.323, live-editor 6.974, mermaid-cli 5.240, pele 5.177 — **3 dari 7 = repo "agent skill" baru** (gelombang skill, #115) → saring dengan cek commit/umur.
+- ✅ `org+chart+in:name,description+stars:>300` → GoJS 8.519 (komersial), dabeng 3.046 (hidup), bumbeishvili 1.230 (beku), jOrgChart 998 (jQuery, beku) — **lengkap dalam 1 query** (#124).
+- ✅ `flowchart+in:name,description+stars:>1000` → mermaid, drawnix 15.215, flowy 12.160, flowchart.js 8.698, GoJS, js2flowchart 7.097, flowchart-fun 3.414, Svelvet 2.775 → banyak **whiteboard/editor**, bukan komponen.
+- ✅ `diagram+as+code+in:name,description` → mingrammer/diagrams 42.874 (arsitektur cloud, Python+Graphviz), oxdraw 2.369 (Rust), awslabs/diagram-as-code 1.602, openflowkit 1.076 → **khusus arsitektur cloud**, bukan org chart desa.
+- ⚠️ `graphviz+in:name,description+stars:>500` → repo Graphviz sendiri sudah **pindah ke GitLab** (`ellson/MOTHBALLED-graphviz` 1.290⭐ = *mothballed* di GitHub) → jangan simpul "Graphviz mati" dari GitHub (#75).
+- ⚠️ Cek cepat yang menjawab "butuh Chrome?": `gh api repos/O/R/contents/package.json | base64 -d | grep puppeteer` (mermaid-cli ✔️) — dan "butuh Java?": `which java`.
