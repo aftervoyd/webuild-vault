@@ -1110,3 +1110,12 @@ Sudah tercatat & tetap berlaku: **Runway AIF 2027** ($50K Grand Prix, gratis, 5 
 - **Tetap paling dekat & gratis:** Chroma S2 **7 Jan (9 hari)** → AIMMOVIE 10 Jan → Flick 15 Jan → Cascade Greenlight 19 Jan → STORY LEAGUE 30 Jan ($2,8rb) → BLOOM 8 Feb → +RAIN 15 Feb → HKUST 28 Feb → EU–China 15 Mar → Runway AIF 5 Apr ($140K). AI Action Alibaba CNY 1,2 jt tutup 14 Jan tapi min 3 mnt + HappyWan ≥75% ⇒ lewat.
 - **Aturan koin TIDAK berubah:** tidak ada jam gratis; koin harian ±100 hangus 24 jam; Qwen-Edit ±49–52 koin/gambar; H3 i2v ±16,4 koin/dtk (5 dtk ≈ 82); AI App pose ±26,3 koin/dtk (16 dtk ≈ 431). Hitung koin dulu sebelum render.
 - **Aksi 29 Des:** (1) klaim koin harian (saldo 0 → belum bisa render); (2) **naskah + shot list 0 koin** untuk Chroma S2 — **9 hari lagi**, satu naskah dipakai ulang ke AIMMOVIE/Flick/Runway AIF; (3) jangan kejar kontes tool-locked berhadiah kecil (PixVerse $250) atau yang khusus warga Korea.
+
+## 50. SCAN 30 DES 2026 (08:01) — saldo 0 (Δ 0, hari ke-55 kosong) + 0 kontes besar baru yang gratis
+- **Saldo terukur:** `0 RH Coins · Δ +0 · wallet $0.0000 · tugas jalan 0` (API sukses, bukan gagal). Hari ke-55 kosong.
+- **Baru (kecil, berbayar):** **AI Film Fest New Zealand** — NZ$5.000 cash (Best AI Film), film ≤20 mnt, worldwide, buka 1 Des 2026, reguler 14 Feb 2027 (NZ$35) / extended 21 Mar (NZ$50), festival Auckland 17–18 Apr 2027. → berbayar + hadiah kecil ⇒ pantau saja, bukan target.
+- **Gugur / lewat:** Napoli AI Film Festival (tutup 10 Jan, tanpa cash, fee €20) · WAIFF Napoli (khusus warga Italia, €20) · **1 Billion Followers AI Film Award $1 jt** (tutup 5 Des 2026 — sudah lewat) · AI Film Fest Miami ($50–100).
+- **Konfirmasi ulang:** EU–China AI Cinema (€18.000, 18×€1.000, gratis, worldwide) **buka, tutup 15 Mar 2027** · HKUST 3F gratis tutup 28 Feb · AI for Good ITU (buka 15 Jan, tutup 1 Mei 2027).
+- **Tetap paling dekat:** Chroma S2 **7 Jan (8 hari)** → AIMMOVIE 10 Jan → Flick 15 Jan → Cascade Greenlight 19 Jan → STORY LEAGUE 30 Jan → +RAIN 15 Feb → HKUST 28 Feb → EU–China 15 Mar → Runway AIF 5 Apr.
+- **Aturan koin:** tidak ada jam gratis; koin harian ±100 hangus 24 jam; Qwen-Edit ±49–52 koin/gambar; H3 i2v ±16,4/dtk (5 dtk ≈ 82); pose ±26,3/dtk (16 dtk ≈ 431).
+- **Aksi 30 Des:** klaim koin harian, lalu finalisasi naskah + shot list Chroma S2 (0 koin) — 8 hari tersisa.
