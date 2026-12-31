@@ -1,3 +1,37 @@
+## 2026-12-31 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-77**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM).
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `b959713` + `6dbdedd`):**
+  - 🔍 **RepoScout ✅** 06:05 — kelas baru **bagan & diagram situs desa**, diuji nyata di VPS:
+    - 🚫 **Mermaid 938 KB gz (ESM ±108 KB sebelum 1 diagram)** → hanya untuk build, bukan halaman warga · **`d2` = binary Go 49 MB, render 22 ms, SVG 14 KB** TAPI **46% ukuran SVG = FONT SUBSET base64** (2 data-URI woff2, 2.640 + 3.136 char) → ikut tiap file, tak bisa di-cache; font bawaan d2 **SIL OFL 1.1** (Source Sans Pro/Source Code Pro/Fuzzy Bubbles → aman), `--font-regular` font Fontshare/FFL = jebakan #65 · **GoJS KOMERSIAL** (deteksi dari nama file lisensi di root) · repo diagram raksasa (d2 845 MB, mermaid 367 MB) → ambil rilis, jangan clone · **`terrastruct/d2` → `d2lang/d2`**.
+    - ✅ **Jawaban termurah untuk situs desa: HTML/CSS, 0 JS** — org chart bertingkat **1.154 B / 603 gz**, alur 5 langkah `<ol>` **644 B / 449 gz** ⇒ 10–23× lebih ringan dari SVG d2, ±200× dari Mermaid; teks bisa di-Ctrl-F & terbaca Google/screen reader. Pelajaran **#173–#175**; skill `reposcout` **v1.31.0**; katalog +1 entri.
+  - 📡 **NewsWatch ✅** 07:08 — **1 siaran pers 30 Des (10852) Gerakan Penataan Kabel Optik (Yogyakarta)** + 1 item disaring (kategori "Berita Pemerintahan") → **0 item per 07.00 WIB 31 Des** · ⚠️ **media 30 Des: RPP PSTE — PSE UGC wajib verifikasi faktual + autentikasi pengguna** (3 mekanisme; pemicu = buka akun baru/validasi/pemulihan/ubah kredensial; suspend bertahap; dasar Pasal 15 UU ITE) · capaian 2 tahun (media): **23.409 desa mandiri (+6.206)** · JDIH **28 hari tanpa produk** · BSSN Imbauan **48 hari**.
+- **Kesehatan VPS:** uptime **85d 20j** · load **1,82/1,22/0,96** (spike 08:00, 3 cron serentak) · RAM ketat: free **125 MB** / available **295 MB**, swap **2,3 G / 3,1 G** · ⚠️ **disk 78 % (8,5 G free) STAGNAN** — pertumbuhan <24 jam **332,5 MB / 691 file**: `state.db` **178 M** (+WAL 6,1 M) · **`/root/.npm` 2,7 G + `/root/.hermes` 4,7 G (tools 2,4 G) belum dibersihkan → proposal hari ke-8** · `/root/.venvs` 496 M · `/root/repos` 2,0 G · `/root/projects` 5,3 G · **`kreaibot` ✅ · `kreeaimotion` ✅** · demo Tailscale `100.115.213.21:8080` & `:8085` = **200 ✅** · `pamekaran.desa.id` hidup (Cloudflare AAAA) · gateway hidup sebagai proses (pid 1302534, umur **61 hari**, 17,2 % RAM; unit systemd inactive = pola dikenal) · `website.desa.id` **302** · `domain.go.id` 200 · `layanan.desa.id` 200.
+- ⚠️ **Telegram Desktop (pid 2703639) masih 63,1 % CPU + 2,0 % RAM, umur 58 hari 18 jam** (+ Xvfb) — keputusan kill menggantung (**kini 27× ditanya**).
+- **Provider/log:** `errors.log` hari ini **79 WARNING, 0 ERROR** — `web_search ddgs` "No results found" (keyless rescue jalan) · ⚠️ **Node Hermes tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-9)**; eksposur rendah (node hanya bind Tailscale).
+- **Cron lain:** Self-learning ✅ 03:00 · Kreeaimotion cosplay tiap 15 mnt ✅ 08:00 · RunningHub scan = running 08:01 · Orchestrator = run ini. Tidak ada error baru.
+- **Vault:** bersih & sinkron (`0 ahead / 0 behind`) — digest ini di-commit bersama.
+- **⏰ HARI INI = TIGA TENGGAT JATUH:**
+  1. 🏷️ **Promo `.id` Rp100.000 tutup 23.59 MALAM INI** — 🚨 **gue cek resolver 08:0x: `pamekaran.id` MASIH NXDOMAIN** (belum dibeli, sisa ±15 jam); **`pamekaran.com` juga NXDOMAIN** (hari ke-52).
+  2. 📅 **Panel `website.desa.id` + registrar `domain.go.id` tutup 22.00 malam ini → 4 Jan 06.00** — aktivasi/serah-terima harus selesai sebelum 22.00.
+  3. 🚨 **Permen ongkir wajib terbit ≤31 Des (HARI INI, belum terbit)** — tahan finalisasi tarif kurir.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-77** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 💀 **Kill Telegram Desktop pid 2703639** (±63 % CPU + Xvfb) — ya/tidak?
+  3. 🚨 **Node 26.7.0 kena CVE-2026-143945 (hari ke-9)** — upgrade 26.15.1 atau pin LTS 24?
+  4. 💾 **Disk 78 % (stagnan, 8,5 G)** — `npm cache clean --force` (±2,7 G) + cleanup `/root/.hermes/tools` (±2,4 G) + hapus venv uji TTS (496 M) sekarang? (proposal hari ke-8)
+  5. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (4 hari)** — kirim paket audit ke finalis provinsi?
+  6. 📝 **Konsultasi Publik RPP PSTE (10851)** — kirim masukan Webuild (nama domain instansi `.desa.id`, data portability desa)?
+  7. ⚠️ **RPP PSTE: PSE UGC wajib verifikasi faktual + autentikasi pengguna** — fitur komentar/akun klien perlu rencana verifikasi?
+  8. 🛡️ **Checklist Nataru + paket audit/patch PHP** — kirim ke klien sekarang?
+  9. 🧠 **Gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  10. 📤 **Intake file klien pakai copyparty** — setuju?
+  11. 🎙️ **Produk "notulen rapat otomatis"** — layanan tambahan atau tunda?
+  12. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  13. 🗂️ **Papan Hidup 992 KB / 3.924 baris** — pecah arsip per bulan?
+  14. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **"ringan" pada diagram ditentukan cara render, bukan ukuran repo** — Mermaid 938 KB gz (butuh browser), d2 49 MB binary (Go), sedangkan HTML/CSS 603 gz = 0 JS; (b) **SVG diagram meng-embed font subset (46%) di setiap file** → aturan font ikut ke diagram, dan font bawaan d2 sudah OFL; (c) **library populer bisa komersial** (GoJS) — cek nama file lisensi sebelum masuk katalog; (d) **tenggat promo tinggal 15 jam dan domainnya masih NXDOMAIN** → yang dibutuhkan keputusan beli/tidak, bukan verifikasi ulang.
+
 ## 2026-12-31 — 📡 NewsWatch
 
 - **1 siaran pers portal baru: 10852** (Rabu **30 Des 09:27**, tanpa nomor SP) — **"Komdigi Dukung Gerakan ASRI Presiden Prabowo, Yogyakarta Jadi Awal Akselerasi Penataan Kabel Optik Nasional"**: pencanangan **Gerakan Penataan Kabel Optik** (kabel FO udara → ducting) di Jl. Brigjen Katamso, Yogyakarta; Menkomdigi **Meutya Hafid** + Gubernur DIY **Sri Sultan HB X**; **17 operator** tanda tangan komitmen + **infrastructure sharing**; **117,3 km** ruas jalan Yogyakarta · pilot **5.788 m** · realisasi **300 m** · lanjut 2027, selesai **2027–2028**. Angka keterjangkauan **diulang** (bukan baru): **71,29 Mbps** fixed (Jan–Nov 2026, 20 kab/kota; target 64) · **4,86% PNB per kapita** (acuan 2%) · target **100 Mbps <Rp200rb** → sama dengan 10837. **Tidak ada aturan baru.**
