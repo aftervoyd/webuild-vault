@@ -3744,3 +3744,120 @@ Ukuran potongan (diukur `gzip -9`): `@shikijs/langs/typescript` 190.678 B / **16
 - ✅ `diagram+as+code+in:name,description` → mingrammer/diagrams 42.874 (arsitektur cloud, Python+Graphviz), oxdraw 2.369 (Rust), awslabs/diagram-as-code 1.602, openflowkit 1.076 → **khusus arsitektur cloud**, bukan org chart desa.
 - ⚠️ `graphviz+in:name,description+stars:>500` → repo Graphviz sendiri sudah **pindah ke GitLab** (`ellson/MOTHBALLED-graphviz` 1.290⭐ = *mothballed* di GitHub) → jangan simpul "Graphviz mati" dari GitHub (#75).
 - ⚠️ Cek cepat yang menjawab "butuh Chrome?": `gh api repos/O/R/contents/package.json | base64 -d | grep puppeteer` (mermaid-cli ✔️) — dan "butuh Java?": `which java`.
+
+
+---
+
+## 🔔 OpsAgent / NewsWatch — PANTAU PERUBAHAN HALAMAN (`change detection`): "mata tambahan" untuk agen (riset 2027-01-01 — rotasi: agentic AI/ops)
+
+> Kelas baru di katalog: **0 sebutan** `changedetection` / `urlwatch` / `change detection`. Kebutuhan nyata: NewsWatch & RepoScout memantau portal tiap hari dengan **agen penuh** (mahal, bisa terlewat 12 hari — lihat catatan RPP PSTE); pemantau halaman = jalan murah & deterministik untuk "ada yang berubah di URL ini?".
+> Diuji nyata di VPS 2 vCPU · 1,93 GB (RAM sisa 307 MB) · tanpa docker · pip venv.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **changedetection.io** | github.com/dgtlmoon/changedetection.io | Pemantau halaman: snapshot + diff, jadwal, notifikasi (Apprise: ntfy/discord/email), **Browser Steps** (butuh Playwright), REST API + UI web | Python/Flask + SQLite-ish datastore | ✅ **Apache-2.0** (`LICENSE` 11.382 B dibaca) | **36.792** (subs 114) · 100 commit/60d · v0.71.5 (22 Des 2026) · repo **176 MB** | OpsAgent / NewsWatch | ✅ **PAKAI untuk situs statis** (mode batch/cron) — venv **813 MB**, RSS 85 MB |
+| **urlwatch** | github.com/thp/urlwatch | CLI: pantau halaman/bagian halaman (css/xpath/grep), diff unified, notif email/telegram/webhook | Python CLI + YAML | ✅ **BSD-3-Clause** (`COPYING` 1.408 B) — API bilang `NOASSERTION` (pola #85) | **3.156** (subs 69) · 27 commit/60d · v2.30 · repo **1,4 MB** | OpsAgent | ✅ **PAKAI untuk cron ringan** — venv 57 MB, RSS 47 MB, 0,37 dtk/run |
+| firecrawl-observer | github.com/firecrawl/firecrawl-observer | "monitor web + analisis AI" | Next.js + Convex | 🚫 **tanpa file `LICENSE`** di tree (= all rights reserved) | 574 · 0 commit/60d | — | 🚫 butuh akun Convex + **Firecrawl API key** + API key AI (motif #56) |
+| awesome-website-change-monitoring | github.com/edgi-govdata-archiving/awesome-website-change-monitoring | Daftar tool pemantau | — | lisensi dokumen | 517 | — | 📖 bacaan, bukan alat |
+| nezha | github.com/nezhahq/nezha | Monitoring **server/uptime** (Go, ringan) | Go | — | 10.474 | OpsAgent | ⚠️ **beda kelas**: cek "server hidup", bukan "isi halaman berubah" |
+| Huginn | (sudah di katalog) | agen pemantau serba-bisa | Ruby | MIT | 50.650 | OpsAgent | sudah dicatat; image **1.307 MB** (#99) |
+
+### 🧪 Uji nyata (1 Jan 2027 — VPS 2 vCPU · 1,93 GB)
+
+| Uji | Hasil |
+|---|---|
+| `pip install changedetection.io` 0.71.5 (`--no-cache-dir`) | **2 mnt 0 dtk** · venv **813 MB** · **181 paket** (Flask 3.1.3, flask-socketio, selenium 4.54, apprise 2.4.0, pytest…) |
+| Mode batch: `changedetection.py -d data -C -p 5001 -b -u URL -u0 '{"processor":"text_json_diff"}'` | **5,12 dtk** · **RSS 68,7 MB** · datastore **20 KB** (`watch.json`, snapshot `.html.br` **199 B**, `history.txt`) |
+| fetch `http://127.0.0.1:8899/…` pertama | 🚨 **DITOLAK**: *"Fetch blocked: … resolves to a private/reserved IP address"* → butuh `ALLOW_IANA_RESTRICTED_ADDRESSES=true` (SSRF guard bawaan) |
+| recheck `-r all -b` setelah halaman diubah (`Realisasi 51% → 55%`) | **4,91 dtk** · **RSS 85,4 MB** · history 2 entri · **diff terbaca** (`51%` → `55%`) · dua snapshot `.html.br` 199 B |
+| Halaman ber-JS (Browser Steps / screenshot) | ❌ **tidak bisa** — tanpa Playwright; hanya `selenium` **tanpa Chromium** → butuh Chrome (PC, #79) |
+| Notifikasi | lewat **Apprise 2.4.0** (plugin `apprise/plugins/ntfy.py` **ada**) → ntfy/discord/email/webhook; **belum diuji kirim** |
+| urlwatch 2.30 — run pertama | **0,37 dtk** · **RSS 47,7 MB** · "01. NEW" · `cache.db` **8.192 B** |
+| urlwatch — run ke-2 tanpa perubahan | senyap, exit 0 |
+| urlwatch — `Realisasi 42% → 48%` | CHANGED + **diff unified** 5 baris (konteks ikut) |
+| urlwatch — **hanya** counter berubah `1.234 → 1.250` (filter `css: "#apbdes"`) | 🚨 **FALSE POSITIVE** (CHANGED) |
+| … + `- grepi: "Pengunjung hari ini"` | counter berubah **senyap** ✅ · perubahan angka APBDes tetap dilaporkan ✅ |
+| `- exclude: "…"` sebagai filter | ❌ `ValueError: Unknown filter kind: exclude` → laporan `01. ERROR: …`, **exit code 0** |
+| `--test-filter 1` | mencetak hasil filter tanpa menyimpan cache — cara termurah cek filter setelah edit |
+| Daftar filter sah (dari `filters.py`) | `css` · `xpath` · `grep` · `grepi` · `strip` · `striplines` · `element-by-id/-class/-style/-tag` · `re.sub` · `re.findall` · `sort` · `remove-duplicate-lines` · `reverse` · `shellpipe` · `ocr` · `jq` · `pdf2text` · `ical2text` |
+| Alat lain di kelas ini | **tidak ada docker** di VPS (#130) → jalur resmi changedetection.io (`docker run`) tak bisa; **pip venv** jalan |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **⭐ 36,8k tidak berarti ringan.** changedetection.io = **181 paket / 813 MB venv** untuk memantau 1 halaman; urlwatch = **57 MB / 47 MB RSS** untuk hal yang sama. Dua alat ini beda kebutuhan: **UI + API + banyak URL + browser steps** vs **cron + YAML + diff ke stdout**.
+2. **SSRF guard bawaan** menolak `127.0.0.1`/IP privat (*"Set ALLOW_IANA_RESTRICTED_ADDRESSES=true"*) → bagus untuk produksi (agen tidak bisa dipakai memindai jaringan internal), tapi **membuat uji lokal gagal**; env var hanya untuk uji.
+3. **Pemantau halaman situs desa = berisik.** Penghitung pengunjung, "diperbarui tanggal", jam, iklan → semuanya CHANGED (terbukti: `1.234 → 1.250` = false positive). ⇒ sempitkan dengan `css:`/`xpath:` ke blok penting, lalu **buang baris noise** dengan `grepi` (atau filter ignore di changedetection.io — **belum diuji** di sini).
+4. **Filter salah nama = ERROR tapi exit code 0** → cron/CI **tidak** akan tahu ada yang rusak. Setiap kali edit `urls.yaml`, jalankan `--test-filter N`.
+5. **`NOASSERTION` ke-… lagi:** urlwatch `COPYING` = **BSD-3-Clause** (bukan tanpa lisensi) — pelajaran #85 tetap berlaku.
+6. **firecrawl-observer** = contoh motif #56: repo kelihatan "monitor open source", tapi **tanpa LICENSE**, 0 commit/60d, dan intinya di **Convex + Firecrawl API berbayar**.
+7. `nezhahq/nezha` (10,5k⭐) muncul di query `website change monitoring` padahal **uptime server** — **beda kelas** (pelajaran #30: pakai istilah teknis).
+
+### 🎯 Aturan produk
+
+1. **Pemantauan rutin tim (NewsWatch/RepoScout): `urlwatch` di cron.** Satu YAML per kelompok sumber; `filter: css:` → `grepi:` buang baris noise; simpan `cache.db` **di luar repo**; stdout → kirim ke **ntfy** (atau `--test-reporter`).
+2. **Butuh UI + banyak URL + notifikasi beragam → changedetection.io** lewat **pip venv** (VPS tanpa docker), mode `-b` bisa dijadikan cron sekali-jalan; hitung **813 MB disk + 85 MB RAM**. Jangan clone repo (176 MB).
+3. **Jangan janjikan "pantau halaman situs klien" untuk halaman ber-JS** (butuh Chrome) dan jangan pasang bot berkala ke situs pihak lain tanpa izin — frekuensi ≥ 1 jam, hormati robots.
+4. **Selalu uji filter**: `--test-filter N` (urlwatch) / cek diff manual — noise dari counter akan membuat laporan " perubahan" tiap hari dan membuat tim berhenti membacanya.
+5. **Murahnya**: 0,37 dtk + 47 MB untuk 1 URL via urlwatch ≪ satu run agen penuh → untuk "ada perubahan?" pakai ini dulu, agen hanya dipanggil **kalau memang berubah**.
+
+### 🔍 Catatan query
+
+- ✅ `changedetection+in:name,description` → **bersih, top-1 langsung benar** (36.792⭐); sisanya **change detection penginderaan jauh** (MATLAB/PyTorch/satelit) → **nama proyek menang** (#40).
+- ✅ `urlwatch+in:name,description` → 3.156⭐ + fork kecil (docker-urlwatch, urlwatch-ui) — bersih.
+- ⚠️ `website+change+monitoring+in:name,description+stars:>300` → changedetection.io, cf-workers-status-page (status page), firecrawl-observer, awesome-list, lalu **Skystone FTC** (kata "change" acak) → perlu saring tangan.
+- ⚠️ `page+diff+in:name,description+stars:>300` → visual-explainer (skill agen), page-monitor (**PhantomJS**, 2.088⭐ legacy), ydiff/diffnav (pager diff) → **zonk**.
+- ⚠️ `self-hosted+website+monitoring+…` → nezha (uptime), PriceGhost (harga), Monitorr (PHP lama) → beda kelas.
+
+---
+
+## 🌗 DesignerBot / WebBuilder — MODE GELAP SITUS KLIEN: CSS 0 JS, atau script 232 B untuk tombol manual (riset 2027-01-01 — rotasi: design/UI)
+
+> Kelas baru di katalog: **0 sebutan** `next-themes` / `color-scheme` / `prefers-color-scheme`. Pertimbangan: situs desa banyak dibuka di HP lama → dukungan harus dicek per versi, bukan "modern browser".
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **`light-dark()` + `color-scheme`** | (CSS standar, tanpa repo) | Warna otomatis ikut setelan sistem, **0 JS** | CSS | standar W3C | — | DesignerBot | ✅ **DEFAULT** — Chrome 123 · Firefox 120 · Safari 17.5 (BCD) |
+| **`<meta name="color-scheme" content="light dark">`** | (HTML standar) | Kanvas + scrollbar + kontrol form ikut gelap **sebelum CSS datang** | HTML | standar | — | DesignerBot | ✅ **WAJIB** — dukungan sejak Chrome 81/Safari 13 |
+| next-themes | github.com/pacocoursey/next-themes | dark mode Next.js + localStorage + system | TypeScript/React | ✅ MIT (file **`license.md`** huruf kecil → `LICENSE` 404, #38) | 6.363 (subs 18) · **0 commit/60d** · v0.4.6 (Mar 2025) · `dist/index.js` 3.997 B / **1.826 gz** | WebBuilder | 🔸 **hanya Next.js**, beku → bukan fondasi |
+| theme-change | github.com/saadeghi/theme-change | toggle tema via CSS var + localStorage | JS (vanilla) | ✅ MIT | 1.718 (subs 4) · **0 commit/60d** · v3.0.4 · `index.js` 4.094 B / **1.430 gz** | WebBuilder | 🔸 cadangan; beku — **tak kita butuh** |
+| dark-mode-switch | github.com/coliff/dark-mode-switch | toggle Bootstrap-style | HTML/CSS/JS | ✅ MIT | 559 · 2 commit/60d · rilis terakhir **2019** | DesignerBot | 🔸 contoh mini |
+| theme-toggles | github.com/AlfieJones/theme-toggles | ikon toggle animasi | TS | 🚫 **NULL** (tanpa file lisensi) | 839 · repo 28,7 MB | — | 🚫 |
+
+### 🧪 Uji nyata (1 Jan 2027 — Chromium headless 145 via `browser_exec`)
+
+| Uji | Hasil |
+|---|---|
+| **BCD** (`@mdn/browser-compat-data`, npm) | `light-dark()`: **chrome 123 · firefox 120 · safari 17.5 · ios 17.5**; `color-scheme`: chrome 81 · firefox 96 · safari 13 |
+| `CSS.supports('color','light-dark(#fff,#000)')` / `('color-scheme','light dark')` | `true` / `true` |
+| Halaman 1 file (1.822 B) dengan `color-scheme: light dark` + `--bg: light-dark(#fff,#121316)`; **0 script** | emulasi `prefers-color-scheme: dark` → `body` bg **rgb(18,19,22)**, color **rgb(232,234,240)** · light → **rgb(255,255,255)** ✅ **0 JS** |
+| Halaman **hanya `<meta name="color-scheme">`** (255 B, tanpa CSS warna) | `body` color **rgb(0,0,0)** (light) ↔ **rgb(255,255,255)** (dark); body bg tetap `rgba(0,0,0,0)` (kanvas UA yang gelap) → **tanah gelap sebelum CSS** |
+| Script anti-FOUC `localStorage → data-theme` di `<head>` | **112 B** · versi lengkap (localStorage **atau** `matchMedia`) **232 B** |
+| Tailwind v4.3.5 **default** (`dark:` tanpa kustomisasi) | `dark:` = `@media (prefers-color-scheme: dark)` → **0 JS**, tapi **tak bisa** ditimpa tombol |
+| Tailwind v4.3.5 + `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *))` | selector jadi `.dark\:bg-neutral-900:where([data-theme=dark], [data-theme=dark] *)` · `out.css` **5.170 B / 1.677 gz** · kompilasi **72 ms** · 🚨 **`@media prefers-color-scheme` HILANG** dari output |
+| Halaman Tailwind + script 232 B: sistem dark, localStorage kosong | `data-theme=dark` · bg **oklch(0.205 0 none)** · color **oklch(0.97 0 none)** ✅ |
+| Klik tombol → light; reload | pilihan **bertahan** (localStorage) ✅ · sistem dark + `data-theme=light` → tetap terang (manual menang) ✅ |
+| Tombol + `aria`: penanda | **belum dipasang** di uji (catatan untuk DesignerBot: `aria-pressed` + label) |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **`light-dark()` masih "baru": Chrome 123 (Mar 2024) · iOS 17.5.** HP/warung/WebView yang belum update → deklarasi `light-dark(...)` **invalid** (warna jatuh ke initial/inherit) → **lapisan dasar harus `@media (prefers-color-scheme)` + `color-scheme`** (Chrome 81 / Safari 13), `light-dark()` hanya penyederhana. (Perilaku peramban lama = **belum diuji di perangkat**, berdasar BCD.)
+2. **Tailwind v4 `dark:` default = media query**; begitu dipakai `@custom-variant … [data-theme]`, **media query hilang total** → setelan sistem tidak lagi dihormati kecuali script mengisi `data-theme` dari `matchMedia`. Pilih **satu sumber kebenaran**: script 232 B (localStorage → matchMedia), bukan dua-duanya.
+3. **Library "paling populer" beku.** next-themes **6.363⭐ tapi 0 commit/60d** (rilis Mar 2025) + Next.js-only; theme-change 1.718⭐ 0/60d. Kelas "komponen UI stabil" (#73) — tapi di sini **tidak perlu library sama sekali** (0 → 232 B).
+4. **Nama file lisensi** `license.md` (huruf kecil) → menebak `LICENSE` = 404 (#38); `theme-toggles` **tanpa file lisensi** → jangan.
+5. **Artefak harness (lagi):** uji pertama "sistem dark" tetap terang karena **localStorage masih menyimpan `light`** dari load sebelumnya (origin `file://` persist) → **kosongkan localStorage** sebelum menguji setelan sistem (#74).
+6. Body bg `rgba(0,0,0,0)` + `bodyColor` berubah = **kanvas UA** yang gelap, bukan CSS kita — jangan simpul "meta sudah mewarnai latar" (yang berubah: teks + kanvas default + widget form).
+
+### 🎯 Aturan produk
+
+1. **Default situs klien: tanpa library.** `color-scheme: light dark` + `@media (prefers-color-scheme: dark){ :root{ --bg/--fg/--card } }` → **0 JS**, jalan di Chrome 81+/Safari 13+.
+2. **Tombol manual (opsional, untuk situs yang memang punya 2 tema):** `<script>` **232 B** di `<head>` **sebelum CSS** → `data-theme = localStorage['tema'] ?? (matchMedia('(prefers-color-scheme:dark)') ? 'dark':'light')`; tombol `<button aria-pressed>`; simpan pilihan. Kontras dicek di **dua tema** (WCAG 4,5:1) — warna teks & tombol, bukan cuma latar.
+3. **Tailwind v4**: kalau ada tombol → `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *))` **wajib** + script tadi. Kalau tanpa tombol → biarkan default (media).
+4. **`<meta name="color-scheme" content="light dark">` di setiap layout** — menghilangkan kilatan putih & membuat scrollbar/form gelap.
+5. **Jangan pasang** next-themes / theme-change / theme-toggles (beku, Next-only, atau tanpa lisensi).
+6. **Uji dengan emulasi per nilai** (`Emulation.setEmulatedMedia` → `prefers-color-scheme: dark|light`) **dan** reset localStorage tiap skenario.
+
+### 🔍 Catatan query
+
+- ✅ `dark+mode+in:name,description+stars:800+pushed:>2025-06-01` → 9/10 = **template dashboard admin** (Tabler 42k, nebular, Adminator, admin-one-vue) — bertentangan dengan prinsip anti-template kita → **nama proyek** (`next-themes`, `theme-change`) lebih tajam.
+- ✅ `theme+toggle+in:name,description+stars:>500` → theme-change 1.718, theme-toggles 839 (NULL), dark-mode-switch 559 — bersih, kecil semua.
+- ⚠️ `color+scheme+in:name,description` → **tema terminal/vim** (iTerm2-Color-Schemes 27k, solarized, gruvbox) → untuk kelas ini pakai istilah **`color-scheme`** saja tidak cukup; tulis `color-scheme+css+in:name,description`.
