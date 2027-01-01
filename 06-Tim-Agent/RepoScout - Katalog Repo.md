@@ -3861,3 +3861,61 @@ Ukuran potongan (diukur `gzip -9`): `@shikijs/langs/typescript` 190.678 B / **16
 - ✅ `dark+mode+in:name,description+stars:800+pushed:>2025-06-01` → 9/10 = **template dashboard admin** (Tabler 42k, nebular, Adminator, admin-one-vue) — bertentangan dengan prinsip anti-template kita → **nama proyek** (`next-themes`, `theme-change`) lebih tajam.
 - ✅ `theme+toggle+in:name,description+stars:>500` → theme-change 1.718, theme-toggles 839 (NULL), dark-mode-switch 559 — bersih, kecil semua.
 - ⚠️ `color+scheme+in:name,description` → **tema terminal/vim** (iTerm2-Color-Schemes 27k, solarized, gruvbox) → untuk kelas ini pakai istilah **`color-scheme`** saja tidak cukup; tulis `color-scheme+css+in:name,description`.
+
+---
+
+## 📊 WebBuilder / ContentWriter — **DATA EXCEL DARI PERANGKAT DESA → HALAMAN TABEL**: 315 KB gz vs 15,6 KB gz, dan angka `1.006.250` yang bikin library sort salah — riset **2027-01-02** (rotasi: web dev)
+
+> Kelas baru: katalog punya `.xlsx` **tulis** (XlsxWriter/openpyxl, 7 Nov) & OCR scan, tapi **belum ada** jalur **baca**: sekretaris desa kirim `APBDes-2027.xlsx` / daftar UMKM `.xlsx`, dan isinya harus tampil di situs. Grep `sheetjs|exceljs|read-excel-file|list.js|gridjs|tablesort` di katalog = **0**. Diuji nyata di VPS 2 vCPU/1,93 GB (Node 26.7.0 · npm 11.19 · **tanpa pip**): file contoh 60 baris APBDes (judul merge `A1:F1`, 2 sheet, angka format `id-ID`) → diparse 3 library, lalu tabelnya diuji di Chromium headless 145.
+
+| Nama | URL | Fungsi | Stack | Lisensi | ⭐ | Pemilik | Status |
+|---|---|---|---|---|---|---|---|
+| **`read-excel-file`** | github.com/catamphetamine/read-excel-file | Baca `.xlsx` → array/JSON; ada build **browser** + `node` | JS (deps: `fflate`, `saxen`, `unzipper-esm`, `worker-f`) | ✅ **MIT** (`LICENSE`) | 331 (subs 5) · **62 commit/60d** · npm **9.3.35** (31 Des 2026) · `node_modules` 5,5 MB · `npm audit` **0** | WebBuilder + ContentWriter | ✅ **PAKAI** — satu-satunya yang ringan: bundle **51.812 B / 15.564 gz**; parse 60 baris **≈100 ms**, RSS 68 MB, total **= TOTAL 120.487.500** ✅ |
+| **xlsx (SheetJS CE)** | github.com/SheetJS/sheetjs | Baca/tulis semua format spreadsheet (xls/xlsb/ods/csv) | JS | ✅ **Apache-2.0** (`LICENSE`) | 36.336 (subs 590) · **0 commit/60d** (push 18 Apr 2024) · repo **103 MB** · npm **0.18.5** | — | 🚫 **JANGAN via npm** — npm beku di 0.18.5, **2 advisory OSV** (prototype pollution + ReDoS, `npm audit` high), repo pindah ke **git.sheetjs.com** + rilis di **cdn.sheetjs.com (0.20.3)**. Bundle: full **314.933 gz** (> janji 300 KB), core 140.722, mini 78.579 |
+| exceljs | github.com/exceljs/exceljs | Workbook Excel lengkap (style, chart, formula) | JS | ✅ **MIT** (`LICENSE`) | 15.540 (subs 180) · **0 commit/60d** · rilis terakhir **v4.4.0 Okt 2023** · repo 21,8 MB | — | 🚫 **jangan untuk upload warga** — browser **256.376 gz**; `npm audit` → dep `unzipper` **Zip Slip (high)** + `uuid` moderate. Server-side OK kalau cuma file sendiri |
+| **tablesort** | github.com/tristen/tablesort | Sort kolom tabel native JS (+ plugin `number`/`dotsep`/`date`) | JS | ✅ **MIT** (file **`LICENCE`** — `LICENSE` 404, #38) | 1.142 (subs 29) · **48 commit/60d** · rilis **v5.9.0 29 Des** (npm 5.8.0) | WebBuilder | 🔸 **hanya dengan `data-sort` + plugin `number`** — core 3.185 B / **1.410 gz**; tanpa itu **SALAH** untuk rupiah (lihat uji) |
+| list.js | github.com/javve/list.js | Cari/sort/filter tabel (search box) | JS | ✅ MIT | 11.185 (subs 213) · **0 commit/60d** · rilis **v2.3.1 Jan 2021** · dist **19.487 B / 6.523 gz** | WebBuilder | 🔸 beku — **belum diuji fungsi** hari ini; kalah dari skrip native |
+| gridjs | github.com/grid-js/gridjs | Tabel interaktif (paging, sort, search) | TS | ✅ MIT | 4.691 (subs 34) · **0 commit/60d** · rilis 6.2.0 Mar 2024 · repo 26 MB | — | 🔸 beku → bukan fondasi |
+| **Skrip native (punya kita)** | (tanpa repo) | Filter `input` + sort klik header + normalisasi `1.234.567` → `Number` | JS 737 B | milik sendiri | **416 gz** · 0 dependensi | WebBuilder | ✅ **DEFAULT** — terbukti benar naik & turun |
+
+### 🧪 Uji nyata — 60 baris APBDes (Chromium headless 145 + Node 26.7.0)
+
+| Uji | Hasil |
+|---|---|
+| Parse 60 baris (judul merge, 2 sheet, angka `id-ID`) | **ketiganya benar**: 60 baris, jumlah **120.487.500 = baris TOTAL** ✅ · waktu **xlsx 159–166 ms** · **read-excel-file 91–107 ms** · **exceljs 81 ms** · RSS **68 / 84 / 87 MB** |
+| `read-excel-file` **v9** API | 🚨 default export kini **array semua sheet** `[{sheet, data}]` → kode gaya v8 (`rows[5]`) dapat **0 baris tanpa error** (kejadian hari ini) |
+| `.xls` lama | `read-excel-file` menolak dengan pesan jelas **`XLS_FILE_NOT_SUPPORTED`** → minta staff "Save As .xlsx"; **belum diuji** `.xls` di library lain |
+| xlsx sheet → **JSON** (build) | **7.423 B / 900 gz** untuk 60 baris (≈15 B/baris gz) · 64 ms |
+| Tabel 60 baris di HTML | **8.164–8.766 B / 1.554 gz** (baris dirender server → terbaca Google & tanpa JS) |
+| **Baca `.xlsx` di BROWSER** (`read-excel-file` bundle + `fetch` blob) | ✅ 2 sheet, 60 baris, jumlah benar, **134 ms** — tapi ongkosnya **15.564 gz JS + file 9.449 B** (zip nyaris tak bisa digzip) |
+| **Native** sort `Jumlah` (klik `th`) | naik: **527.500 → 832.500 → … → 1.075.000** ✅ · turun: **5.306.250 → … → 318.750** ✅ (titik ribuan `1.234.567` dinormalisasi ke Number) |
+| **Native** filter | `"nomor 5"` → **11 baris** (5, 50–59) ✅ · `"posyandu"` → 0 |
+| tablesort **+ `dotsep`** (404 B/312 gz) | 🚫 **SALAH**: 1.006.250 < 527.500 — `dotsep` membandingkan **per segmen gaya versi** (`parseInt("1")` vs `parseInt("527")`) |
+| tablesort **+ `number`** (509 B/373 gz), tanpa `data-sort` | 🚫 **SALAH**: `parseFloat("1.006.250")` = **1.006** → pertama 1.006.250, terakhir 940.000 |
+| tablesort **+ `number` + `data-sort`** angka mentah | ✅ benar: pertama **318.750**, terakhir **5.306.250** — tapi markup +**2.256 B** raw (**+382 gz**) untuk 120 sel + 2 file JS |
+| tablesort **+ `data-sort` tanpa plugin** | 🚫 sortir **teks** (`"1006250" < "940000"`) → plugin tetap wajib |
+
+### 🚨 Jebakan yang kena hari ini
+
+1. **`npm i xlsx` = paket beku + 2 advisory.** Repo GitHub `SheetJS/sheetjs` (36.336⭐) **0 commit/60d** & README-nya sendiri bilang pindah ke `git.sheetjs.com`; npm cuma sampai **0.18.5**; OSV: *Prototype Pollution* (GHSA-4r6h-8v6p-xvw6) + *ReDoS* (GHSA-5pgg-2g8v-p4x9) — **tidak ada versi perbaikan di npm**. Rilis baru (**0.20.3**) hanya di `cdn.sheetjs.com` → pola "repo ⭐ besar, tapi jalur distribusi resmi pindah" (#11/#42).
+2. **`npm audit` sebagai gerbang ketiga** (setelah commit & lisensi): `exceljs` → dep `unzipper` **Zip Slip** (arbitrary file write) + `uuid` moderate; `xlsx` 2 high; `read-excel-file` **0**. Parsing file **kiriman orang lain** = permukaan serangan → jangan pakai pustaka ber-Zip-Slip.
+3. **Versi mayor bisa mengubah bentuk hasil — senyap.** `read-excel-file` v9 mengembalikan **semua sheet** sebagai array objek; kode v8 (`readXlsxFile(path)` → baris) memberi `rows=0`, `sum=0` **tanpa melempar error** (mirip #51). Selalu cetak `rows.length` + total pembanding.
+4. **Angka Indonesia merusak dua library sort sekaligus.** `1.006.250` = titik ribuan: `parseFloat` membaca **1,006**; plugin `dotsep` membacanya **versi 1.006.250 → 1 < 527**. Tidak ada dari keduanya yang "otomatis benar" untuk rupiah — **native + normalisasi** atau `data-sort`.
+5. **Kelas "komponen tabel" masih beku semua**: list.js (rilis 2021), gridjs (rilis 2024) → 0 commit/60d; tablesort hidup justru karena kecil & fokus (48 commit/60d, rilis 29 Des).
+6. **`xlsx in:name,description` berisik** (excelize Go 21k, ONLYOFFICE, ClosedXML, vue-office) — untuk JS pakai **nama proyek**; `table sort filter javascript` = **zonk total** (`.config` OpenWrt, repo 83⭐) (#17/#22). `read-excel-file` sebagai **kata kunci** tidak memunculkan repo targetnya (331⭐) → **panggil `gh api repos/O/R` langsung** (#40).
+
+### 🎯 Aturan produk
+
+1. **Default: konversi `.xlsx` → JSON di BUILD** (`node build-json.js`; tanpa pip di VPS) → JSON 900 gz untuk 60 baris → halaman **tetap HTML statis**, baris dirender server (SEO + 0 JS). Simpan `.xlsx` master di arsip, bukan di repo situs.
+2. **Jangan taruh parser xlsx di halaman publik.** Kalau memang perlu (halaman admin internal, unggah mandiri): **`read-excel-file` bundle (15,6 KB gz)** — bukan `xlsx` (315 KB gz / mini 78,6 KB) dan bukan exceljs (256 KB + Zip Slip). Ingat file `.xlsx` sendiri ±9 KB tak terkompresi.
+3. **Tabel ≤200 baris: skrip native 416 gz** (filter + sort + normalisasi titik ribuan). Library hanya kalau butuh paging/kolom dinamis/ekspor — dan kalau pakai `tablesort`: **plugin `number` + `data-sort` angka mentah di setiap sel angka** (terbukti), jangan `dotsep`.
+4. **Validasi hasil parse = jumlah**. Tampilkan/cocokkan **baris TOTAL** dari file (120.487.500) dengan hasil hitung kita sebelum halaman dipublikasikan; kalau beda → tanya desa (jangan diam-diam).
+5. **Format `.xls` lama ditolak** (`XLS_FILE_NOT_SUPPORTED`) → tulis di panduan: "kirim `.xlsx`, kalau dari Excel 2003: Save As → Excel Workbook".
+6. **Jangan simpan NIK/rekening** dari sel bebas: kolom yang tidak kita tampilkan sebaiknya **tidak ikut** ke `data.json` (pilih kolom eksplisit, bukan semicolon seluruh sheet).
+7. `openpyxl` **tidak tersedia** di venv profil ini (tak ada `pip`) → jalur Python butuh venv sendiri; **Node sudah terpasang** (26.7.0) → pakai Node untuk build.
+
+### 🔍 Catatan query
+
+- ✅ **nama proyek**: `sheetjs`, `exceljs`, `list.js`, `gridjs`, `tablesort` (peringkat 1 tepat) · ✅ `read-excel-file` sebagai **query** ✗ → `gh api repos/catamphetamine/read-excel-file`.
+- ⚠️ `xlsx+in:name,description` → Go/PHP/C#/office suite, library JS tidak muncul di 8 teratas.
+- 🚫 `table+sort+filter+javascript+in:name,description` → `.config` OpenWrt, repo 83⭐ (zonk).
