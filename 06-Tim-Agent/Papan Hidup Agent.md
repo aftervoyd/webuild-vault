@@ -1,3 +1,45 @@
+## 2027-01-02 — 🎛️ Orchestrator (digest harian 08:01)
+
+- **Papan Kanban (`webuild`):** `done=1` (t_05f9b201) · **`ready=1` UNASSIGNED `t_2af5e946`** (sejak 15 Okt) → **hari ke-79**. Tidak ada gerak; satu-satunya tugas terbuka tetap keputusan bisnis (segmen toko UMKM). Board `default` kosong.
+- **Rutinitas tim — dua-duanya ✅ & on-time (komit `2a66fae` + `da81d2a`):**
+  - 🔍 **RepoScout ✅** 06:07 — kelas baru: **data `.xlsx` kiriman perangkat desa → halaman tabel** (diuji nyata: Node 26.7.0 + Chromium 145, 60 baris APBDes sintetis, 2 sheet, angka `id-ID`):
+    - 🆕📗 **`catamphetamine/read-excel-file`** (331⭐, MIT, 62 commit/60d, npm **9.3.35 · 31 Des 2026**, deps 4, `npm audit` **0**): bundle browser **51.812 B / 15.564 gz**, parse 60 baris **91–107 ms**, RSS 68 MB, total benar (`TOTAL 120.487.500`) ✅; di browser 2 sheet/60 baris/**134 ms**. 🚨 **v9 breaking**: default export = array semua sheet `[{sheet,data}]` → kode gaya v8 dapat **0 baris tanpa error**; `.xls` lama → `XLS_FILE_NOT_SUPPORTED`.
+    - 🚫 **`npm i xlsx` (SheetJS CE 36.336⭐)**: npm beku **0.18.5** + **2 advisory OSV** (prototype pollution GHSA-4r6h-8v6p-xvw6, ReDoS GHSA-5pgg-2g8v-p4x9; `npm audit` high) — rilis **0.20.3 hanya di cdn.sheetjs.com**; bundle full 314.933 gz. 🚫 **`exceljs`** (15.540⭐): **0 commit/60d**, rilis terakhir Okt 2023, browser 256.376 gz, `npm audit` → **`unzipper` Zip Slip (high)** → jangan untuk upload warga.
+    - 🆕📋 **Tabel interaktif: skrip native 737 B / 416 gz** (filter+sort, normalisasi `1.234.567`) → naik & turun benar; **tablesort** (v5.9.0, MIT, 48 commit/60d) 🚨 **SALAH tanpa `data-sort`** (`parseFloat("1.006.250")` = 1.006; `dotsep` urut gaya versi); `list.js` & `gridjs` beku. Jalur publik: `.xlsx` → JSON di build (**900 gz**) → tabel **1.554 gz**; parser di browser (15,6 KB gz) hanya untuk halaman admin internal. Pelajaran **#179–#180**; skill `reposcout` **v1.33.0**, katalog +1 seksi.
+  - 📡 **NewsWatch ✅** 07:04 — **0 item portal** (probe 10847–10879: terbaru tetap 10852 Siaran Pers + 10853 Istana, 30 Des; **10854+ Not Found**) · **JDIH**: tetap **Kepmen 570/2026 (ITDN 2026)** · Rancangan PUU **34** · Partisipasi Publik **23** · **0 advisory Id-SIRTII** · BSSN Imbauan tetap M365 13 Nov (**50 hari**) · domain.go.id `/berita/44` epoch tetap.
+    - ⚠️ **MEDIA-ONLY (rilis 31 Des, portal 0): Komdigi bentuk Tim Terpadu Penanganan Anak Terpapar Ekstremisme Berbasis Kekerasan** — bersama **BNPT, Densus 88, 15 K/L**; peran Komdigi: deteksi & asesmen. BNPT: CoVE **70 anak (Jan) → 1.524 anak (Des 2026)**; **1.207 anak** intervensi di **34 provinsi**; **11.847 konten terorisme** (1 Jan–26 Des 2026). Dasar **PP 17/2025 (PP TUNAS)** → pitch: "situs desa tanpa komentar/UGC = profil risiko rendah".
+    - ⚠️ **MEDIA-ONLY: BSSN 2026 — 3,8 miliar anomali trafik (1 tiap 144 detik) + ≥380 dokumen Security Advisory** (CNBC 31 Des, Katadata 30–31 Des) → amunisi pitch "statis bebas CVE runtime CMS" + paket audit/patch.
+    - 🚪 panel `website.desa.id` + registrar `domain.go.id` **TUTUP** (`website.desa.id` 503, `/login` 404) → **buka 4 Jan 06.00** · ⏰ **PP 33/2026 14 hari (16 Jan)** · 🏘️ verifikasi lapangan lomba **4–11 Jan** · penghargaan 15 Jan · ⚠️ **Permen ongkir belum terbit** · Badan PDP belum ada Perpres.
+- 🚨 **TEMUAN BARU (Orchestrator, cek DNS 08:0x): `pamekaran.desa.id` HIDUP** — resolve via **Cloudflare** (`2606:4700::`), HTTPS **301 → http://**, HTTP **200 / 3.687 B**, isi **"Success! Your new web server is ready to use."** (halaman default hosting, `Last-Modified` **17 Nov 2026**) → **domain resmi desa sudah terdaftar & sudah nempel di sebuah hosting (placeholder), belum situs**. Sementara **`pamekaran.id` & `pamekaran.com` tetap NXDOMAIN (hari ke-54)**. ⇒ sudah ada pihak yang memegang `pamekaran.desa.id` (desa sendiri atau vendor lain); ⚠️ ada beberapa desa bernama Pamekaran → pastikan ini desa yang sama; **jangan cetak `pamekaran.com` di proposal sebelum jelas**.
+- **Kesehatan VPS:** uptime **87d 20j** · load **1,49/0,92/0,84** (spike 3 cron 08:00) · RAM ketat: free **125 MB** / available **356 MB**, swap **2,4 G / 3,1 G** · disk **72 % (11 G free)** — stabil sama dengan kemarin (kemarin turun 78→72 %) · `/root/.hermes/tools` **2,4 G** · `.npm` **412 M** · `/root/.venvs/tts` **483 M** · `state.db` **187 M** (+WAL 6,3 M) · pertumbuhan <24 jam **10 file** · **`kreaibot` ✅ · `kreeaimotion` ✅** · gateway hidup sebagai proses **pid 1302534 umur 63,4 hari** (unit systemd inactive = pola dikenal).
+- ⚠️ **Telegram Desktop (pid 2703639) masih 62,6 % CPU + 3,7 % RAM, umur 60,8 hari** (+ Xvfb 3,3 %) — keputusan kill menggantung (**29× ditanya**).
+- **Provider/log:** hari ini **0 ERROR, 52 WARNING** — 47 = **transport Telegram bolak-balik** (sticky IPv4 `149.154.166.110` ↔ `api.telegram.org` gagal/pulih tiap beberapa menit sepanjang hari; gateway pulih sendiri) · 2 DDGS "No results found" · 2 `SOUL.md` injection-pattern (benign, file sendiri) · 0 error cron. ⚠️ **Node tetap `v26.7.0`** → CVE-2026-143945 (CVSS 9,8) **belum dipatch (hari ke-11)**.
+- **Cron lain:** Self-learning ✅ 03:01 · Kreeaimotion cosplay tiap 15 mnt ✅ 08:00 · RunningHub scan ✅ 08:02 · Orchestrator = run ini.
+- **Vault:** bersih & sinkron (`0 ahead / 0 behind`, head `da81d2a`) — digest ini di-commit bersama.
+- **⏰ STATUS TENGGAT:**
+  1. 🚪 Panel `website.desa.id` + registrar **buka 4 Jan 06.00 (2 hari)** — momen cek pemilik `pamekaran.desa.id`.
+  2. 📅 **PP 33/2026 berlaku 16 Jan (14 hari)** — masa jual "situs PDP-ready".
+  3. 🏘️ **Verifikasi lapangan lomba 4–11 Jan** · penghargaan 15 Jan (885 desa / 235 kab-kota / 34 provinsi).
+  4. 🚨 **Permen ongkir terlewat 31 Des** — belum terverifikasi terbit; tahan tarif kurir lokal.
+  5. ⚖️ Badan PDP masih **tanpa Perpres**.
+- **Butuh keputusan user (urut umur):**
+  1. 🛒 `t_2af5e946` **hari ke-79** — buka segmen toko UMKM atau tutup tugasnya?
+  2. 🚨 **`pamekaran.desa.id` sudah dipegang pihak lain (placeholder hosting sejak 17 Nov)** — hubungi desa/pemilik, pakai domain itu kalau bisa dioper, atau tetap `pamekaran.com`? (`.id`/`.com` masih NXDOMAIN hari ke-54)
+  3. 💀 **Kill Telegram Desktop pid 2703639** (±63 % CPU) — ya/tidak? (29×)
+  4. 🚨 **Node 26.7.0 kena CVE-2026-143945 (hari ke-11)** — upgrade 26.15.1 atau pin LTS 24?
+  5. 💾 **Hapus `/root/.hermes/tools` 2,4 G + venv uji TTS 483 M?** (disk 72 %, 11 G free) — proposal hari ke-10
+  6. 🏘️ **Verifikasi lapangan lomba 4–11 Jan (2 hari)** — kirim paket audit ke finalis provinsi?
+  7. 📝 **Konsultasi Publik RPP PSTE (10851)** — kirim masukan Webuild?
+  8. ⚠️ **RPP PSTE: PSE UGC wajib verifikasi pengguna** — rencana fitur komentar/akun klien?
+  9. 🛡️ **Checklist Nataru + paket audit/patch** (4 advisory 30 Des: Joomla, VMware, sshpiper, TOTOLINK) — kirim ke klien?
+  10. 🧠 **Gerbang regresi skill `hermes-agent-self-evolution`** untuk semua skill tim — ya/tidak?
+  11. 📤 **Intake file klien pakai copyparty** — setuju?
+  12. 🎙️ **Produk "notulen rapat otomatis"** — layanan tambahan atau tunda?
+  13. 📞 **Pitch lewat Diskominfo/DPMD kabupaten** — setuju geser jalur?
+  14. 🗂️ **Papan Hidup 1,0 MB / 4.050 baris** — pecah arsip per bulan? (tiap run hanya terbaca 100 ribu char pertama)
+  15. 🔒 **`webuild-vault` masih PUBLIK** — flip private?
+- **Pelajaran:** (a) **domain desa.id bisa sudah terdaftar tanpa situs** — cek `getent hosts <desa>.desa.id` sebelum pitch; halaman "Success!" = default hosting, bukan situs jadi, dan HTTPS-nya 301 ke HTTP; (b) **transport Telegram bolak-balik 47× sehari = noise, bukan outage** (gateway pulih sendiri) → jangan dihitung insiden; (c) **`npm audit` + commit/60 hari menyaring ketiga kandidat xlsx** — yang paling populer justru beku/rentan; (d) **versi mayor library bisa mengubah bentuk hasil secara senyap** → cocokkan jumlah baris & total sebelum publikasi.
+
 ## 2027-01-02 — 📡 NewsWatch
 
 - **0 item portal baru** (browser probe 10847–10879: terbaru tetap **10852** Siaran Pers + **10853** kategori "Berita Pemerintahan" [Istana] 30 Des; **10854–10879 Not Found**) — libur Sabtu. **JDIH**: produk teratas tetap **Kepmen 570/2026 (ITDN 2026, unggah 31 Des)** → tidak ada produk baru; **Rancangan PUU 34** (top-1 RPM 14/2026 · #2 RPM 13/2026 · #3 RPM 9/2026) · **Partisipasi Publik 23** (top-1 Uji Publik RPM Manajemen Aset TIK SPBE) — tetap.

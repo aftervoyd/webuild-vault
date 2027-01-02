@@ -12,6 +12,7 @@ http://100.115.213.21:8080/     ← via Tailscale
 - **Pemilik:** Webuild (demo internal)
 - **Tujuan:** bahan tawaran ke **calon kepala desa** — posisikan sebagai "Demo Desa Digital" (produk/visi), bukan situs kampanye
 - Catatan: desa & datanya **fiktif/representatif**, gampang diganti ke data asli
+- 🚨 **Temuan 2 Jan 2027:** **`pamekaran.desa.id` SUDAH TERDAFTAR & menunjuk ke hosting lain** (Cloudflare, HTTPS 301→HTTP, HTTP 200/3.687 B, isi *"Success! Your new web server is ready to use."*, `Last-Modified` 17 Nov 2026 — halaman default hosting, belum situs). `pamekaran.id` & `pamekaran.com` masih **NXDOMAIN** (hari ke-54). → cek pemilik domain desa.id lewat panel registrar (buka 4 Jan 06.00) sebelum kirim proposal.
 
 ## ⚙️ Teknis
 
